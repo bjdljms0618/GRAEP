@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全球机器人应用探索计划 · WRCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* 结构：顶栏 → Hero（主张 + 三层计数）→ 场景矩阵（主入口）→ 形态谱系 → 场景卡片 → 入库身份与口径
+   → 三方机制 → 年度节奏 → 生态 → 申报 → 页脚。单一浅色版式，不随系统深色切换。 */
+:root{
+  color-scheme:light;
+  --blue:#0F4C97; --blue-d:#0A3873; --blue-l:#E8F0FA;
+  --ink:#10223C; --muted:#5C6B80; --paper:#F5F8FC; --panel:#FFFFFF;
+  --line:#D9E2EE; --soft:#EEF3FA; --accent:#0B8F7E;
+  --ok:#14795F; --pilot:#B0771A; --rnd:#4E5E77;
+  --f-ui:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:14.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+.hd{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:18px;height:70px}
+.mark{display:flex;align-items:center;gap:11px;min-width:0}
+.mark svg{width:34px;height:34px;flex:0 0 auto}
+.mark b{font-size:15px;font-weight:900;letter-spacing:.01em;white-space:nowrap}
+.mark span{font-size:11.5px;color:var(--muted);display:block;letter-spacing:.06em;font-weight:600;white-space:nowrap}
+.nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.nav a{padding:7px 11px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin-left:8px}
+.lang button{border:0;background:transparent;padding:4px 12px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn.sm{padding:7px 14px;font-size:13px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:26px 26px;opacity:.5;pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent,#000 55%,#000)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:56px;padding-top:64px;padding-bottom:60px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;font-weight:700;color:var(--blue);text-transform:uppercase}
+.eyebrow i{width:20px;height:2px;background:var(--blue);display:block}
+h1{font-size:44px;line-height:1.22;letter-spacing:-.01em;margin:16px 0 0;font-weight:900}
+h1 em{font-style:normal;color:var(--blue)}
+.lede{font-size:16px;color:var(--muted);margin:16px 0 0;max-width:38em}
+.acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.stat{padding:16px 14px 0 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--f-mono);font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.stat b small{font-size:13px;font-weight:600;color:var(--muted);margin-left:3px;font-family:var(--f-ui)}
+.stat span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+
+/* 三层计数图 */
+.cal{background:linear-gradient(#F7FAFE,#fff);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px}
+.cal h2{margin:0;font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:800;text-transform:uppercase}
+.cal-row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:center;margin-top:16px}
+.cal-row .k{font-size:12.5px;font-weight:800}
+.cal-row .k span{display:block;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.bar{border-radius:10px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:#fff}
+.bar b{font-family:var(--f-mono);font-size:14px;font-weight:700}
+.bar i{font-style:normal;font-size:11.5px;color:var(--muted)}
+.bar.b1{background:var(--blue);border-color:var(--blue);color:#fff}
+.bar.b1 i{color:rgba(255,255,255,.78)}
+.bar.b2{background:var(--blue-l);border-color:#C3D6EE;width:86%}
+.bar.b3{background:var(--soft);width:66%}
+.cal-note{font-size:11.5px;color:var(--muted);margin:16px 0 0;border-top:1px dashed var(--line);padding-top:12px}
+.cal-note b{color:var(--ink)}
+
+/* ---------- section ---------- */
+.sec{padding:76px 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.sec-h h2{font-size:30px;margin:0;font-weight:900;letter-spacing:-.01em;line-height:1.25}
+.sec-h .sub{color:var(--muted);margin:8px 0 0;max-width:56em;font-size:14.5px}
+.kicker{font-size:11.5px;letter-spacing:.12em;font-weight:800;color:var(--blue);text-transform:uppercase;display:block;margin-bottom:8px}
+.badge-demo{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:#8A5B12;background:#FDF3DF;border:1px solid #F2DFB6;border-radius:999px;padding:3px 10px}
+.badge-demo i{width:6px;height:6px;border-radius:50%;background:#D19A2C;display:block}
+
+/* ---------- 行业带（稀疏组合，不画空格子） ---------- */
+.lib{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px}
+.lib-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.vocab{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.vocab .lab{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em;margin-right:2px}
+.vchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;cursor:pointer;color:var(--muted);font-family:inherit}
+.vchip:hover{border-color:var(--blue);color:var(--ink)}
+.vchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.counts{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.bands{display:grid;gap:8px;margin-top:12px}
+.band{display:grid;grid-template-columns:206px minmax(0,1fr);gap:16px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:#fff;transition:border-color .14s,background .14s}
+.band:hover{border-color:#C2D4EA}
+.band[data-on="true"]{border-color:var(--blue);background:#F6FAFE}
+.band-h{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;color:inherit}
+.band-h .no{font-family:var(--f-mono);font-size:10.5px;color:var(--blue);font-weight:700}
+.band-h b{font-size:14.5px;font-weight:900;line-height:1.3}
+.band-h em{font-style:normal;font-size:11.5px;color:var(--muted);font-family:var(--f-mono)}
+.band-body{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);transition:.12s}
+.tchip .n{font-family:var(--f-mono);font-size:11px;color:var(--blue);background:var(--soft);border-radius:4px;padding:1px 5px;line-height:1.5}
+.tchip:hover{border-color:var(--blue);background:#F4F8FE}
+.tchip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tchip[aria-pressed="true"] .n{background:rgba(255,255,255,.2);color:#fff}
+.gchip{border-style:dashed;background:#FDFAF3;border-color:#E9D7B0;color:#7C5410}
+.gchip .n{background:#F4E6C8;color:#7C5410;font-weight:700}
+.gchip:hover{border-color:#C89A3E;background:#FBF3E1}
+.gchip[aria-pressed="true"]{background:#8A5B12;border-color:#8A5B12;color:#fff}
+.gchip[aria-pressed="true"] .n{background:rgba(255,255,255,.22);color:#fff}
+.lib-foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.lib-foot b{color:var(--ink);font-family:var(--f-mono)}
+
+/* filters */
+.fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.chip.x{border-style:dashed;color:var(--muted)}
+.fbar .lab{font-size:11.5px;color:var(--muted);font-weight:800;letter-spacing:.04em}
+
+/* ---------- forms ---------- */
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;cursor:pointer;transition:border-color .15s,transform .15s;display:flex;flex-direction:column;gap:10px}
+.fcard:hover{border-color:var(--blue);transform:translateY(-2px)}
+.fcard[aria-pressed="true"]{border-color:var(--blue);background:#F4F8FE}
+.fcard .top{display:flex;align-items:center;gap:12px}
+.fcard svg{width:46px;height:46px;flex:0 0 auto}
+.fcard h3{margin:0;font-size:16.5px;font-weight:800}
+.fcard .cnt{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.fcard p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.55}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tag{font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-l);border-radius:6px;padding:2px 7px}
+
+/* ---------- cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.card:hover{border-color:#B9CAE3;transform:translateY(-2px);box-shadow:0 10px 24px -18px rgba(16,34,60,.5)}
+.card .lane{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-weight:700}
+.card .lane .i{font-family:var(--f-mono);font-size:10.5px;color:var(--blue)}
+.card h3{margin:0;font-size:17px;font-weight:800;line-height:1.4}
+.card .form{display:flex;align-items:center;gap:9px;font-size:12.3px;color:var(--muted)}
+.card .form svg{width:34px;height:34px;flex:0 0 auto}
+.card .unit{font-size:12.3px;color:var(--ink);opacity:.8;border-left:2px solid var(--line);padding-left:9px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.pill{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;border:1px solid transparent}
+.pill.ok{color:var(--ok);background:#E7F3EE;border-color:#CFE7DC}
+.pill.pilot{color:var(--pilot);background:#FBF1DE;border-color:#F1E0BE}
+.pill.rnd{color:var(--rnd);background:#EDF0F5;border-color:#DCE2EB}
+.pill.sel{color:#fff;background:var(--blue);border-color:var(--blue)}
+.pill.base{color:#5C6B80;background:#F1F4F9;border-color:#DFE6EF}
+.pill.rep{color:#0B6E62;background:#E6F4F2;border-color:#CDE7E3}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted);font-size:13.5px;background:#FBFCFE}
+
+/* ---------- caliber / identity ---------- */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bx{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.bx h3{margin:0 0 6px;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.bx p{margin:0;font-size:12.8px;color:var(--muted);line-height:1.6}
+.bx .n{font-family:var(--f-mono);font-size:12px;color:var(--blue)}
+.bx.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.bx.blue p{color:rgba(255,255,255,.82)}
+.bx.blue .n{color:#BFD6F2}
+
+/* ---------- mechanism ---------- */
+.mech{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.parties{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.party{padding:22px;border-right:1px solid var(--line)}
+.party:last-child{border-right:0}
+.party h3{margin:0 0 12px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
+.party h3 i{width:8px;height:8px;border-radius:50%;background:var(--blue);font-style:normal}
+.party dl{margin:0;display:grid;gap:10px}
+.party dt{font-size:11px;letter-spacing:.06em;color:var(--muted);font-weight:800;text-transform:uppercase}
+.party dd{margin:2px 0 0;font-size:12.8px;line-height:1.55}
+.tiers{border-top:1px solid var(--line)}
+.tier{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);align-items:start}
+.tier:last-child{border-bottom:0}
+.tier .m{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800}
+.tier .m i{width:8px;height:8px;border-radius:50%}
+.tier p{margin:0;font-size:12.8px;color:var(--ink);opacity:.86;line-height:1.6}
+.footnote{padding:16px 22px;background:var(--soft);font-size:12.2px;color:var(--muted);line-height:1.6}
+.footnote b{color:var(--ink)}
+
+/* ---------- rhythm ---------- */
+.rhy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.rhy .step{padding:20px;border-right:1px solid var(--line);position:relative}
+.rhy .step:last-child{border-right:0}
+.rhy .step span{font-family:var(--f-mono);font-size:11.5px;color:var(--blue);font-weight:700}
+.rhy .step b{display:block;font-size:14px;margin:6px 0 0;font-weight:800;line-height:1.4}
+.rhy .step::after{content:"";position:absolute;right:-5px;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;border:1.5px solid var(--line)}
+.rhy .step:last-child::after{display:none}
+
+/* ---------- eco ---------- */
+.eco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px}
+.logos{display:flex;flex-wrap:wrap;gap:8px}
+.lg{border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:12.2px;font-weight:600;color:var(--ink);background:#fff}
+
+/* ---------- cta ---------- */
+.cta{background:var(--blue);color:#fff;border-radius:20px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cta h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em}
+.cta p{margin:8px 0 0;color:rgba(255,255,255,.78);font-size:13.5px;max-width:44em}
+.cta .btn.pri{background:#fff;color:var(--blue);border-color:#fff}
+.cta .btn.pri:hover{background:#EAF1FA}
+.cta .btn.gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.cta .btn.gh:hover{border-color:#fff}
+
+footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 28px;margin-top:76px}
+.ft{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.ft b{color:var(--ink);display:block;font-size:12.5px;margin-bottom:6px}
+.ft .col{max-width:300px}
+.ft .col span{display:block;line-height:1.7}
+
+/* ---------- drawer ---------- */
+.sheet{position:fixed;inset:0;z-index:50;pointer-events:none}
+.sheet .mask{position:absolute;inset:0;background:rgba(16,34,60,.35);opacity:0;transition:opacity .2s}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(460px,92vw);background:#fff;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow:auto;padding:24px 26px 40px}
+.sheet.on{pointer-events:auto}
+.sheet.on .mask{opacity:1}
+.sheet.on .panel{transform:none}
+.panel .close{align-self:flex-start;border:0;background:none;color:var(--blue);font-weight:800;cursor:pointer;padding:0;margin-bottom:10px;font-size:13px}
+.panel h2{font-size:22px;margin:6px 0 0;font-weight:900;line-height:1.35}
+.panel .kicker{margin-bottom:0}
+.panel .sub{color:var(--muted);font-size:13px;margin:8px 0 0}
+.panel .kv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px 12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:12.8px}
+.panel .kv dt{color:var(--muted);font-weight:800;font-size:11.5px;letter-spacing:.04em}
+.panel .kv dd{margin:0;line-height:1.55}
+.panel .block{margin-top:18px}
+.panel .block h3{font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:0 0 6px;text-transform:uppercase}
+.panel .block p{margin:0;font-size:13px;line-height:1.6}
+.panel .nav2{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+
+@media (max-width:1160px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .cards,.forms{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .band{grid-template-columns:170px minmax(0,1fr)}
+  .nav a{display:none}
+}
+@media (max-width:820px){
+  .wrap{padding:0 20px}
+  h1{font-size:32px}
+  .stats{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .stat{border-right:0}
+  .cards,.forms,.two,.three,.eco,.rhy,.parties{grid-template-columns:minmax(0,1fr)}
+  .band{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}
+  .band-h{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .band-h em{margin-left:auto}
+  .lib{padding:14px 12px}
+  .tchip{font-size:11.5px;padding:4px 8px}
+  .lib-top{gap:8px}
+  .rhy .step{border-right:0;border-bottom:1px solid var(--line)}
+  .tier{grid-template-columns:minmax(0,1fr);gap:6px}
+  .party{border-right:0;border-bottom:1px solid var(--line)}
+  .sec{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <div class="mark">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="#0F4C97" stroke-width="2.4"/>
+        <ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#0F4C97" stroke-width="1.6" opacity=".65"/>
+        <ellipse cx="20" cy="20" rx="7" ry="17" fill="none" stroke="#0F4C97" stroke-width="1.6" opacity=".65"/>
+        <circle cx="20" cy="20" r="6.2" fill="#0F4C97"/>
+        <circle cx="20" cy="20" r="2.4" fill="#fff"/>
+      </svg>
+      <div><b id="hBrand">世界机器人合作组织</b><span>WORLD ROBOT COOPERATION ORGANIZATION</span></div>
+    </div>
+    <nav class="nav">
+      <a href="#library" id="nLib">场景库</a>
+      <a href="#forms" id="nForm">形态谱系</a>
+      <a href="#mech" id="nMech">参与机制</a>
+      <a href="#eco" id="nEco">生态</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-l="zh" aria-pressed="true">中文</button><button data-l="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- hero -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i><span id="hEye">全球机器人应用探索计划</span></span>
+      <h1 id="hTitle"></h1>
+      <p class="lede" id="hLede"></p>
+      <div class="acts">
+        <a class="btn pri" href="#library" id="hCta1"></a>
+        <a class="btn" href="#mech" id="hCta2"></a>
+      </div>
+      <div class="stats" id="hStats"></div>
+    </div>
+    <figure class="cal" style="margin:0">
+      <h2 id="calT"></h2>
+      <div class="cal-row">
+        <div class="k"><span id="calK1"></span><span id="calK1e"></span></div>
+        <div class="bar b1"><b id="calV1"></b><i id="calI1"></i></div>
+      </div>
+      <div class="cal-row">
+        <div class="k"><span id="calK2"></span><span id="calK2e"></span></div>
+        <div class="bar b2"><b id="calV2"></b><i id="calI2"></i></div>
+      </div>
+      <div class="cal-row">
+        <div class="k"><span id="calK3"></span><span id="calK3e"></span></div>
+        <div class="bar b3"><b id="calV3"></b><i id="calI3"></i></div>
+      </div>
+      <p class="cal-note" id="calNote"></p>
+    </figure>
+  </div>
+</section>
+
+<!-- 场景库 -->
+<section class="sec" id="library">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker" id="libK"></span>
+        <h2 id="libT"></h2>
+        <p class="sub" id="libS"></p>
+      </div>
+      <span class="badge-demo"><i></i><span id="libDemo"></span></span>
+    </div>
+
+    <div class="lib">
+      <div class="lib-top">
+        <div class="vocab" id="vocab"></div>
+        <div class="counts" id="libCounts"></div>
+      </div>
+      <div class="bands" id="bands"></div>
+      <div class="lib-foot" id="libFoot"></div>
+    </div>
+
+    <div class="fbar" id="fbar"></div>
+  </div>
+</section>
+
+<!-- 场景卡片 -->
+<section class="sec" id="scenes" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker" id="cardK"></span>
+        <h2 id="cardT"></h2>
+        <p class="sub" id="cardS"></p>
+      </div>
+      <div id="cardCount" style="font-family:var(--f-mono);font-size:12px;color:var(--muted)"></div>
+    </div>
+    <div class="cards" id="cardGrid"></div>
+    <div class="empty" id="cardEmpty" style="display:none"></div>
+  </div>
+</section>
+
+<!-- 形态谱系 -->
+<section class="sec" id="forms" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker" id="formK"></span>
+        <h2 id="formT"></h2>
+        <p class="sub" id="formS"></p>
+      </div>
+    </div>
+    <div class="forms" id="formGrid"></div>
+  </div>
+</section>
+
+<!-- 入库身份 -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker" id="idK"></span>
+        <h2 id="idT"></h2>
+        <p class="sub" id="idS"></p>
+      </div>
+    </div>
+    <div class="two">
+      <article class="bx">
+        <h3><span class="pill sel" id="idP1"></span><span id="idH1"></span></h3>
+        <p id="idD1"></p>
+      </article>
+      <article class="bx">
+        <h3><span class="pill base" id="idP2"></span><span id="idH2"></span></h3>
+        <p id="idD2"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 机制 -->
+<section class="sec" id="mech">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker" id="mechK"></span>
+        <h2 id="mechT"></h2>
+        <p class="sub" id="mechS"></p>
+      </div>
+    </div>
+    <div class="mech">
+      <div class="parties" id="parties"></div>
+      <div class="tiers" id="tiers"></div>
+      <div class="footnote" id="mechNote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 节奏 -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker" id="rhyK"></span>
+        <h2 id="rhyT"></h2>
+      </div>
+    </div>
+    <div class="rhy" id="rhy"></div>
+  </div>
+</section>
+
+<!-- 生态 -->
+<section class="sec" id="eco" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <span class="kicker" id="ecoK"></span>
+        <h2 id="ecoT"></h2>
+      </div>
+    </div>
+    <div class="eco">
+      <article class="bx">
+        <h3 id="ecoH1"></h3>
+        <div id="ecoInit"></div>
+        <p style="margin-top:14px" id="ecoField"></p>
+      </article>
+      <article class="bx">
+        <h3 id="ecoH2"></h3>
+        <div class="logos" id="ecoCo"></div>
+        <p style="margin-top:12px" id="ecoMem"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 申报 -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2 id="ctaT"></h2>
+        <p id="ctaS"></p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn pri" id="ctaBtn"></button>
+        <a class="btn gh" href="hotel-robots-site/index.html" id="ctaHotel"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap ft">
+    <div class="col">
+      <b id="ftB"></b>
+      <span id="ftS"></span>
+    </div>
+    <div class="col">
+      <b id="ftC"></b>
+      <span>info@wrco.org.cn</span>
+      <span>+86 010 6860 0684</span>
+      <span id="ftAddr"></span>
+    </div>
+    <div class="col">
+      <b id="ftL"></b>
+      <span><a href="#library" id="ftL1"></a></span>
+      <span><a href="#mech" id="ftL2"></a></span>
+      <span><a href="hotel-robots-site/index.html" id="ftL3"></a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- drawer -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="mask" data-close></div>
+  <div class="panel">
+    <button class="close" data-close id="dClose"></button>
+    <span class="kicker" id="dKick"></span>
+    <h2 id="dTitle"></h2>
+    <p class="sub" id="dSub"></p>
+    <dl class="kv" id="dKv"></dl>
+    <div class="block"><h3 id="dH1"></h3><p id="dP1"></p></div>
+    <div class="block"><h3 id="dH2"></h3><p id="dP2"></p></div>
+    <div class="nav2" id="dNav"></div>
+  </div>
+</div>
+
+<script src="home-data.js"></script>
+<script>
+const D = window.WRCO_HOME;
+let L = 'zh';
+try{ const s = localStorage.getItem('wrco-home-lang'); if(s==='en'||s==='zh') L = s; }catch(e){}
+const T = o => o ? (o[L] ?? o.zh ?? '') : '';
+const UI = {
+  brand:{zh:'世界机器人合作组织',en:'World Robot Cooperation Organization'},
+  eye:{zh:'全球机器人应用探索计划',en:'Global Robot Application Exploration Program'},
+  title:{zh:'把机器人放进真实的现场，<br>让<em>场景</em>替技术说话。',en:'Put robots on real sites,<br>and let <em>scenes</em> speak for the technology.'},
+  lede:{zh:'由世界机器人合作组织与中国电子学会共同发起。面向全球征集场景需求，每年遴选 1,000 个真实场景单元开展联合验证与二次开发——不只人形与具身智能，工业机器人、移动物流、商用服务、特种作业同样在这张地图上。',
+        en:'Jointly initiated by WRCO and the Chinese Institute of Electronics. We call for real-world scene demand worldwide and select 1,000 scene units a year for joint validation and further development — industrial, mobile, service and special-purpose robots included, not just humanoids.'},
+  c1:{zh:'浏览场景库',en:'Browse the library'}, c2:{zh:'看参与机制',en:'How it works'},
+  s1:{zh:'类场景类型',en:'scene types'}, s2:{zh:'场景单元 / 年',en:'units per year'}, s3:{zh:'个行业',en:'industries'}, s4:{zh:'国与地区会员网络',en:'countries in network'},
+  calT:{zh:'三层计数口径',en:'How we count'},
+  k1:{zh:'场景类型',en:'Scene type'}, k1e:{zh:'行业 × 任务',en:'industry × task'},
+  k2:{zh:'场景单元',en:'Scene unit'}, k2e:{zh:'空间 + 用户',en:'site + user'},
+  k3:{zh:'任务实例',en:'Task step'}, k3e:{zh:'工步 + 指标',en:'step + metric'},
+  calI1:{zh:'目录与沉淀',en:'catalogue'}, calI2:{zh:'试用与验收',en:'trial & acceptance'}, calI3:{zh:'开发与考核',en:'development'},
+  calNote:{zh:'对外统一表述为「每年遴选 1,000 个真实场景单元，凝练 200 类以上高价值应用场景」。<b>计数以单元为准</b>，类型用于导航。',
+           en:'Public wording: "1,000 real scene units a year, distilling 200+ high-value scene types". <b>Units are the counting basis</b>; types are for navigation.'},
+  libK:{zh:'场景库 · Scene Library',en:'Scene Library'},
+  libT:{zh:'十一个行业，每条只列它真用得上的任务',en:'Eleven industries, each listing only the tasks it actually uses'},
+  libS:{zh:'这里不做行业 × 任务的完整组合矩阵——酒店不会焊接，焊装线也不做客房服务，硬凑出来的交叉格没有意义。所以每个行业只列真实存在的任务组合（数字 = 该组合下的场景类型数，单位：类），并把「还没人做成的具体任务」单列成缺口格。任务族是固定的 9 族词表，行业是 11 个领域，两者都可以扩充。',
+         en:'No full industry × task matrix here: hotels do not weld and body shops do not do room service, so forced cross-cells mean nothing. Each industry lists only the combinations that really exist, with counts, plus a separately named gap for the task nobody has cracked yet. Nine fixed task families, eleven industries, both expandable.'},
+  libDemo:{zh:'演示数据 · 待接入场景库',en:'Demo data · library not yet connected'},
+  formK:{zh:'形态谱系 · Robot Forms',en:'Robot Forms'},
+  formT:{zh:'六类形态，一个计划',en:'Six families, one programme'},
+  formS:{zh:'机器人不等于人形。工业臂、AMR、商用服务机、医疗装备、特种作业与具身智能，是同一张场景地图上的六种工具。点击任一类可筛选对应样例。',
+         en:'Robots are not just humanoids. Industrial arms, AMRs, service robots, medical equipment, special-purpose machines and embodied AI are six tools on the same map. Click a family to filter.'},
+  cardK:{zh:'入库样例 · Sample Units',en:'Sample Units'},
+  cardT:{zh:'从类型走到具体点位',en:'From scene type to a real site'},
+  cardS:{zh:'每张卡片是一个场景类型下的代表单元：谁在用、用什么形态、到什么程度、卡在哪一步。部分卡片可下钻到完整技术拆解。',
+         en:'Each card is a representative unit under a scene type: who runs it, which form, how mature, and where it gets stuck. Some cards open a full technical breakdown.'},
+  idK:{zh:'入库身份 · Origin',en:'Origin'},
+  idT:{zh:'两种身份，两套算法',en:'Two origins, two sets of rules'},
+  idS:{zh:'把已商用的存量案例和计划遴选的验证单元分开记，才能让「1,000 个」这个数字经得起追问。',
+        en:'Separating commercial baselines from programme-selected units is what makes the number 1,000 defensible.'},
+  pSel:{zh:'遴选',en:'Selected'}, pBase:{zh:'基线',en:'Baseline'},
+  hSel:{zh:'计划遴选单元',en:'Programme-selected unit'},
+  dSel:{zh:'有试用协议、有验收指标、有计划投入。企业按成本价或按效果计费，用户单位零成本或极低成本。这是 1,000 的分母。',
+        en:'With a trial agreement, acceptance metrics and programme funding. Vendors are paid at cost or per outcome; sites pay little or nothing. These count towards 1,000.'},
+  hBase:{zh:'存量商用基线',en:'Commercial baseline'},
+  dBase:{zh:'企业自报的已上线点位，用来证明这条路已经跑通，并给遴选单元做对照。不计入 1,000，也不占用计划资源。',
+        en:'Self-reported live deployments that prove the path already works, used as a comparison set. They do not count towards 1,000 and consume no programme resources.'},
+  mechK:{zh:'参与机制 · How it works',en:'How it works'},
+  mechT:{zh:'三方结构，钱写在明面上',en:'Three parties, money in plain sight'},
+  mechS:{zh:'"免费"对的是用户单位，不是企业。设备与服务按成本价或按效果计费，计划方与公共资金承担验证成本——这样既不破坏企业定价，也不会把强厂商筛掉。',
+         en:'"Free" applies to the site, not the vendor. Equipment is paid at cost or per outcome, with the programme and public funds covering validation — this keeps vendor pricing intact and strong vendors in.'},
+  mGive:{zh:'出什么',en:'Contributes'}, mGet:{zh:'得到什么',en:'Gets'},
+  tierT:{zh:'按成熟度分档',en:'Rules by maturity'},
+  ecoK:{zh:'生态 · Ecosystem',en:'Ecosystem'},
+  ecoT:{zh:'谁在把这件事做成',en:'Who makes it happen'},
+  ecoH1:{zh:'发起方',en:'Initiators'},
+  ecoH2:{zh:'共同启动的企业与机构代表',en:'Companies and institutions at the launch'},
+  ctaT:{zh:'把你的场景交给我们',en:'Bring us your site'},
+  ctaS:{zh:'无论你是酒店、工厂、医院、园区还是县域农业，只要场景真实、任务可验收，就可以提报。提报免费，遴选后由计划方承担验证成本。',
+        en:'Whether you run a hotel, a factory, a hospital, a campus or a county farm — if the site is real and the task is checkable, you can submit. Submission is free; validation costs are covered once selected.'},
+  ctaBtn:{zh:'提交场景需求',en:'Submit a site'},
+  ctaHotel:{zh:'看酒店场景技术拆解 →',en:'Hotel breakdown →'},
+  ftB:{zh:'全球机器人应用探索计划',en:'Global Robot Application Exploration Program'},
+  ftS:{zh:'世界机器人合作组织 · 中国电子学会 共同发起',en:'Co-initiated by WRCO and the Chinese Institute of Electronics'},
+  ftC:{zh:'联系',en:'Contact'},
+  ftAddr:{zh:'北京市海淀区玉渊潭南路普惠南里 13 号楼',en:'Building 13, Puhuinanli, Yuyuantan South Rd, Haidian, Beijing'},
+  ftL:{zh:'入口',en:'Links'},
+  ftL1:{zh:'场景库',en:'Scene library'}, ftL2:{zh:'参与机制',en:'How it works'}, ftL3:{zh:'酒店场景样例',en:'Hotel sample'},
+  dClose:{zh:'← 返回卡片列表',en:'← Back to cards'},
+  dUnit:{zh:'代表单元',en:'Representative site'}, dForm:{zh:'机器人形态',en:'Robot form'},
+  dMat:{zh:'成熟度',en:'Maturity'}, dOrigin:{zh:'入库身份',en:'Origin'},
+  dRepl:{zh:'可复制性',en:'Replicability'},
+  dH1:{zh:'这个单元在做什么',en:'What the unit does'}, dH2:{zh:'卡在哪里',en:'Where it gets stuck'},
+  dGo:{zh:'查看完整技术拆解',en:'Open the full breakdown'},
+  dGoDisabled:{zh:'该单元的完整拆解待补',en:'Full breakdown pending'},
+  empty:{zh:'这一格还没有入库单元——它正是最值得申报的位置。','en':'No unit in this cell yet — which makes it the best place to apply.'},
+  mat:{commercial:{zh:'已商用',en:'Commercial'},pilot:{zh:'试点验证',en:'Piloting'},rnd:{zh:'研发',en:'R&D'}},
+  repl:{single:{zh:'单点可复制',en:'Single site'},city:{zh:'同城可复制',en:'Same city'},brand:{zh:'跨品牌可复制',en:'Cross-brand'},cross:{zh:'跨行业可复制',en:'Cross-industry'}},
+  all:{zh:'全部',en:'All'}, clear:{zh:'清除筛选',en:'Clear'},
+  filterOn:{zh:'当前筛选',en:'Filter'},
+  counts:{zh:'类',en:' types'},
+  apply:{zh:'提交方式',en:'How to submit'},
+  applyTxt:{zh:'线上申报表单正在接入。在此之前，可先以邮件提交：场景地址与单位、任务清单、现有设备、期望指标、可开放的时间窗口。我们会在 5 个工作日内回复是否进入预审。',
+            en:'The online form is being connected. Until then, email us: site address and organisation, task list, existing equipment, target metrics and available window. We reply within 5 working days.'}
+};
+
+/* ---------- icons ---------- */
+function icon(k, accent){
+  const s = `fill="none" stroke="${accent}" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"`;
+  const ink = 'stroke="#10223C" stroke-width="2.1"';
+  if(k==='industrial') return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="34" width="36" height="6" rx="2" ${ink}/><path d="M14 34 L20 22 L28 16" ${ink}/><circle cx="20" cy="22" r="3.2" ${ink}/><circle cx="28" cy="16" r="3.2" ${ink}/><path d="M28 16 L36 12" ${ink}/><path d="M33.5 9.6 L38 12 L34.6 15.4" ${ink}/><rect x="9" y="30" width="7" height="4" fill="${accent}" stroke="none"/></svg>`;
+  if(k==='mobile') return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="14" rx="4" ${ink}/><circle cx="14" cy="37" r="3.4" ${ink}/><circle cx="34" cy="37" r="3.4" ${ink}/><rect x="17" y="10" width="14" height="10" rx="2" ${ink}/><path d="M24 10 L24 6" ${ink}/><circle cx="24" cy="5" r="1.8" fill="${accent}" stroke="none"/><rect x="7" y="25.5" width="34" height="2.6" fill="${accent}" opacity=".25" stroke="none"/></svg>`;
+  if(k==='service') return `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 36 L12 22 Q24 15 36 22 L37 36 Z" ${ink}/><path d="M16 22 Q24 18 32 22" ${ink}/><circle cx="21" cy="27" r="2.1" fill="${accent}" stroke="none"/><circle cx="28" cy="27" r="2.1" fill="${accent}" stroke="none"/><path d="M15 31 L33 31" ${ink}/><circle cx="14" cy="37" r="2.4" ${ink}/><circle cx="34" cy="37" r="2.4" ${ink}/><rect x="14.5" y="18.5" width="19" height="3" rx="1.5" fill="${accent}" stroke="none"/></svg>`;
+  if(k==='medical') return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="30" width="30" height="8" rx="3" ${ink}/><path d="M18 30 L22 19 L30 14" ${ink}/><circle cx="22" cy="19" r="3" ${ink}/><circle cx="30" cy="14" r="3" ${ink}/><path d="M30 14 L36 11" ${ink}/><rect x="33" y="5" width="9" height="9" rx="2" ${ink}/><path d="M37.5 7 L37.5 12 M35 9.5 L40 9.5" stroke="${accent}" stroke-width="2" fill="none"/></svg>`;
+  if(k==='special') return `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="20" width="23" height="9" rx="3" ${ink}/><path d="M15 29 L12 38 M21 29 L19 38 M29 29 L32 38 M35 29 L38 38" ${ink}/><path d="M36 20 L39 15" ${ink}/><circle cx="39.5" cy="13.5" r="2" fill="${accent}" stroke="none"/><rect x="13" y="23" width="23" height="2.4" fill="${accent}" opacity=".3" stroke="none"/></svg>`;
+  if(k==='humanoid') return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="5.2" ${ink}/><path d="M24 14 L24 17" ${ink}/><path d="M16 18 Q24 15 32 18 L33 31 Q24 34 15 31 Z" ${ink}/><path d="M16 20 L9 27 M32 20 L39 27" ${ink}/><path d="M20 32 L20 38 M28 32 L28 38" ${ink}/><rect x="17" y="19" width="14" height="3" rx="1.5" fill="${accent}" stroke="none"/><circle cx="21" cy="10.5" r="1.6" fill="${accent}" stroke="none"/><circle cx="27" cy="10.5" r="1.6" fill="${accent}" stroke="none"/></svg>`;
+  return '';
+}
+const ACC = {industrial:'#0F4C97',mobile:'#0B8F7E',service:'#1F6FB2',medical:'#9A5B2E',special:'#45607E',embodied:'#6A4C93'};
+const formIcon = id => icon(id, ACC[id]||'#0F4C97');
+
+/* ---------- state ---------- */
+const S = {industry:null, task:null, form:null, gap:null, card:null};
+
+/* ---------- static labels ---------- */
+function label(id, key){ const el=document.getElementById(id); if(el) el.textContent = typeof key==='string'? key : T(key); }
+function setLang(){
+  document.documentElement.lang = L==='zh'?'zh-CN':'en';
+  document.title = L==='zh'?'全球机器人应用探索计划 · WRCO':'Global Robot Application Exploration Program · WRCO';
+  document.getElementById('hBrand').textContent = T(UI.brand);
+  document.getElementById('hEye').textContent = T(UI.eye);
+  document.getElementById('hTitle').innerHTML = T(UI.title);
+  document.getElementById('hLede').textContent = T(UI.lede);
+  document.getElementById('hCta1').textContent = T(UI.c1);
+  document.getElementById('hCta2').textContent = T(UI.c2);
+  document.getElementById('nLib').textContent = L==='zh'?'场景库':'Library';
+  document.getElementById('nForm').textContent = L==='zh'?'形态谱系':'Forms';
+  document.getElementById('nMech').textContent = L==='zh'?'参与机制':'Mechanism';
+  document.getElementById('nEco').textContent = L==='zh'?'生态':'Ecosystem';
+  document.getElementById('calT').textContent = T(UI.calT);
+  document.getElementById('calK1').textContent = T(UI.k1); document.getElementById('calK1e').textContent = T(UI.k1e);
+  document.getElementById('calK2').textContent = T(UI.k2); document.getElementById('calK2e').textContent = T(UI.k2e);
+  document.getElementById('calK3').textContent = T(UI.k3); document.getElementById('calK3e').textContent = T(UI.k3e);
+  document.getElementById('calI1').textContent = T(UI.calI1);
+  document.getElementById('calI2').textContent = T(UI.calI2);
+  document.getElementById('calI3').textContent = T(UI.calI3);
+  document.getElementById('calNote').innerHTML = T(UI.calNote);
+  document.getElementById('libK').textContent = T(UI.libK);
+  document.getElementById('libT').textContent = T(UI.libT);
+  document.getElementById('libS').textContent = T(UI.libS);
+  document.getElementById('libDemo').textContent = T(UI.libDemo);
+  document.getElementById('formK').textContent = T(UI.formK);
+  document.getElementById('formT').textContent = T(UI.formT);
+  document.getElementById('formS').textContent = T(UI.formS);
+  document.getElementById('cardK').textContent = T(UI.cardK);
+  document.getElementById('cardT').textContent = T(UI.cardT);
+  document.getElementById('cardS').textContent = T(UI.cardS);
+  document.getElementById('idK').textContent = T(UI.idK);
+  document.getElementById('idT').textContent = T(UI.idT);
+  document.getElementById('idS').textContent = T(UI.idS);
+  document.getElementById('idP1').textContent = T(UI.pSel);
+  document.getElementById('idP2').textContent = T(UI.pBase);
+  document.getElementById('idH1').textContent = T(UI.hSel);
+  document.getElementById('idH2').textContent = T(UI.hBase);
+  document.getElementById('idD1').textContent = T(UI.dSel);
+  document.getElementById('idD2').textContent = T(UI.dBase);
+  document.getElementById('mechK').textContent = T(UI.mechK);
+  document.getElementById('mechT').textContent = T(UI.mechT);
+  document.getElementById('mechS').textContent = T(UI.mechS);
+  document.getElementById('rhyK').textContent = L==='zh'?'年度节奏':'Annual cycle';
+  document.getElementById('rhyT').textContent = L==='zh'?'一年四步，分批推进':'Four steps a year, in waves';
+  document.getElementById('ecoK').textContent = T(UI.ecoK);
+  document.getElementById('ecoT').textContent = T(UI.ecoT);
+  document.getElementById('ecoH1').textContent = T(UI.ecoH1);
+  document.getElementById('ecoH2').textContent = T(UI.ecoH2);
+  document.getElementById('ctaT').textContent = T(UI.ctaT);
+  document.getElementById('ctaS').textContent = T(UI.ctaS);
+  document.getElementById('ctaBtn').textContent = T(UI.ctaBtn);
+  document.getElementById('ctaHotel').textContent = T(UI.ctaHotel);
+  document.getElementById('ftB').textContent = T(UI.ftB);
+  document.getElementById('ftS').textContent = T(UI.ftS);
+  document.getElementById('ftC').textContent = T(UI.ftC);
+  document.getElementById('ftAddr').textContent = T(UI.ftAddr);
+  document.getElementById('ftL').textContent = T(UI.ftL);
+  document.getElementById('ftL1').textContent = T(UI.ftL1);
+  document.getElementById('ftL2').textContent = T(UI.ftL2);
+  document.getElementById('ftL3').textContent = T(UI.ftL3);
+  document.getElementById('dClose').textContent = T(UI.dClose);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.l===L));
+  renderStats(); renderVocab(); renderBands(); renderForms(); renderCards(); renderFilterBar(); renderParties(); renderTiers(); renderRhythm(); renderEco();
+  if(S.card) openCard(S.card, false);
+}
+
+/* ---------- hero ---------- */
+function renderStats(){
+  document.getElementById('calV1').textContent = D.totalTypes.toLocaleString();
+  document.getElementById('calV2').textContent = '1,000';
+  document.getElementById('calV3').textContent = '8';
+  document.getElementById('hStats').innerHTML = [
+    {v:D.totalTypes.toLocaleString(), s:T(UI.s1), x:''},
+    {v:'1,000', s:T(UI.s2), x:L==='zh'?'/ 年':'/ yr'},
+    {v:String(D.INDUSTRIES.length), s:T(UI.s3), x:''},
+    {v:String(D.FORMS.length), s:L==='zh'?'类形态':'forms', x:''},
+  ].map(it=>`<div class="stat"><b>${it.v}<small>${it.x}</small></b><span>${it.s}</span></div>`).join('');
+}
+
+/* ---------- 行业带 ---------- */
+function renderVocab(){
+  const v = document.getElementById('vocab');
+  v.innerHTML = `<span class="lab">${L==='zh'?'任务族 9':'TASKS 9'}</span>` +
+    `<button class="vchip" data-task="" aria-pressed="${!S.task}">${T(UI.all)}</button>` +
+    D.TASKS.map(t=>`<button class="vchip" data-task="${t.id}" aria-pressed="${S.task===t.id}" title="${t.hint?T(t.hint):''}">${T(t.name)}</button>`).join('');
+  v.querySelectorAll('.vchip').forEach(b=>b.onclick=()=>{
+    S.task = b.dataset.task || null;
+    S.gap = null;
+    renderVocab(); renderBands(); renderFilterBar(); renderCards(); renderForms();
+  });
+}
+function bandOf(id){ return D.BANDS[id] || {band:[], gaps:[]}; }
+function renderBands(){
+  const g = document.getElementById('bands');
+  g.innerHTML = D.INDUSTRIES.map(ind=>{
+    const b = bandOf(ind.id);
+    const tot = b.band.reduce((a,x)=>a+x.n,0);
+    const chips = b.band.map(x=>{
+      const t = D.TASKS.find(y=>y.id===x.t);
+      return `<button class="tchip" data-ind="${ind.id}" data-task="${x.t}"
+        aria-pressed="${S.industry===ind.id&&S.task===x.t}"
+        title="${T(ind.name)} · ${T(t.name)}：${x.n} ${L==='zh'?'类场景类型':'scene types'}">${T(t.name)}<span class="n">${x.n}</span></button>`;
+    }).join('');
+    const gaps = b.gaps.map((x,i)=>`<button class="gchip tchip" data-ind="${ind.id}" data-gap="${i}"
+        aria-pressed="${S.gap&&S.gap.ind===ind.id&&S.gap.i===i}"
+        title="${L==='zh'?'尚未有入库单元，可申报':'No unit yet — open for application'}"><span class="n">${L==='zh'?'缺口':'Gap'}</span>${T(x.name)}</button>`).join('');
+    return `<div class="band" data-ind="${ind.id}" data-on="${S.industry===ind.id}">
+      <button class="band-h" data-ind="${ind.id}" aria-pressed="${S.industry===ind.id}">
+        <span class="no">${ind.no}</span>
+        <b>${T(ind.name)}</b>
+        <em>${tot} ${L==='zh'?'类':'types'} · ${b.band.length} ${L==='zh'?'组合':'combos'}${b.gaps.length?` + ${b.gaps.length} ${L==='zh'?'缺口':'gaps'}`:''}</em>
+      </button>
+      <div class="band-body">${chips}${gaps}</div>
+    </div>`;
+  }).join('');
+
+  g.querySelectorAll('.band-h').forEach(x=>x.onclick=()=>{
+    const id = x.dataset.ind;
+    S.industry = S.industry===id?null:id; S.task=null; S.form=null; S.gap=null;
+    renderVocab(); renderBands(); renderFilterBar(); renderCards(); renderForms();
+  });
+  g.querySelectorAll('.tchip[data-task]').forEach(c=>c.onclick=()=>{
+    const ind=c.dataset.ind, task=c.dataset.task;
+    const same = S.industry===ind && S.task===task;
+    S.industry = same?null:ind; S.task = same?null:task; S.form=null; S.gap=null;
+    renderVocab(); renderBands(); renderFilterBar(); renderCards(); renderForms();
+  });
+  g.querySelectorAll('.gchip').forEach(c=>c.onclick=()=>{
+    const ind=c.dataset.ind, i=Number(c.dataset.gap);
+    const same = S.gap && S.gap.ind===ind && S.gap.i===i;
+    S.gap = same?null:{ind,i}; S.industry = same?null:ind; S.task=null; S.form=null;
+    renderVocab(); renderBands(); renderFilterBar(); renderCards(); renderForms();
+  });
+
+  const combos = Object.values(D.BANDS).reduce((a,b)=>a+b.band.length,0);
+  const gapCount = Object.values(D.BANDS).reduce((a,b)=>a+b.gaps.length,0);
+  document.getElementById('libCounts').textContent =
+    `${D.INDUSTRIES.length} ${L==='zh'?'行业':'industries'} · ${combos} ${L==='zh'?'组合':'combos'} · ${gapCount} ${L==='zh'?'缺口':'gaps'}`;
+  document.getElementById('libFoot').innerHTML =
+    `<span><b>${D.totalTypes}</b> ${L==='zh'?'类场景类型（演示）':'scene types (demo)'}</span>
+     <span><b>${combos}</b> ${L==='zh'?'个真实存在的行业×任务组合':'real industry × task combinations'}</span>
+     <span><b>${gapCount}</b> ${L==='zh'?'个已命名缺口 = 可直接申报':'named gaps, open to apply'}</span>`;
+}
+
+/* ---------- filter bar ---------- */
+function renderFilterBar(){
+  const bar = document.getElementById('fbar');
+  const parts = [];
+  const active = [];
+  if(S.industry) active.push({k:'ind', label:D.INDUSTRIES.find(i=>i.id===S.industry).name});
+  if(S.task) active.push({k:'task', label:D.TASKS.find(t=>t.id===S.task).name});
+  if(S.form) active.push({k:'form', label:D.FORMS.find(f=>f.id===S.form).name});
+  if(S.gap){ const g = bandOf(S.gap.ind).gaps[S.gap.i]; if(g) active.push({k:'gap', label:{zh:'缺口 · '+g.name.zh, en:'Gap · '+g.name.en}}); }
+  bar.innerHTML =
+    `<span class="lab">${T(UI.filterOn)}</span>` +
+    (active.length
+      ? active.map(a=>`<span class="chip on">${T(a.label)}</span>`).join('')
+        + `<button class="chip x" id="fClear">${T(UI.clear)} ×</button>`
+      : `<span class="chip" style="border-style:dashed;color:var(--muted);cursor:default">${T(UI.all)}</span>`);
+  const cl = document.getElementById('fClear');
+  if(cl) cl.onclick=()=>{ S.industry=S.task=S.form=null; S.gap=null; renderVocab(); renderBands(); renderFilterBar(); renderCards(); renderForms(); };
+}
+
+/* ---------- forms ---------- */
+function renderForms(){
+  const g = document.getElementById('formGrid');
+  g.innerHTML = D.FORMS.map(f=>{
+    const n = formTypeCount(f.id);
+    return `<button class="fcard" data-form="${f.id}" aria-pressed="${S.form===f.id}">
+      <div class="top">${formIcon(f.id)}<div><h3>${T(f.name)}</h3><span class="cnt">${n} ${L==='zh'?'个入库样例':'samples'}</span></div></div>
+      <p>${T(f.note)}</p>
+      <div class="tags">${f.items.map(i=>`<span class="tag">${T(i)}</span>`).join('')}</div>
+    </button>`;
+  }).join('');
+  g.querySelectorAll('.fcard').forEach(c=>c.onclick=()=>{
+    S.form = S.form===c.dataset.form?null:c.dataset.form;
+    if(S.form){ S.industry=null; S.task=null; }
+    renderForms(); renderVocab(); renderBands(); renderFilterBar(); renderCards();
+  });
+}
+function formTypeCount(id){
+  let n=0;
+  D.CARDS.forEach(c=>{ if(c.form===id) n++; });
+  return n;
+}
+
+/* ---------- cards ---------- */
+function matchCard(c){
+  if(S.gap) return false;
+  if(S.industry && c.industry!==S.industry) return false;
+  if(S.task && c.task!==S.task) return false;
+  if(S.form && c.form!==S.form) return false;
+  return true;
+}
+function renderCards(){
+  const list = D.CARDS.filter(matchCard);
+  document.getElementById('cardCount').textContent = `${list.length} / ${D.CARDS.length}`;
+  const g = document.getElementById('cardGrid');
+  g.innerHTML = list.map(c=>{
+    const ind = D.INDUSTRIES.find(i=>i.id===c.industry), task = D.TASKS.find(t=>t.id===c.task);
+    return `<button class="card" data-card="${c.id}">
+      <span class="lane"><span class="i">${ind.no}</span>${T(ind.name)} · ${T(task.name)}</span>
+      <h3>${T(c.name)}</h3>
+      <span class="form">${formIcon(c.form)}<span>${T(c.formName)}</span></span>
+      <span class="unit">${T(c.unit)}</span>
+      <div class="meta">
+        <span class="pill ${c.maturity==='commercial'?'ok':c.maturity==='pilot'?'pilot':'rnd'}">${T(UI.mat[c.maturity])}</span>
+        <span class="pill ${c.origin==='selected'?'sel':'base'}">${c.origin==='selected'?T(UI.pSel):T(UI.pBase)}</span>
+        <span class="pill rep">${T(UI.repl[c.repl])}</span>
+      </div>
+    </button>`;
+  }).join('');
+  g.querySelectorAll('.card').forEach(el=>el.onclick=()=>openCard(el.dataset.card, true));
+  const emp = document.getElementById('cardEmpty');
+  emp.style.display = list.length?'none':'block';
+  if(S.gap){
+    const gi = bandOf(S.gap.ind).gaps[S.gap.i];
+    const ind = D.INDUSTRIES.find(x=>x.id===S.gap.ind);
+    emp.innerHTML = `<b style="color:#7C5410">${L==='zh'?'已命名缺口':'Named gap'} · ${T(gi.name)}</b><br>
+      <span style="font-size:13px">${L==='zh'
+        ? `${T(ind.name)}的这个任务还没有任何入库单元——它是最干净的申报位置：没有可比的存量，谁先做出来谁定义标准。`
+        : `No unit exists for this task in ${T(ind.name)} — the cleanest place to apply: no baseline to beat, and whoever does it first defines the standard.`}</span>`;
+  } else {
+    emp.textContent = T(UI.empty);
+  }
+  g.style.display = list.length?'grid':'none';
+}
+
+/* ---------- drawer ---------- */
+function openCard(id, show){
+  const c = D.CARDS.find(x=>x.id===id); if(!c) return;
+  S.card = id;
+  const ind = D.INDUSTRIES.find(i=>i.id===c.industry), task = D.TASKS.find(t=>t.id===c.task);
+  document.getElementById('dKick').textContent = `${ind.no} · ${T(ind.name)} · ${T(task.name)}`;
+  document.getElementById('dTitle').textContent = T(c.name);
+  document.getElementById('dSub').textContent = T(c.unit);
+  document.getElementById('dKv').innerHTML = `
+    <dt>${T(UI.dForm)}</dt><dd>${T(c.formName)}</dd>
+    <dt>${T(UI.dMat)}</dt><dd><span class="pill ${c.maturity==='commercial'?'ok':c.maturity==='pilot'?'pilot':'rnd'}">${T(UI.mat[c.maturity])}</span></dd>
+    <dt>${T(UI.dOrigin)}</dt><dd><span class="pill ${c.origin==='selected'?'sel':'base'}">${c.origin==='selected'?T(UI.pSel):T(UI.pBase)}</span></dd>
+    <dt>${T(UI.dRepl)}</dt><dd>${T(UI.repl[c.repl])}</dd>`;
+  document.getElementById('dH1').textContent = T(UI.dH1);
+  document.getElementById('dP1').textContent = T(c.brief);
+  document.getElementById('dH2').textContent = T(UI.dH2);
+  document.getElementById('dP2').textContent = T(c.barrier);
+  document.getElementById('dNav').innerHTML = c.link
+    ? `<a class="btn pri sm" href="${c.link}">${T(UI.dGo)}</a><button class="btn sm" data-close>${T(UI.dClose)}</button>`
+    : `<button class="btn sm" data-close>${T(UI.dClose)}</button><span style="font-size:12px;color:var(--muted);align-self:center">${T(UI.dGoDisabled)}</span>`;
+  const sheet = document.getElementById('sheet');
+  if(show) sheet.classList.add('on');
+  sheet.querySelectorAll('[data-close]').forEach(el=>el.onclick=closeSheet);
+}
+function closeSheet(){ document.getElementById('sheet').classList.remove('on'); }
+
+/* ---------- mechanism ---------- */
+function renderParties(){
+  document.getElementById('parties').innerHTML = D.MECH.parties.map((p,i)=>`
+    <div class="party">
+      <h3><i></i>${T(p.role)}</h3>
+      <dl>
+        <dt>${T(UI.mGive)}</dt><dd>${T(p.give)}</dd>
+        <dt>${T(UI.mGet)}</dt><dd>${T(p.get)}</dd>
+      </dl>
+    </div>`).join('');
+}
+function renderTiers(){
+  document.getElementById('tiers').innerHTML = D.MECH.tiers.map(t=>{
+    const col = t.m==='commercial'?'var(--ok)':t.m==='pilot'?'var(--pilot)':'var(--rnd)';
+    return `<div class="tier"><span class="m"><i style="background:${col}"></i>${T(t.name)}</span><p>${T(t.rule)}</p></div>`;
+  }).join('');
+  document.getElementById('mechNote').innerHTML = `<b>${L==='zh'?'口径说明：':'Note:'}</b> ${T(D.MECH.footnote)}`;
+}
+
+/* ---------- rhythm / eco ---------- */
+function renderRhythm(){
+  document.getElementById('rhy').innerHTML = D.RHYTHM.map(s=>
+    `<div class="step"><span>${T(s.when)}</span><b>${T(s.what)}</b></div>`).join('');
+}
+function renderEco(){
+  document.getElementById('ecoInit').innerHTML = D.ECO.initiators.map(i=>
+    `<div style="padding:12px 0;border-bottom:1px dashed var(--line)">
+      <b style="font-size:14.5px">${T(i.name)}</b>
+      <span style="display:block;font-size:12px;color:var(--muted);margin-top:2px">${T(i.role)}</span>
+    </div>`).join('');
+  document.getElementById('ecoCo').innerHTML = D.ECO.companies.map(c=>`<span class="lg">${c}</span>`).join('');
+  document.getElementById('ecoMem').textContent = T(D.ECO.membership);
+  document.getElementById('ecoField').textContent = L==='zh'
+    ? '计划依托合作组织在七个工作领域的网络：国际合作、学术交流、产业促进、标准制定、教育普及、咨询与人才。'
+    : 'The programme draws on the organisation\u2019s seven working areas: international cooperation, academic exchange, industry promotion, standards, education, consulting and talent.';
+}
+
+/* ---------- apply ---------- */
+document.getElementById('ctaBtn').onclick = ()=>{
+  document.getElementById('dKick').textContent = T(UI.apply);
+  document.getElementById('dTitle').textContent = T(UI.ctaBtn);
+  document.getElementById('dSub').textContent = 'info@wrco.org.cn';
+  document.getElementById('dKv').innerHTML = '';
+  document.getElementById('dH1').textContent = L==='zh'?'需要提供什么':'What to send';
+  document.getElementById('dP1').textContent = T(UI.applyTxt);
+  document.getElementById('dH2').textContent = L==='zh'?'联系':'Contact';
+  document.getElementById('dP2').textContent = L==='zh'?'邮箱 info@wrco.org.cn · 电话 +86 010 6860 0684':'info@wrco.org.cn · +86 010 6860 0684';
+  document.getElementById('dNav').innerHTML = `<a class="btn pri sm" href="mailto:info@wrco.org.cn">${L==='zh'?'发邮件':'Email us'}</a><button class="btn sm" data-close>${T(UI.dClose)}</button>`;
+  document.querySelectorAll('#sheet [data-close]').forEach(el=>el.onclick=closeSheet);
+  document.getElementById('sheet').classList.add('on');
+};
+
+/* ---------- lang ---------- */
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{
+  L = b.dataset.l;
+  try{ localStorage.setItem('wrco-home-lang', L); }catch(e){}
+  setLang();
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
+
+/* ---------- boot ---------- */
+setLang();
+</script>
+</body>
+</html>
