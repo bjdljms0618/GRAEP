@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="工厂机器人应用场景交互示意：厂内物流、加工、装配、焊接、质检与出库。">
+<title>工厂机器人应用场景 · WRCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light;--paper:#EEF3F9;--panel:#fff;--ink:#23304A;--muted:#66738C;--line:#DCE3EE;--soft:#F5F8FC;--teal:#0E8F83;--teal-soft:#E0F3F1;--amber:#D9811E;--amber-soft:#FDF0DF;--focus:#3D8BFF;--font:Nunito,"Noto Sans SC","PingFang SC",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html,body{min-height:100%}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 var(--font)}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.app{min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.backlink{font-size:12px;font-weight:800;text-decoration:none;color:#5C6B80;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}.backlink:hover{border-color:var(--teal);color:var(--teal)}h1{font-size:24px;line-height:1.25;margin:0;font-weight:900}
+.top-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.legend{display:flex;gap:12px;color:var(--muted);font-size:12px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}.lang button{border:0;background:transparent;padding:4px 13px;font-size:12px;font-weight:800}.lang button[aria-pressed="true"]{color:#fff;background:var(--ink)}
+.main{display:grid;grid-template-columns:252px minmax(0,1fr) 380px;gap:16px;padding:16px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;min-width:0}
+.scenes{padding:14px 10px;position:sticky;top:82px;max-height:calc(100vh - 98px);overflow:auto;display:grid;gap:16px}.grp h2{font-size:12px;color:var(--muted);letter-spacing:.08em;margin:0 8px 7px}.sc{display:flex;justify-content:space-between;gap:8px;width:100%;padding:9px 10px;text-align:left;border:1.5px solid transparent;border-radius:12px;background:transparent}.sc:hover{background:var(--soft)}.sc[aria-current="true"]{background:var(--teal-soft);border-color:var(--teal)}.sc b{display:block;font-size:14px}.sc small{color:var(--muted);font-size:11.5px}.sc .n{font:11px var(--mono);color:var(--teal);align-self:center}
+.stage{padding:12px;display:grid;gap:10px}.stage-top{display:flex;justify-content:space-between;align-items:start;gap:10px;padding:2px 6px}.stage-top h2{font-size:20px;margin:0}.stage-top p{margin:3px 0 0;color:var(--muted);font-size:13px}.badge{font-size:11px;font-weight:800;border-radius:99px;background:#E8F0F9;color:#476785;padding:4px 9px;white-space:nowrap}
+.svgwrap{overflow-x:auto;border-radius:14px;background:#E4EEF6}.plant{display:block;width:100%;min-width:820px;height:auto;font-family:var(--font);user-select:none}.zone{cursor:pointer}.zone .panel{fill:#fff;stroke:#B7C8D8;stroke-width:2;transition:fill .2s,stroke .2s}.zone:hover .panel{stroke:var(--teal)}.zone.active .panel{fill:#E0F3F1;stroke:var(--teal);stroke-width:3}.zone .name{font-size:17px;fill:#23304A;font-weight:900}.zone .sub{font-size:11px;fill:#66738C;font-weight:700}.zone .art{stroke:#6685A1;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.zone.active .art{stroke:#0E8F83}.aisle{fill:#DAE7EF;stroke:#B5C8D6;stroke-width:1;stroke-dasharray:9 9}.route{fill:none;stroke:#EA9A3C;stroke-width:5;stroke-dasharray:12 9;stroke-linecap:round;opacity:.86}.actor{transition:transform .85s cubic-bezier(.22,.7,.25,1);cursor:pointer}.actor .body{fill:#F5A623;stroke:#23304A;stroke-width:3}.actor .halo{fill:#F5A623;opacity:.15}.actor .glyph{fill:#23304A;font-weight:900;font-size:13px;text-anchor:middle}.plant .tiny{font-size:12px;fill:#5F768C;font-weight:800;letter-spacing:.05em}.plant .floor{fill:#F2F7FA}.plant .arrow{fill:#B1C8D5}
+.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:0 4px}.btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 12px;font-weight:800}.btn:hover{border-color:var(--ink)}.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;min-width:80px}.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:transparent;padding:5px 10px;font:12px var(--mono);color:var(--muted)}.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}.hint{margin-left:auto;color:var(--muted);font-size:11.5px}
+.caption{padding:6px 8px;display:grid;gap:4px;min-height:123px}.caption .k{color:var(--teal);font:12px var(--mono)}.caption h3{font-size:18px;margin:0}.caption p{margin:0;font-size:13px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{border:0;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800}.chip.sw{background:var(--teal-soft);color:var(--teal)}.chip.hw{background:var(--amber-soft);color:#AD6416}.chip:hover{text-decoration:underline}.chip-l{color:var(--muted);font-size:11px;align-self:center}
+.timeline{display:flex;gap:6px;overflow-x:auto;padding:3px 4px 8px}.ts{display:flex;align-items:center;gap:6px;flex:none;max-width:220px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:5px 10px 5px 6px;font-size:12px;font-weight:800}.ts .n{font:11px var(--mono);width:22px;height:22px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}.ts .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ts.done .n{background:var(--teal-soft);color:var(--teal)}.ts.cur{background:var(--teal-soft);border-color:var(--teal)}.ts.cur .n{background:var(--teal);color:#fff}
+.insp{padding:16px;position:sticky;top:82px;max-height:calc(100vh - 98px);overflow:auto;display:grid;gap:14px;align-content:start}.insp h2{font-size:20px;line-height:1.3;margin:0}.insp p{margin:3px 0 0}.sub{color:var(--muted)}.sec-t{font-size:11px;font-weight:900;color:var(--muted);letter-spacing:.08em;margin:0}.robot-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft);display:grid;gap:4px;text-align:left;width:100%}.robot-card:hover{border-color:var(--teal)}.robot-card b{font-size:15px}.robot-card small{font-size:12px;color:var(--muted)}.gridchips{display:flex;gap:6px;flex-wrap:wrap}.list{display:grid;gap:8px}.item{border:1px solid var(--line);border-radius:11px;padding:10px 12px}.item b{font-size:13px}.item p{font-size:12px;color:var(--muted)}.item.on{border-color:var(--teal);background:var(--teal-soft)}.item .no{display:inline-grid;place-items:center;width:19px;height:19px;margin-right:7px;border-radius:50%;background:var(--amber);color:#fff;font:10px var(--mono)}.item.sw .no{background:var(--teal)}.bar{margin:0;padding-left:19px;display:grid;gap:5px;font-size:12.5px;color:var(--muted)}.note{border-left:3px solid var(--teal);padding:9px 11px;background:#F0F8F7;font-size:12px;color:#53716F}.back{background:none;border:0;color:var(--teal);font-weight:800;justify-self:start;padding:0}.detail-head{background:var(--soft);padding:15px;border-radius:12px}.detail-head p{font-size:12px}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}.tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:6px 9px;color:var(--muted);font-weight:800}.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
+.robot-card svg{display:block;width:100%;height:170px;border-radius:10px;background:linear-gradient(#DCEFF5 0 73%,#DCE5E8 73%)}.yard-zone{cursor:pointer}.yard-zone .panel{fill:#F8FBFB;stroke:#65849B;stroke-width:3}.yard-zone.active .panel{fill:#E1F4EE;stroke:#0E8F83;stroke-width:5}.yard-zone:hover .panel{stroke:#0E8F83}.yard-zone .art{stroke:#34546D;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}.yard-zone .name{font-size:17px;fill:#23304A;font-weight:900}.yard-zone .sub{font-size:11px;fill:#66738C}.yard-road{fill:#ABBCC4;stroke:#829DAA;stroke-width:3}.yard-hedge{fill:#7AA883;stroke:#466B66;stroke-width:3}
+@media(max-width:1250px){.main{grid-template-columns:230px minmax(0,1fr) 320px}}@media(max-width:1050px){.main{grid-template-columns:minmax(0,1fr)}.scenes,.insp{position:static;max-height:none}.scenes{display:flex;overflow-x:auto;gap:12px}.grp{min-width:215px;flex:none}}@media(max-width:600px){.top{padding:10px 16px}.top-r{width:100%;justify-content:space-between}.brand h1{font-size:20px}.main{padding:10px;gap:10px}.stage-top{flex-wrap:wrap}.caption{min-height:0}.legend{font-size:11px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.actor{transition:none}}
+.maturity-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;margin-right:5px}.badge{display:inline-flex;align-items:center}.factory-maturity{display:inline-flex;align-self:center;align-items:center;white-space:nowrap;color:var(--muted);font-size:10px;font-weight:800}.factory-hero{border:1px solid var(--line);border-radius:13px;background:linear-gradient(#E8F4FA,#F8FAFC)}.factory-hero svg{width:100%;height:265px;display:block}.factory-pin{cursor:pointer}.factory-pin circle{fill:var(--amber);stroke:#fff;stroke-width:2}.factory-pin.current circle{fill:var(--teal)}.factory-pin.on circle,.factory-pin:hover circle,.factory-pin:focus-visible circle{fill:var(--ink);stroke:#FFE09A;stroke-width:3}.factory-pin text{fill:#fff;font:900 9px var(--mono);text-anchor:middle;pointer-events:none}.factory-list{display:grid;gap:7px}.factory-item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;width:100%;padding:9px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px}.factory-item.on{border-color:var(--teal);background:var(--teal-soft)}.factory-item .no{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--amber);color:#fff;font:800 11px var(--mono)}.factory-item.sw .no{background:var(--teal)}.factory-item b{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:13px}.factory-item small{display:block;color:var(--muted);font-size:11.5px}.factory-item em{font-size:10px;font-style:normal;color:var(--teal);background:#fff;border-radius:99px;padding:1px 6px}.factory-hint{color:var(--muted);font-size:11px}
+</style>
+<link rel="stylesheet" href="../scene-pages/supplier.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><a class="backlink" href="../scenarios.html" id="backLink">← 应用场景 / Scenes</a><h1 id="pageTitle">工厂场景 · 机器人应用全景</h1></div>
+    <div class="top-r"><div class="legend"><span><i style="background:#0E8F83"></i><span id="legendActive">当前工位</span></span><span><i style="background:#F5A623"></i><span id="legendRobot">机器人</span></span></div><div class="lang" role="group" aria-label="Language"><button data-lang="zh" aria-pressed="true">中文</button><button data-lang="en" aria-pressed="false">EN</button></div></div>
+  </header>
+  <main class="main">
+    <nav class="card scenes" id="scenes" aria-label="Factory applications"></nav>
+    <section class="card stage" aria-label="Factory process demonstration">
+      <div class="stage-top"><div><h2 id="sceneTitle"></h2><p id="sceneSummary"></p></div><span class="badge" id="badge"></span></div>
+      <div class="svgwrap"><svg class="plant" id="plant" viewBox="0 0 1500 820" role="img" aria-label="Factory floor plan showing robot tasks"></svg></div>
+      <div class="controls"><button class="btn primary" id="play" type="button"></button><button class="btn" id="prev" type="button"></button><button class="btn" id="next" type="button"></button><button class="btn" id="restart" type="button"></button><div class="seg" id="speed" role="group" aria-label="Playback speed"><button data-speed="0.5" type="button">0.5×</button><button data-speed="1" aria-pressed="true" type="button">1×</button><button data-speed="2" type="button">2×</button></div><span class="hint" id="hint"></span></div>
+      <div class="caption" aria-live="polite"><span class="k" id="stepK"></span><h3 id="stepTitle"></h3><p id="stepDetail"></p><div class="chips" id="stepChips"></div></div>
+      <div class="timeline" id="timeline" aria-label="Process steps"></div>
+    </section>
+    <aside class="card insp" id="inspector" aria-label="Technology details"></aside>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="../scene-pages/supplier-data.js"></script>
+<script src="../scene-pages/visuals.js"></script>
+<script>
+const D=window.WRCO_FACTORY, SUP=window.WRCO_SUPPLIERS, $=id=>document.getElementById(id), esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let L='zh';try{const s=localStorage.getItem('wrco-home-lang');if(s==='en'||s==='zh')L=s}catch(e){}
+const T=x=>x?.[L]??x?.zh??'';
+const UI={
+  zh:{title:'工厂场景 · 机器人应用全景',back:'← 应用场景 / Scenes',active:'当前工位',robot:'机器人',badge:'典型流程示意',play:'暂停',resume:'播放',prev:'上一步',next:'下一步',restart:'重播本流程',hint:'点击工位、机器人或技术标签查看拆解',step:'步骤',sw:'软件 / 系统',hw:'硬件 / 模组',objective:'任务目标',acceptance:'建议验收指标',barriers:'落地障碍',zones:'涉及的工位',technology:'技术与设备',robotTitle:'参与的机器人',robotHint:'点击查看形态、系统与硬件。',note:'示意流程用于场景探索，不代表某家工厂已部署或完成验收。',backOverview:'← 返回场景概览',systems:'软件与系统',modules:'硬件模组',usage:'本流程相关步骤',detail:'工位设施',zoneHint:'点击其他工位可继续查看其系统与设备。'},
+  en:{title:'Factory · Robot Applications',back:'← Application scenes',active:'Active station',robot:'Robot',badge:'Illustrative workflow',play:'Pause',resume:'Play',prev:'Previous',next:'Next',restart:'Replay workflow',hint:'Click a station, robot or tech tag to inspect it',step:'Step',sw:'Software / systems',hw:'Hardware / modules',objective:'Goal',acceptance:'Suggested acceptance measures',barriers:'Deployment blockers',zones:'Stations involved',technology:'Technology and equipment',robotTitle:'Robot in this flow',robotHint:'Click to inspect its systems and hardware.',note:'This workflow illustrates application exploration. It does not claim a verified deployment.',backOverview:'← Scene overview',systems:'Software and systems',modules:'Hardware modules',usage:'Used in steps',detail:'Station',zoneHint:'Click another station to inspect its systems and equipment.'}
+};
+let focus=D.SCENES[0].id,step=0,playing=true,speed=1,timer=null,inspection={kind:'overview'},lastActor=null,elapsed=0,frameAt=0,raf=0;
+const scene=()=>D.SCENES.find(s=>s.id===focus);
+const zone=key=>D.ZONES[key];
+const maturity=s=>D.MATURITY[s.id==='equipment-patrol'||s.id==='changeover'?'pilot':'commercial'];
+const fixedZone={"machine-tending":'machine',assembly:'assembly',welding:'weld',inspection:'inspect',packing:'pack',changeover:'assembly'};
+const actorPoint=(s,i)=>{const z=zone(fixedZone[s.id]||s.steps[i].zone).point;return s.robot==='patrol'?[z[0]+66,z[1]+109]:[z[0],z[1]-91]};
+const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+function actorPathFor(s,i){const end=actorPoint(s,i),start=actorPoint(s,Math.max(0,i-1));if(fixedZone[s.id]||i===0||start[0]===end[0]&&start[1]===end[1])return [end];const road=s.robot==='patrol'?481:410;return [start,[start[0],road],[end[0],road],end].filter((p,j,a)=>!j||p[0]!==a[j-1][0]||p[1]!==a[j-1][1])}
+function actorPath(){return actorPathFor(scene(),step)}
+function movementLine(s){return s.steps.flatMap((_,i)=>i?actorPathFor(s,i).slice(1):actorPathFor(s,0)).map((p,i)=>`${i?'L':'M'}${p[0]} ${p[1]}`).join(' ')}
+function actorAt(path,t){if(path.length===1)return path[0];const lens=path.slice(1).map((p,i)=>Math.hypot(p[0]-path[i][0],p[1]-path[i][1])),sum=lens.reduce((a,b)=>a+b,0);let distance=clamp(t)*sum;for(let i=0;i<lens.length;i++){if(distance<=lens[i]||i===lens.length-1){const k=lens[i]?distance/lens[i]:0;return [path[i][0]+(path[i+1][0]-path[i][0])*k,path[i][1]+(path[i+1][1]-path[i][1])*k]}distance-=lens[i]}return path.at(-1)}
+const stepDuration=()=>actorPath().length>1?5900:4200;
+function setLanguage(){
+  const u=UI[L];document.documentElement.lang=L==='zh'?'zh-CN':'en';document.title=u.title+' · WRCO';
+  $('pageTitle').textContent=u.title;$('backLink').textContent=u.back;$('legendActive').textContent=u.active;$('legendRobot').textContent=u.robot;
+  $('badge').innerHTML=`<i class="maturity-dot" style="background:${maturity(scene()).color}"></i>${esc(T(maturity(scene()).name))}`;$('prev').textContent=u.prev;$('next').textContent=u.next;$('restart').textContent=u.restart;$('hint').textContent=u.hint;
+  $('plant').setAttribute('aria-label',L==='zh'?'工厂平面图及机器人任务位置':'Factory floor plan and robot task position');
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===L)));
+  renderAll();
+}
+function renderScenes(){
+  $('scenes').innerHTML=D.GROUPS.map(g=>`<div class="grp"><h2>${esc(T(g.name))}</h2>${D.SCENES.filter(s=>s.group===g.id).map(s=>`<button type="button" class="sc" data-scene="${s.id}" aria-current="${s.id===focus}"><span><b>${esc(T(s.name))}</b><small>${esc(T(D.ROBOTS[s.robot].name))}</small></span><span class="factory-maturity"><i class="maturity-dot" style="background:${maturity(s).color}"></i>${esc(T(maturity(s).name))}</span></button>`).join('')}</div>`).join('');
+}
+const shape={
+  receive:'<path d="M-43 18h86v-39h-86zM-35-7h22v25M-8-7h22v25M19-7h18v25"/>',
+  buffer:'<path d="M-42-23h84M-42 0h84M-42 23h84M-35-23v46M35-23v46M-19-16h18v12h-18zM8 7h17v10H8z"/>',
+  machine:'<path d="M-38-25h76v50h-76zM-28-15h38v28h-38zM18-14h12v8H18zm0 14h12v8H18z"/>',
+  weld:'<path d="M-32 24V-22h64v46M-20 7h40M-8-12l9 14 8-14M-5 9l-5 10m16-10 5 10"/>',
+  assembly:'<path d="M-40 20h80M-30 20V0h60v20M-20-13l15 11 10-14 17 10M5-16v-12"/>',
+  inspect:'<path d="M-39 22h78M-22 22V-16h44v38M-12-5h24M0-16v-15M-19-30h38"/>',
+  pack:'<path d="m-29-8 29-15 29 15v30L0 36l-29-14zM0-23v59m-29-44L0 8 29-8"/>',
+  dispatch:'<path d="M-39 21h78M-33 18V-8h26v26M-4 18V-15h26v33M26 18V-5h12v23"/>',
+  control:'<path d="M-38-23h76v42h-76zM-28-12h56v21h-56zM-13 19v8m26-8v8m-37 0h48"/>',
+  utility:'<path d="M-35-22h70v44h-70zM-22-8h18v18h-18zM5-8h19M5 1h19M5 10h12"/>'
+};
+function robotArt(id){
+  const V=window.WRCO_VISUALS;
+  if(id==='patrol')return V.robot('inspect','construction');
+  if(id==='amr')return V.robot('transport','warehouse');
+  if(id==='palletizer'||id==='tending'||id==='cobot'||id==='welding'){
+    const tool=id==='welding'?'<path d="M43-70l18 14-7 11m5 0 9 14" stroke="#DF8B3F" stroke-width="6"/><path d="M76-27l7-9m-9 17 10 5" stroke="#E9A638" stroke-width="3"/>':id==='palletizer'?'<rect x="48" y="-70" width="34" height="8" rx="3" fill="#D9A16A"/>':'<path d="M50-67l18 9m-18-9 16-11" stroke="#23304A" stroke-width="4"/>';
+    return `<ellipse cx="0" cy="8" rx="58" ry="9" fill="#23304A" opacity=".13"/><path d="M-52 0h92v8h-92z" fill="#344963"/><path d="M-20 0v-36h38v36" fill="#809DAD" stroke="#23304A" stroke-width="4"/><circle cx="0" cy="-38" r="15" fill="#F4B458" stroke="#23304A" stroke-width="4"/><path d="M0-45l-30-38 20-15 37 33 24-20" fill="none" stroke="${id==='cobot'?'#93D4D0':'#F4B458'}" stroke-width="17" stroke-linejoin="round"/><circle cx="-22" cy="-88" r="9" fill="#344963"/><circle cx="24" cy="-67" r="9" fill="#344963"/><path d="M51-85l6 16" stroke="#F4B458" stroke-width="16"/>${tool}`;
+  }
+  return `<ellipse cy="8" rx="53" ry="8" fill="#23304A" opacity=".13"/><path d="M-47 0h94v8h-94zM-35 0v-73h70V0" fill="#D8E8EF" stroke="#23304A" stroke-width="4"/><rect x="-23" y="-61" width="46" height="35" rx="4" fill="#23304A"/><circle cx="0" cy="-44" r="11" fill="#30B9A9"/><path d="M0-73v-27M-34-83h68" stroke="#23304A" stroke-width="4"/>`;
+}
+function drawYard(){
+ const s=scene(),st=s.steps[step],ids=['yardControl','yardGate','yardPower','yardAir','yardPipe','yardLine','yardLoading'];
+ const labels=ids.map((id,i)=>{const z=zone(id),[x,y]=z.point,active=id===st.zone,wide=id==='yardControl'?190:211;const art={yardControl:[1,'datacenter'],yardGate:[0,'airport'],yardPower:[1,'energy'],yardAir:[1,'water'],yardPipe:[1,'water'],yardLine:[3,'recycling'],yardLoading:[4,'warehouse']}[id];return `<g class="yard-zone ${active?'active':''}" data-zone="${id}" transform="translate(${x} ${y})"><rect class="panel" x="-${wide/2}" y="-86" width="${wide}" height="173" rx="12"/><rect x="-${wide/2-8}" y="-77" width="${wide-16}" height="22" rx="4" fill="${active?'#0E8F83':'#344E69'}"/><text x="0" y="-60" fill="#fff" font-size="14" font-weight="900" text-anchor="middle">${esc(T(z.name))}</text><g class="art" transform="translate(0 29) scale(.82)">${window.WRCO_VISUALS.element(...art)}</g><text class="sub" x="0" y="76" text-anchor="middle">${String(i+1).padStart(2,'0')} · ${id.replace('yard','').toUpperCase()}</text></g>`}).join('');
+ const path=movementLine(s);
+ const start=actorAt(actorPath(),smooth(elapsed/stepDuration()));
+ $('plant').innerHTML=`<rect width="1500" height="820" fill="#A7D8ED"/><circle cx="1432" cy="76" r="28" fill="#FFCB5C"/><path d="M0 100q180-38 380 0t385-5t375 7t360-2v100H0" fill="#D6EDF2"/><rect x="24" y="131" width="1452" height="650" rx="16" fill="#D5E4D7" stroke="#38536B" stroke-width="6"/><path d="M38 426h1424v102H38zM38 528h1424v79H38z" class="yard-road"/><path d="M315 153h103v510H315zM756 153h92v510h-92zM1070 153h85v510h-85z" fill="#B3C5C9"/><path d="M38 481h1424M366 153v510M802 153v510M1113 153v510" stroke="#F6F3E6" stroke-width="5" stroke-dasharray="24 25"/><rect x="53" y="159" width="1368" height="570" rx="15" fill="none" stroke="#628B8A" stroke-width="5" stroke-dasharray="15 11"/><path d="M232 626h1050" stroke="#D9A454" stroke-width="8" stroke-dasharray="22 12"/><path d="M526 335h789" stroke="#56778A" stroke-width="9"/><path d="M526 349h789" stroke="#56778A" stroke-width="5"/><path d="M526 335v66m390-66v66m399-66v66" stroke="#56778A" stroke-width="7"/><rect x="885" y="584" width="333" height="100" fill="#B3CBD7" stroke="#44637A" stroke-width="4"/><path d="M903 599h90v85m18-85h90v85m18-85h80v85" stroke="#44637A" stroke-width="5"/><text class="tiny" x="58" y="114">WRCO · FACTORY CAMPUS / OUTDOOR INSPECTION</text><text class="tiny" x="61" y="764">${L==='zh'?'厂区、巡检点位和许可路线示意 · 异常由人员复核处置':'Illustrative campus and permitted route · Staff review and resolve exceptions'}</text><path class="route" d="${path}"/>${labels}<g class="actor" id="actor" data-robot="patrol" transform="translate(${start[0]} ${start[1]})"><circle class="halo" cy="-45" r="58"/><g transform="scale(.7)">${robotArt('patrol')}</g></g>`;
+ drawActorFrame(clamp(elapsed/stepDuration()));
+}
+function drawPlant(){
+  if(scene().id==='equipment-patrol'){drawYard();return}
+  const s=scene(),st=s.steps[step],pts=s.steps.map(x=>zone(x.zone).point),path=s.robot==='amr'?movementLine(s):pts.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join(' ');
+  const areas=Object.entries(D.ZONES).filter(([id])=>!id.startsWith('yard')).map(([id,z])=>{const [x,y]=z.point,active=id===st.zone;return `<g class="zone ${active?'active':''}" data-zone="${id}" transform="translate(${x} ${y})"><rect class="panel" x="-96" y="-78" width="192" height="156" rx="16"/><g class="art" transform="translate(0 -15)">${shape[id]}</g><text class="name" x="0" y="42" text-anchor="middle">${esc(T(z.name))}</text><text class="sub" x="0" y="61" text-anchor="middle">${id.toUpperCase()}</text></g>`}).join('');
+  const start=actorAt(actorPath(),smooth(elapsed/stepDuration()));
+  $('plant').innerHTML=`<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#D9E5ED" stroke-width="1"/></pattern></defs>
+    <rect width="1500" height="820" fill="#E7F0F6"/><rect x="22" y="25" width="1456" height="770" rx="22" class="floor"/><rect x="22" y="25" width="1456" height="770" rx="22" fill="url(#grid)"/>
+    <path class="aisle" d="M260 392h985v34H260z"/><path class="aisle" d="M765 112h34v625h-34z"/><path class="aisle" d="M1195 112h34v625h-34z"/>
+    <text class="tiny" x="75" y="83">WRCO · FACTORY APPLICATION MAP</text><text class="tiny" x="1080" y="83">PROCESS FLOW / ${esc(s.id.toUpperCase())}</text>
+    <path class="route" d="${path}"/><g class="actor" id="actor" transform="translate(${start[0]} ${start[1]})" data-robot="${s.robot}"><circle class="halo" cy="-43" r="53"/><g transform="scale(.64)">${robotArt(s.robot)}</g></g>${areas}
+    <text class="tiny" x="75" y="758">${L==='zh'?'厂区平面与任务路径均为示意':'Illustrative layout and task path'}</text>`;
+  // Keep the selected robot above all stations and make it clickable.
+  const actor=$('actor');$('plant').appendChild(actor);
+  drawActorFrame(clamp(elapsed/stepDuration()));
+}
+function drawActorFrame(raw){const actor=$('actor');if(!actor)return;const p=smooth(raw),point=actorAt(actorPath(),p),action=scene().steps[step].action;
+ actor.setAttribute('transform',`translate(${point[0].toFixed(1)} ${point[1].toFixed(1)})`);
+ let mark=actor.querySelector('.action-mark');if(!mark){actor.insertAdjacentHTML('beforeend','<g class="action-mark" pointer-events="none"><path class="scan-beam" d="M8-45L112-92L112 5Z" fill="#67B8DD" opacity=".32"/><rect class="moving-part" x="-17" y="-11" width="34" height="22" rx="4" fill="#E8A55A" stroke="#263651" stroke-width="3"/></g>');mark=actor.querySelector('.action-mark')}
+ if(mark){const scan=['scan','inspect'].includes(action),object=['pick','deliver','return'].includes(action);mark.style.display=scan||object?'':'none';mark.querySelector('.scan-beam').style.display=scan?'':'none';mark.querySelector('.moving-part').style.display=object?'':'none';mark.setAttribute('transform',`translate(${(object?38+33*p:0).toFixed(1)} ${scan?Math.sin(raw*13)*3:-52}) rotate(${scan?Math.sin(raw*13)*8:0})`);mark.style.opacity=String(.55+.4*Math.sin(raw*10)**2)}
+ const halo=actor.querySelector('.halo');if(halo)halo.setAttribute('r',String(53+5*Math.sin(raw*10)**2));
+}
+function renderStep(){
+  const s=scene(),st=s.steps[step],u=UI[L];
+  $('badge').innerHTML=`<i class="maturity-dot" style="background:${maturity(s).color}"></i>${esc(T(maturity(s).name))}`;
+  $('sceneTitle').textContent=T(s.name);$('sceneSummary').textContent=T(s.summary);
+  $('stepK').textContent=`${u.step} ${step+1} / ${s.steps.length} · ${T(zone(st.zone).name)}`;
+  $('stepTitle').textContent=T(st.title);$('stepDetail').textContent=T(st.detail);
+  $('stepChips').innerHTML=`<span class="chip-l">${u.sw}</span>${st.sw.map(k=>`<button class="chip sw" data-tech="sw:${k}" type="button">${esc(T(D.SYSTEMS[k].name))}</button>`).join('')}<span class="chip-l">${u.hw}</span>${st.hw.map(k=>`<button class="chip hw" data-tech="hw:${k}" type="button">${esc(T(D.MODULES[k].name))}</button>`).join('')}`;
+  $('timeline').innerHTML=s.steps.map((x,i)=>`<button class="ts ${i===step?'cur':i<step?'done':''}" type="button" data-step="${i}" aria-current="${i===step?'step':'false'}"><span class="n">${i+1}</span><span class="t">${esc(T(x.title))}</span></button>`).join('');
+  const cur=$('timeline').querySelector('.cur');if(cur)$('timeline').scrollLeft=cur.offsetLeft-$('timeline').clientWidth/2+cur.clientWidth/2;
+  drawPlant();renderInspector();
+}
+function used(kind,key){return scene().steps.map((x,i)=>(kind==='sw'?x.sw:x.hw).includes(key)?i+1:null).filter(Boolean)}
+function items(kind,keys){const dict=kind==='sw'?D.SYSTEMS:D.MODULES;return keys.map((key,i)=>{const item=dict[key],current=(kind==='sw'?scene().steps[step].sw:scene().steps[step].hw).includes(key),steps=used(kind,key);return `<div class="item ${kind==='sw'?'sw':''} ${current?'on':''}"><span class="no">${i+1}</span><b>${esc(T(item.name))}</b><p>${esc(T(kind==='sw'?item.desc:item.role))}</p>${steps.length?`<p>${UI[L].usage}: ${steps.join(', ')}</p>`:''}</div>`}).join('')}
+const PIN_POS={amr:[[-6,-65],[25,-58],[-33,-49],[-35,-20],[-18,-9],[38,-16],[14,-34],[30,-86]],tending:[[3,-68],[65,-58],[-27,-89],[-42,-33],[-17,-25],[37,-12]],cobot:[[1,-67],[-27,-92],[65,-55],[48,-81],[-17,-25],[36,-12]],welding:[[0,-68],[68,-41],[-42,-30],[-22,-91],[-16,-22],[36,-12]],vision:[[0,-89],[-33,-78],[20,-47],[-19,-22],[38,-11]],palletizer:[[0,-67],[48,-79],[-26,-90],[66,-59],[-18,-24],[36,-12]],patrol:[[0,-89],[27,-71],[-29,-70],[29,-47],[-8,-44],[-36,-24],[-19,-6],[39,-13],[30,-98]]};
+function factoryHero(id,selected){const parts=D.ROBOTS[id].modules,xy=PIN_POS[id];return `<svg viewBox="-95 -145 190 165" role="img" aria-label="${esc(T(D.ROBOTS[id].name))}">${robotArt(id)}${parts.map((k,i)=>`<g class="factory-pin ${selected===k?'on':scene().steps[step].hw.includes(k)?'current':''}" data-hw="${k}" role="button" tabindex="0" aria-label="${esc(T(D.MODULES[k].name))}"><circle cx="${xy[i][0]}" cy="${xy[i][1]}" r="9"/><text x="${xy[i][0]}" y="${xy[i][1]+3}">${i+1}</text></g>`).join('')}</svg>`}
+function factoryRobotDetail(id,I){const r=D.ROBOTS[id],tab=I.tab==='sw'?'sw':'hw',keys=tab==='sw'?r.systems:r.modules,dict=tab==='sw'?D.SYSTEMS:D.MODULES;
+ return `<button type="button" class="back" data-overview>${UI[L].backOverview}</button><div class="detail-head"><p class="sec-t">${UI[L].robotTitle}</p><h2>${esc(T(r.name))}</h2><p class="sub">${esc(T(r.tag))}</p></div>${SUP.line(SUP.factory[id],L,'oem')}<div class="factory-hero">${factoryHero(id,tab==='hw'?I.selected:null)}</div><p class="factory-hint">${L==='zh'?'编号对应下方模组；绿色为当前步骤使用。':'Numbers match modules below; green marks the current step.'}</p><div class="tabs" role="tablist"><button type="button" role="tab" data-tab="hw" aria-selected="${tab==='hw'}">${UI[L].modules} · ${r.modules.length}</button><button type="button" role="tab" data-tab="sw" aria-selected="${tab==='sw'}">${UI[L].systems} · ${r.systems.length}</button></div><div class="factory-list">${keys.map((k,i)=>{const item=dict[k],on=scene().steps[step][tab].includes(k),usedSteps=used(tab,k);return `<div class="supplier-item"><button class="factory-item ${tab} ${on||I.selected===k?'on':''}" type="button" data-${tab}="${k}"><span class="no">${i+1}</span><span><b>${esc(T(item.name))}${on?`<em>${L==='zh'?'当前步骤':'This step'}</em>`:''}</b><small>${esc(T(tab==='sw'?item.desc:item.role))}</small>${usedSteps.length?`<small>${UI[L].usage}: ${usedSteps.join(', ')}</small>`:''}</span></button>${SUP.line((tab==='sw'?SUP.sw:SUP.hw)[k],L)}</div>`}).join('')}</div><p class="factory-hint">${L==='zh'?'模组构成是典型示意，具体选型和参数依产品与工位验证。':'Illustrative modules; verify selection and specifications for the actual workcell.'}</p>`}
+function renderInspector(){
+  const s=scene(),u=UI[L],box=$('inspector'),I=inspection;
+  if(I.kind==='overview'){
+    const zs=[...new Set(s.steps.map(x=>x.zone))];
+    box.innerHTML=`<div><h2>${esc(T(s.name))}</h2><p class="sub">${esc(T(s.summary))}</p><p class="factory-maturity"><i class="maturity-dot" style="background:${maturity(s).color}"></i>${esc(T(maturity(s).name))}</p></div>
+      <p class="sec-t">${u.objective}</p><div class="note">${esc(T(s.objective))}</div>
+      <p class="sec-t">${u.robotTitle}</p><button type="button" class="robot-card" data-robot="${s.robot}"><svg viewBox="-95 -145 190 165" role="img" aria-label="${esc(T(D.ROBOTS[s.robot].name))}">${robotArt(s.robot)}</svg><b>${esc(T(D.ROBOTS[s.robot].name))}</b><small>${esc(T(D.ROBOTS[s.robot].tag))}</small></button>${SUP.line(SUP.factory[s.robot],L,'oem')}
+      <p class="sec-t">${u.zones}</p><div class="gridchips">${zs.map(z=>`<button type="button" class="chip hw" data-zone="${z}">${esc(T(zone(z).name))}</button>`).join('')}</div>
+      <p class="sec-t">${u.acceptance}</p><ul class="bar">${s.acceptance.map(x=>`<li>${esc(T(x))}</li>`).join('')}</ul>
+      <p class="sec-t">${u.barriers}</p><ul class="bar">${s.barriers.map(x=>`<li>${esc(T(x))}</li>`).join('')}</ul>
+      <p class="note">${u.note} ${L==='zh'?'成熟度为应用探索判断。':'Maturity is an editorial estimate.'}</p>`;
+    return;
+  }
+  if(I.kind==='robot'){box.innerHTML=factoryRobotDetail(I.id,I);return}
+  const target=I.kind==='zone'?zone(I.id):I.kind==='robot'?D.ROBOTS[I.id]:I.kind==='tech'?(I.tab==='sw'?D.SYSTEMS[I.id]:D.MODULES[I.id]):null;
+  if(!target){inspection={kind:'overview'};return renderInspector()}
+  const title=I.kind==='zone'?u.detail:I.kind==='robot'?u.robotTitle:I.tab==='sw'?u.systems:u.modules;
+  const desc=I.kind==='zone'?target.desc:I.kind==='robot'?target.tag:I.tab==='sw'?target.desc:target.role;
+  box.innerHTML=`<button type="button" class="back" data-overview>${u.backOverview}</button>
+    <div class="detail-head"><p class="sec-t">${title}</p><h2>${esc(T(target.name))}</h2><p class="sub">${esc(T(desc))}</p></div>
+    ${I.kind==='tech'?`<p class="sec-t">${u.usage}: ${used(I.tab,I.id).join(', ')||'—'}</p>`:
+      `<div class="tabs" role="tablist"><button type="button" data-tab="sw" role="tab" aria-selected="${I.tab==='sw'}">${u.systems}</button><button type="button" data-tab="hw" role="tab" aria-selected="${I.tab==='hw'}">${u.modules}</button></div><div class="list">${items(I.tab,I.tab==='sw'?target.systems:target.modules)}</div>`}
+    ${I.kind==='zone'?`<p class="note">${u.zoneHint}</p>`:''}`;
+}
+function renderAll(){renderScenes();renderStep();$('play').textContent=playing?UI[L].play:UI[L].resume;$('speed').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.speed)===speed)))}
+function tick(now){if(!playing)return;if(!frameAt)frameAt=now;elapsed+=Math.min(80,now-frameAt)*speed;frameAt=now;const ms=stepDuration();drawActorFrame(clamp(elapsed/ms));if(elapsed>=ms){if(step===scene().steps.length-1){playing=false;elapsed=ms;renderAll();return}step++;elapsed=0;renderStep()}raf=requestAnimationFrame(tick)}
+function schedule(){cancelAnimationFrame(raf);frameAt=0;if(playing)raf=requestAnimationFrame(tick)}
+function chooseScene(id){if(!D.SCENES.some(s=>s.id===id))id=D.SCENES[0].id;focus=id;step=0;elapsed=0;lastActor=null;inspection={kind:'overview'};renderAll();schedule()}
+$('scenes').addEventListener('click',e=>{const b=e.target.closest('[data-scene]');if(b){location.hash=b.dataset.scene;if(focus===b.dataset.scene)chooseScene(focus)}});
+$('timeline').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b){step=Number(b.dataset.step);elapsed=0;renderStep();schedule()}});
+$('stepChips').addEventListener('click',e=>{const b=e.target.closest('[data-tech]');if(b){const [tab,id]=b.dataset.tech.split(':');inspection={kind:'tech',tab,id};playing=false;renderAll()}});
+$('inspector').addEventListener('click',e=>{
+  const b=e.target.closest('[data-overview],[data-robot],[data-zone],[data-tab],[data-hw],[data-sw]');if(!b)return;
+  if(b.hasAttribute('data-overview'))inspection={kind:'overview'};
+  else if(b.hasAttribute('data-tab'))inspection=inspection.kind==='robot'?{kind:'robot',id:inspection.id,tab:b.dataset.tab,selected:null}:{...inspection,tab:b.dataset.tab};
+  else if(b.hasAttribute('data-hw'))inspection={kind:'robot',id:scene().robot,tab:'hw',selected:b.dataset.hw};
+  else if(b.hasAttribute('data-sw'))inspection={kind:'robot',id:scene().robot,tab:'sw',selected:b.dataset.sw};
+  else if(b.hasAttribute('data-robot'))inspection={kind:'robot',id:b.dataset.robot,tab:'hw'};
+  else inspection={kind:'zone',id:b.dataset.zone,tab:'sw'};
+  playing=false;renderAll();schedule();if(b.hasAttribute('data-hw')||b.hasAttribute('data-sw'))$('inspector').querySelector(`.factory-item[data-${inspection.tab}="${inspection.selected}"]`)?.scrollIntoView({block:'nearest'});
+});
+$('inspector').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.factory-pin')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('plant').addEventListener('click',e=>{const b=e.target.closest('[data-zone],[data-robot]');if(!b)return;inspection=b.dataset.robot?{kind:'robot',id:b.dataset.robot,tab:'hw'}:{kind:'zone',id:b.dataset.zone,tab:'sw'};playing=false;renderAll();schedule()});
+$('play').onclick=()=>{if(!playing&&step===scene().steps.length-1&&elapsed>=stepDuration()){step=0;elapsed=0}playing=!playing;renderAll();schedule()};
+$('prev').onclick=()=>{step=Math.max(0,step-1);elapsed=0;renderStep();schedule()};
+$('next').onclick=()=>{step=Math.min(scene().steps.length-1,step+1);elapsed=0;renderStep();schedule()};
+$('restart').onclick=()=>{step=0;elapsed=0;playing=true;renderAll();schedule()};
+$('speed').onclick=e=>{const b=e.target.closest('[data-speed]');if(b){speed=Number(b.dataset.speed);renderAll();schedule()}};
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{L=b.dataset.lang;try{localStorage.setItem('wrco-home-lang',L)}catch(e){}setLanguage()});
+addEventListener('hashchange',()=>chooseScene(location.hash.slice(1)));
+setLanguage();chooseScene(location.hash.slice(1));if(matchMedia('(prefers-reduced-motion:reduce)').matches){playing=false;renderAll()}schedule();
+</script>
+</body>
+</html>

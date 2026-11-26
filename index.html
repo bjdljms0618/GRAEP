@@ -46,6 +46,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.pri:hover{background:var(--blue-d);border-color:var(--blue-d)}
 .btn.sm{padding:7px 14px;font-size:13px}
+.scene-entry{background:linear-gradient(115deg,#10223C,#124A77);color:#fff;border-radius:20px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.scene-entry h2{font-size:24px;margin:4px 0 7px;line-height:1.3}
+.scene-entry p{margin:0;color:#C9D9EB;max-width:690px;font-size:13.5px}
+.scene-entry .btn{border-color:#fff;background:#fff;color:var(--blue);white-space:nowrap}
+.scene-entry .btn:hover{background:#EAF1FA}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
@@ -105,7 +110,8 @@ h1 em{font-style:normal;color:var(--blue)}
 .band[data-on="true"]{border-color:var(--blue);background:#F6FAFE}
 .band-h{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;color:inherit}
 .band-h .no{font-family:var(--f-mono);font-size:10.5px;color:var(--blue);font-weight:700}
-.band-h b{font-size:14.5px;font-weight:900;line-height:1.3}
+.band-h b{font-size:14.5px;font-weight:900;line-height:1.35}
+.band-h .ptag{display:inline-block;font-size:10px;font-weight:700;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:6px;vertical-align:2px;letter-spacing:.02em}
 .band-h em{font-style:normal;font-size:11.5px;color:var(--muted);font-family:var(--f-mono)}
 .band-body{display:flex;flex-wrap:wrap;gap:6px}
 .tchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);transition:.12s}
@@ -280,6 +286,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 28px;marg
       <div><b id="hBrand">世界机器人合作组织</b><span>WORLD ROBOT COOPERATION ORGANIZATION</span></div>
     </div>
     <nav class="nav">
+      <a href="scenarios.html" id="nScenes">应用场景</a>
       <a href="#library" id="nLib">场景库</a>
       <a href="#forms" id="nForm">形态谱系</a>
       <a href="#mech" id="nMech">参与机制</a>
@@ -299,8 +306,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 28px;marg
       <h1 id="hTitle"></h1>
       <p class="lede" id="hLede"></p>
       <div class="acts">
-        <a class="btn pri" href="#library" id="hCta1"></a>
-        <a class="btn" href="#mech" id="hCta2"></a>
+        <a class="btn pri" href="scenarios.html" id="hCta1"></a>
+        <a class="btn" href="hotel-robots-site/index.html" id="hCta2"></a>
       </div>
       <div class="stats" id="hStats"></div>
     </div>
@@ -320,6 +327,16 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 28px;marg
       </div>
       <p class="cal-note" id="calNote"></p>
     </figure>
+  </div>
+</section>
+
+<!-- 从现场进入应用 -->
+<section class="sec" id="sceneEntry" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="scene-entry">
+      <div><span class="kicker" id="sceneEntryK" style="color:#9CCEC9"></span><h2 id="sceneEntryT"></h2><p id="sceneEntryS"></p></div>
+      <a class="btn" href="scenarios.html" id="sceneEntryBtn"></a>
+    </div>
   </div>
 </section>
 
@@ -486,6 +503,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 28px;marg
     </div>
     <div class="col">
       <b id="ftL"></b>
+      <span><a href="scenarios.html" id="ftScene"></a></span>
       <span><a href="#library" id="ftL1"></a></span>
       <span><a href="#mech" id="ftL2"></a></span>
       <span><a href="hotel-robots-site/index.html" id="ftL3"></a></span>
@@ -520,19 +538,23 @@ const UI = {
   title:{zh:'把机器人放进真实的现场，<br>让<em>场景</em>替技术说话。',en:'Put robots on real sites,<br>and let <em>scenes</em> speak for the technology.'},
   lede:{zh:'由世界机器人合作组织与中国电子学会共同发起。面向全球征集场景需求，每年遴选 1,000 个真实场景单元开展联合验证与二次开发——不只人形与具身智能，工业机器人、移动物流、商用服务、特种作业同样在这张地图上。',
         en:'Jointly initiated by WRCO and the Chinese Institute of Electronics. We call for real-world scene demand worldwide and select 1,000 scene units a year for joint validation and further development — industrial, mobile, service and special-purpose robots included, not just humanoids.'},
-  c1:{zh:'浏览场景库',en:'Browse the library'}, c2:{zh:'看参与机制',en:'How it works'},
-  s1:{zh:'类场景类型',en:'scene types'}, s2:{zh:'场景单元 / 年',en:'units per year'}, s3:{zh:'个行业',en:'industries'}, s4:{zh:'国与地区会员网络',en:'countries in network'},
+  c1:{zh:'探索应用场景',en:'Explore application scenes'}, c2:{zh:'看酒店交互样例',en:'Explore the hotel demo'},
+  sceneEntryK:{zh:'从现场进入应用',en:'Start with a real setting'},
+  sceneEntryT:{zh:'酒店、工厂、医院……机器人在哪里工作？',en:'Hotel, factory, hospital: where will robots work?'},
+  sceneEntryS:{zh:'按真实现场浏览应用任务。20 个现场均有可进入的流程示意，巡检等任务贯穿多个场景。',en:'Browse robot tasks across 20 interactive setting pages, with inspection spanning multiple scenes.'},
+  sceneEntryBtn:{zh:'查看场景总览 →',en:'Explore the scene directory →'},
+  s1:{zh:'类场景类型（示例）',en:'scene types (sample)'}, s2:{zh:'场景单元 / 年',en:'units per year'}, s3:{zh:'个行业',en:'industries'}, s4:{zh:'国与地区会员网络',en:'countries in network'},
   calT:{zh:'三层计数口径',en:'How we count'},
   k1:{zh:'场景类型',en:'Scene type'}, k1e:{zh:'行业 × 任务',en:'industry × task'},
   k2:{zh:'场景单元',en:'Scene unit'}, k2e:{zh:'空间 + 用户',en:'site + user'},
   k3:{zh:'任务实例',en:'Task step'}, k3e:{zh:'工步 + 指标',en:'step + metric'},
-  calI1:{zh:'目录与沉淀',en:'catalogue'}, calI2:{zh:'试用与验收',en:'trial & acceptance'}, calI3:{zh:'开发与考核',en:'development'},
+  calI1:{zh:'目录与沉淀 · 示例',en:'catalogue (sample)'}, calI2:{zh:'试用与验收',en:'trial & acceptance'}, calI3:{zh:'开发与考核',en:'development'},
   calNote:{zh:'对外统一表述为「每年遴选 1,000 个真实场景单元，凝练 200 类以上高价值应用场景」。<b>计数以单元为准</b>，类型用于导航。',
            en:'Public wording: "1,000 real scene units a year, distilling 200+ high-value scene types". <b>Units are the counting basis</b>; types are for navigation.'},
   libK:{zh:'场景库 · Scene Library',en:'Scene Library'},
-  libT:{zh:'十一个行业，每条只列它真用得上的任务',en:'Eleven industries, each listing only the tasks it actually uses'},
-  libS:{zh:'这里不做行业 × 任务的完整组合矩阵——酒店不会焊接，焊装线也不做客房服务，硬凑出来的交叉格没有意义。所以每个行业只列真实存在的任务组合（数字 = 该组合下的场景类型数，单位：类），并把「还没人做成的具体任务」单列成缺口格。任务族是固定的 9 族词表，行业是 11 个领域，两者都可以扩充。',
-         en:'No full industry × task matrix here: hotels do not weld and body shops do not do room service, so forced cross-cells mean nothing. Each industry lists only the combinations that really exist, with counts, plus a separately named gap for the task nobody has cracked yet. Nine fixed task families, eleven industries, both expandable.'},
+  libT:{zh:'十二个行业条带，每条只列它真用得上的任务',en:'Twelve industry lanes, each listing only the tasks it actually uses'},
+  libS:{zh:'这里不做行业 × 任务的完整组合矩阵——酒店不会焊接，焊装线也不做客房服务，硬凑出来的交叉格没有意义。所以每个行业只列真实存在的任务组合（数字 = 该组合下的场景类型数，单位：类），并把「还没人做成的具体任务」单列成缺口格。行业分类按《"机器人+"应用行动实施方案》的 10 个重点领域展开，其中制造业按体量拆成三条子带；任务族是 9 族词表。两者都可扩充。',
+         en:'No full industry × task matrix here: hotels do not weld and body shops do not do room service, so forced cross-cells mean nothing. Each industry lists only the combinations that really exist, with counts, plus a separately named gap for the task nobody has cracked yet. Industries follow the ten priority fields of the national Robot+ action plan, with manufacturing split into three sub-lanes; nine task families. Both expandable.'},
   libDemo:{zh:'演示数据 · 待接入场景库',en:'Demo data · library not yet connected'},
   formK:{zh:'形态谱系 · Robot Forms',en:'Robot Forms'},
   formT:{zh:'六类形态，一个计划',en:'Six families, one programme'},
@@ -573,6 +595,7 @@ const UI = {
   ftC:{zh:'联系',en:'Contact'},
   ftAddr:{zh:'北京市海淀区玉渊潭南路普惠南里 13 号楼',en:'Building 13, Puhuinanli, Yuyuantan South Rd, Haidian, Beijing'},
   ftL:{zh:'入口',en:'Links'},
+  ftScene:{zh:'应用场景总览',en:'Application scenes'},
   ftL1:{zh:'场景库',en:'Scene library'}, ftL2:{zh:'参与机制',en:'How it works'}, ftL3:{zh:'酒店场景样例',en:'Hotel sample'},
   dClose:{zh:'← 返回卡片列表',en:'← Back to cards'},
   dUnit:{zh:'代表单元',en:'Representative site'}, dForm:{zh:'机器人形态',en:'Robot form'},
@@ -621,10 +644,15 @@ function setLang(){
   document.getElementById('hLede').textContent = T(UI.lede);
   document.getElementById('hCta1').textContent = T(UI.c1);
   document.getElementById('hCta2').textContent = T(UI.c2);
+  document.getElementById('nScenes').textContent = L==='zh'?'应用场景':'Scenes';
   document.getElementById('nLib').textContent = L==='zh'?'场景库':'Library';
   document.getElementById('nForm').textContent = L==='zh'?'形态谱系':'Forms';
   document.getElementById('nMech').textContent = L==='zh'?'参与机制':'Mechanism';
   document.getElementById('nEco').textContent = L==='zh'?'生态':'Ecosystem';
+  document.getElementById('sceneEntryK').textContent = T(UI.sceneEntryK);
+  document.getElementById('sceneEntryT').textContent = T(UI.sceneEntryT);
+  document.getElementById('sceneEntryS').textContent = T(UI.sceneEntryS);
+  document.getElementById('sceneEntryBtn').textContent = T(UI.sceneEntryBtn);
   document.getElementById('calT').textContent = T(UI.calT);
   document.getElementById('calK1').textContent = T(UI.k1); document.getElementById('calK1e').textContent = T(UI.k1e);
   document.getElementById('calK2').textContent = T(UI.k2); document.getElementById('calK2e').textContent = T(UI.k2e);
@@ -670,6 +698,7 @@ function setLang(){
   document.getElementById('ftC').textContent = T(UI.ftC);
   document.getElementById('ftAddr').textContent = T(UI.ftAddr);
   document.getElementById('ftL').textContent = T(UI.ftL);
+  document.getElementById('ftScene').textContent = T(UI.ftScene);
   document.getElementById('ftL1').textContent = T(UI.ftL1);
   document.getElementById('ftL2').textContent = T(UI.ftL2);
   document.getElementById('ftL3').textContent = T(UI.ftL3);
@@ -722,7 +751,7 @@ function renderBands(){
     return `<div class="band" data-ind="${ind.id}" data-on="${S.industry===ind.id}">
       <button class="band-h" data-ind="${ind.id}" aria-pressed="${S.industry===ind.id}">
         <span class="no">${ind.no}</span>
-        <b>${T(ind.name)}</b>
+        <b>${ind.group?`<span class="ptag">${T(ind.group)}</span>`:''}${T(ind.name)}</b>
         <em>${tot} ${L==='zh'?'类':'types'} · ${b.band.length} ${L==='zh'?'组合':'combos'}${b.gaps.length?` + ${b.gaps.length} ${L==='zh'?'缺口':'gaps'}`:''}</em>
       </button>
       <div class="band-body">${chips}${gaps}</div>
@@ -750,11 +779,14 @@ function renderBands(){
   const combos = Object.values(D.BANDS).reduce((a,b)=>a+b.band.length,0);
   const gapCount = Object.values(D.BANDS).reduce((a,b)=>a+b.gaps.length,0);
   document.getElementById('libCounts').textContent =
-    `${D.INDUSTRIES.length} ${L==='zh'?'行业':'industries'} · ${combos} ${L==='zh'?'组合':'combos'} · ${gapCount} ${L==='zh'?'缺口':'gaps'}`;
+    `${D.INDUSTRIES.length} ${L==='zh'?'行业':'industries'} · ${combos} ${L==='zh'?'组合':'combos'} · ${gapCount} ${L==='zh'?'缺口':'gaps'}${L==='zh'?' · 数值为示例':' · values are sample'}`;
   document.getElementById('libFoot').innerHTML =
     `<span><b>${D.totalTypes}</b> ${L==='zh'?'类场景类型（演示）':'scene types (demo)'}</span>
      <span><b>${combos}</b> ${L==='zh'?'个真实存在的行业×任务组合':'real industry × task combinations'}</span>
-     <span><b>${gapCount}</b> ${L==='zh'?'个已命名缺口 = 可直接申报':'named gaps, open to apply'}</span>`;
+     <span><b>${gapCount}</b> ${L==='zh'?'个已命名缺口 = 可直接申报':'named gaps, open to apply'}</span>
+     <span style="flex:1 0 100%;color:#8A94A6;font-size:11.5px">${L==='zh'
+       ? '行业口径：《"机器人+"应用行动实施方案》（工信部联通装〔2022〕187 号）的 10 个重点领域，制造业细分三条子带。计划启动公告本身未发布行业清单，此为本页工作口径。'
+       : 'Industry taxonomy: the ten priority fields of the Robot+ action plan (MIIT No. 187, 2022), manufacturing split into three lanes. The programme launch notice itself did not publish an industry list; this is a working taxonomy.'}</span>`;
 }
 
 /* ---------- filter bar ---------- */

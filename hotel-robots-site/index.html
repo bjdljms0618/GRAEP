@@ -169,13 +169,14 @@ a.sup:hover{border-color:var(--ink);background:var(--teal-soft)}
   .grp{flex:0 0 auto;min-width:220px}
 }
 </style>
+<link rel="stylesheet" href="../scene-pages/supplier.css">
 </head>
 <body>
 
 <div class="app">
   <header class="top">
     <div class="brand">
-      <a href="../index.html" style="font-size:12px;font-weight:700;color:#5C6B80;text-decoration:none;border:1px solid #D9E2EE;border-radius:999px;padding:3px 10px;white-space:nowrap">← 场景库 / Library</a>
+      <a href="../scenarios.html" style="font-size:12px;font-weight:700;color:#5C6B80;text-decoration:none;border:1px solid #D9E2EE;border-radius:999px;padding:3px 10px;white-space:nowrap">← 应用场景 / Scenes</a>
       <h1 id="h1"></h1>
     </div>
     <div class="top-r">
@@ -219,7 +220,9 @@ a.sup:hover{border-color:var(--ink);background:var(--teal-soft)}
 </div>
 
 <script src="data.js"></script>
+<script src="../scene-pages/supplier-data.js"></script>
 <script>
+const SUP=window.WRCO_SUPPLIERS;
 const D = window.WRCO_DATA;
 let L = 'zh';
 try{ const s=localStorage.getItem('wrco-lang'); if(s==='en'||s==='zh') L=s; }catch(e){}
@@ -693,12 +696,12 @@ function hwItem(k,i,on,sc){
   }).join(''):`<span class="none">${T(UI.supTbd)}</span>`;
   const note=m.supNote?`<div class="supnote">${esc(T(m.supNote))}</div>`:'';
   return `<div class="item ${on?'on':''}" data-hk="${k}"><span class="no">${i}</span><div><h4>${esc(T(m.name))}${on?`<span class="now">${T(UI.now)}</span>`:''}</h4><p>${esc(T(m.role))}</p>
-    <div class="spec"><b>${T(UI.spec)}：</b>${esc(T(m.spec))}</div><div class="supwrap"><b>${T(UI.sup)}</b>${sups}</div>${note}</div></div>`;
+    <div class="spec"><b>${T(UI.spec)}：</b>${esc(T(m.spec))}</div><div class="supwrap"><b>${T(UI.sup)}</b>${sups}</div>${!m.suppliers?.length?SUP.line(SUP.hw[k],L):''}${note}</div></div>`;
 }
 function swItem(k,i,on,sc){
   const t=D.SOFTWARE[k]; const used=sc?stepsUsing(sc,k,'sw'):[];
   return `<div class="item sw ${on?'on':''}" data-sk="${k}"><span class="no">${i}</span><div><h4>${esc(T(t.name))}${on?`<span class="now">${T(UI.now)}</span>`:''}</h4><p>${esc(T(t.desc))}</p>
-    ${used.length?`<div class="sup">${T(UI.usedIn)}：${used.join(', ')}</div>`:''}</div></div>`;
+    ${used.length?`<div class="sup">${T(UI.usedIn)}：${used.join(', ')}</div>`:''}${SUP.line(SUP.sw[k],L)}</div></div>`;
 }
 function renderInspector(){
   const box=$('insp'), sc=focusScene(), st=sc.steps[sc.rt.i]; const I=S.insp;
@@ -707,7 +710,7 @@ function renderInspector(){
     box.innerHTML=`<div><h2>${esc(T(sc.name))}</h2><p class="sub">${esc(T(sc.summary))}</p></div>
       <p class="sec-t">${T(UI.robots)}</p>
       <div class="robots">${Object.entries(sc.actors).map(([id,a])=>`<button class="rcard" data-robot="${id}">${heroSVG(a.form)}<b>${esc(T(a.name))}</b><small>${esc(T(D.ROBOTS[a.form].name))}</small></button>`).join('')}</div>
-      <p class="note">${T(UI.clickRobot)}</p>
+      <div class="hotel-supplier-index">${[...new Set(Object.values(sc.actors).map(a=>a.form))].map(form=>`<div class="supplier-index-row"><b>${esc(T(D.ROBOTS[form].name))}</b>${SUP.line(SUP.hotel[form],L,'oem')}</div>`).join('')}</div><p class="note">${T(UI.clickRobot)}</p>
       ${facs.length?`<p class="sec-t">${T(UI.facs)}</p><div class="kv">${facs.map(t=>`<button class="chip hw" data-factype="${t}">${esc(T(D.FACILITY_TYPES[t].name))}</button>`).join('')}</div>`:''}
       <p class="sec-t">${T(UI.techs)}</p>
       <div class="kv">${[...sc.techSW].map(k=>`<button class="chip sw" data-sw="${k}">${esc(T(D.SOFTWARE[k].name))}</button>`).join('')}</div>
@@ -730,7 +733,7 @@ function renderInspector(){
     const curHW=isActive?(st.hw||[]):[], curSW=isActive?(st.sw||[]):[];
     box.innerHTML=`<button class="back" data-back>${T(UI.back)}</button>
       <div><p class="sec-t">${T(UI.form)}</p><h2>${esc(T(R0.name))}</h2><p class="sub">${esc(T(a.name))} · ${esc(T(R0.tagline))}</p></div>
-      <div class="hero">${heroSVG(a.form,I.tab==='hw'?hs:null,I.hl)}</div>
+      ${SUP.line(SUP.hotel[a.form],L,'oem')}<div class="hero">${heroSVG(a.form,I.tab==='hw'?hs:null,I.hl)}</div>
       <div class="tabs" role="tablist"><button role="tab" data-tab="hw" aria-selected="${I.tab==='hw'}">${T(UI.hwTab)} · ${hs.length}</button><button role="tab" data-tab="sw" aria-selected="${I.tab==='sw'}">${T(UI.swTab)} · ${R0.sw.length}</button></div>
       ${I.tab==='hw'?`<p class="note">${T(UI.hsNote)}</p><div class="list">${hs.map(([k],i)=>hwItem(k,i+1,curHW.includes(k)||I.hl===k,sc)).join('')}</div>`
         :`<div class="list">${R0.sw.map((k,i)=>swItem(k,i+1,curSW.includes(k)||I.hl===k,sc)).join('')}</div>`}`;

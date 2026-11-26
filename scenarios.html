@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="世界机器人合作组织全球机器人应用探索计划：按酒店、工厂、医院、仓储等真实现场浏览机器人应用。">
+<title>应用场景总览 · 全球机器人应用探索计划</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--navy:#10223C;--blue:#0F4C97;--teal:#0B8F7E;--muted:#586A80;--line:#D9E2EE;--paper:#F4F7FB;--white:#fff;--font:Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--navy);font:14px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding:0 28px}
+.top{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.top .wrap{min-height:68px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;min-width:0}
+.brand svg{width:32px;height:32px;flex:none}
+.brand span{line-height:1.24}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.06em;margin-top:3px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13px;font-weight:700}
+.nav a:hover{color:var(--blue)}
+.switch{border:1px solid var(--line);border-radius:100px;display:flex;padding:2px;margin-left:10px}
+.switch button{border:0;background:transparent;border-radius:100px;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;padding:4px 10px}
+.switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.hero{background:radial-gradient(circle at 88% 0%,#DAEAFB 0,transparent 36%),linear-gradient(135deg,#fff 5%,#EDF4FC 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:70px;padding-bottom:74px;display:grid;grid-template-columns:1.08fr .92fr;gap:70px;align-items:center}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--blue)}
+h1{font-size:clamp(38px,4.1vw,62px);line-height:1.18;letter-spacing:-.035em;margin:16px 0 20px;font-weight:900}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:16px;color:var(--muted);max-width:39em;margin:0;line-height:1.78}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.button{display:inline-flex;align-items:center;justify-content:center;border-radius:100px;border:1px solid var(--line);padding:10px 19px;font-weight:800;background:#fff;transition:transform .15s,border-color .15s}
+.button:hover{transform:translateY(-2px);border-color:var(--blue)}
+.button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.model{background:var(--navy);border-radius:24px;padding:24px;color:#fff;box-shadow:0 22px 55px -30px #254d87;position:relative;overflow:hidden}
+.model:before{content:"";position:absolute;width:300px;height:300px;right:-130px;top:-140px;border:1px solid #6BAAC766;border-radius:50%;box-shadow:0 0 0 65px #46789A18,0 0 0 130px #46789A14}
+.model > *{position:relative}
+.model-head{font-size:11px;letter-spacing:.13em;font-weight:800;color:#96B7D9;margin-bottom:18px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px}
+.flow div{background:#ffffff12;border:1px solid #ffffff2c;padding:15px 11px;border-radius:12px;min-height:88px}
+.flow b{font-size:15px;display:block}
+.flow span{display:block;font-size:11px;color:#BDD0E5;margin-top:4px}
+.flow i{font-style:normal;color:#72C8C0}
+.model-bottom{border-top:1px solid #ffffff30;margin-top:20px;padding-top:16px;color:#CAD7E7;font-size:12px}
+.section{padding:68px 0 76px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.kicker{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.12em}
+h2{font-size:30px;line-height:1.3;margin:8px 0 6px;letter-spacing:-.02em}
+.sub{margin:0;color:var(--muted);font-size:14px;max-width:700px}
+.count{white-space:nowrap;color:var(--muted);font-size:12px;font-weight:700}
+.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:25px}
+.filters{display:flex;flex-wrap:wrap;gap:7px;flex:1}
+.filter{border:1px solid var(--line);border-radius:100px;background:#fff;padding:7px 14px;color:var(--muted);font-weight:700;font-size:12px;cursor:pointer}
+.filter:hover{border-color:var(--blue);color:var(--blue)}
+.filter[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.search{min-width:220px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:100px;padding:0 14px;color:var(--muted)}
+.search:focus-within{border-color:var(--blue)}
+.search input{border:0;outline:0;background:none;padding:9px 0;width:195px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.scene{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;min-width:0;scroll-margin-top:90px}
+.scene:hover{border-color:#B5CEE8;box-shadow:0 12px 30px -27px #22466E}
+.scene.featured{border-color:#98C6D8;background:linear-gradient(150deg,#F6FBFC,#fff 55%)}
+.scene-head{display:flex;align-items:start;gap:13px}
+.icon{width:48px;height:48px;border-radius:13px;background:#E9F1FA;color:var(--blue);display:grid;place-items:center;flex:none}
+.featured .icon{background:#DDF2EF;color:var(--teal)}
+.icon svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.scene h3{font-size:20px;line-height:1.3;margin:0}
+.scene .en{font-size:10px;letter-spacing:.07em;color:var(--muted);font-weight:800;margin:4px 0 0}
+.status{margin-left:auto;white-space:nowrap;border-radius:100px;background:#EEF2F7;color:#607087;font-size:10px;font-weight:800;padding:4px 8px}
+.featured .status{color:#077968;background:#DDF2EB}
+.intro{color:var(--muted);font-size:13px;min-height:62px;margin:17px 0 16px}
+.label{font-size:10px;color:var(--blue);font-weight:900;letter-spacing:.11em;margin:0 0 9px}
+.tasks{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.tasks li{background:#F4F7FB;border:1px solid #E8EEF5;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;display:flex;gap:8px;align-items:baseline}
+.tasks li:before{content:"";width:5px;height:5px;background:var(--teal);border-radius:50%;flex:none}
+.tasks a{display:block;width:100%}.tasks a:hover{color:var(--blue);text-decoration:underline}
+.task-maturity{font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}.task-maturity i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.challenge{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.challenge b{color:var(--navy)}
+.scene-bottom{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.scene-bottom a{color:var(--blue);font-weight:800;font-size:13px}
+.scene-bottom a:hover{text-decoration:underline}
+.scene-bottom span{color:#8190A2;font-size:11px}
+.empty{padding:50px 20px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+.empty[hidden],.scene[hidden]{display:none}
+.note{margin-top:28px;border-left:3px solid var(--teal);background:#EAF4F4;border-radius:0 12px 12px 0;padding:14px 18px;font-size:12px;color:#3F5861}
+footer{border-top:1px solid var(--line);background:#fff;padding:32px 0;color:var(--muted);font-size:12px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer b{color:var(--navy)}
+footer a{font-weight:700;color:var(--blue)}
+@media(max-width:1050px){.hero .wrap{grid-template-columns:1fr;gap:35px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.wrap{padding:0 18px}.top .wrap{min-height:62px}.brand small,.nav a:not(:first-child){display:none}.nav{gap:5px}.switch{margin-left:0}.hero .wrap{padding-top:48px;padding-bottom:52px}.lead{font-size:14px}.model{padding:18px}.flow{gap:4px}.flow div{padding:10px 7px;min-height:82px}.flow b{font-size:12px}.flow span{font-size:9px}.section{padding:48px 0}.section-head{align-items:start;flex-direction:column;gap:5px}.grid{grid-template-columns:1fr}.search,.search input{width:100%}.intro{min-height:0}h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="返回全球机器人应用探索计划首页">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#0F4C97" stroke-width="2.4"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#0F4C97" stroke-width="1.6"/><ellipse cx="20" cy="20" rx="7" ry="17" fill="none" stroke="#0F4C97" stroke-width="1.6"/><circle cx="20" cy="20" r="5" fill="#0F4C97"/></svg>
+      <span id="brand">全球机器人应用探索计划<small>WORLD ROBOT COOPERATION ORGANIZATION</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航"><a href="index.html" id="navHome">首页</a><a href="#explore" id="navScenes">应用场景</a></nav>
+    <div class="switch" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" id="eyebrow">GLOBAL ROBOT APPLICATION EXPLORATION</span>
+        <h1 id="heroTitle">从真实现场出发，<br>找到机器人的<em>应用</em>。</h1>
+        <p class="lead" id="heroLead">酒店、工厂、医院、仓库……每个现场都有自己的空间、流程与人。选择一个场景，查看机器人能承担什么任务、如何与现有系统协作，以及下一步需要验证什么。</p>
+        <div class="hero-actions"><a href="#explore" class="button primary" id="browse">浏览全部场景 ↓</a><a href="hotel-robots-site/index.html" class="button" id="hotelLink">酒店样例 →</a><a href="factory-robots-site/index.html" class="button" id="factoryLink">工厂样例 →</a></div>
+      </div>
+      <div class="model" aria-label="从现场到应用任务再到技术验证的结构">
+        <div class="model-head" id="modelHead">场景不是行业标签，而是可执行的任务现场</div>
+        <div class="flow">
+          <div><b id="flow1">真实现场</b><span id="flow1s">空间 · 人员 · 系统</span></div><i aria-hidden="true">→</i>
+          <div><b id="flow2">应用任务</b><span id="flow2s">动作 · 交接 · 流程</span></div><i aria-hidden="true">→</i>
+          <div><b id="flow3">验证问题</b><span id="flow3s">边界 · 指标 · 复用</span></div>
+        </div>
+        <div class="model-bottom" id="modelBottom">20 个现场可进入，巡检贯穿多个应用场景。</div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="explore">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="kicker" id="kicker">APPLICATION SCENES</span><h2 id="sectionTitle">选择一个现场，展开应用</h2><p class="sub" id="sectionSub">每个现场都有可浏览的任务流程示意。巡检是跨现场的应用任务，可用下方筛选查看。</p></div>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="场景分类"></div>
+        <button class="filter" id="patrolFilter" type="button" aria-pressed="false">仅看巡检</button>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索场景或应用任务" aria-label="搜索场景或应用任务"></label>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden></div>
+      <div class="note" id="note">所有子页均为技术流程示意；任务方向不构成已落地案例、产品能力或计划遴选结果。</div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span><b id="footerTitle">全球机器人应用探索计划</b> · <span id="footerOrg">世界机器人合作组织</span></span><a href="index.html" id="footerBack">返回首页 ↑</a></div></footer>
+<script src="scenarios-data.js"></script>
+<script src="scene-pages/detail-data.js"></script>
+<script src="scene-pages/site-components.js"></script>
+<script src="scene-pages/restaurant-data.js"></script>
+<script src="factory-robots-site/data.js"></script>
+<script src="hotel-robots-site/data.js"></script>
+<script>
+const data=window.WRCO_SCENARIOS;
+const groups=[
+  {id:'all',name:{zh:'全部现场',en:'All scenes'}},
+  {id:'industry',name:{zh:'生产与物流',en:'Production & logistics'}},
+  {id:'service',name:{zh:'生活与商业',en:'Life & commerce'}},
+  {id:'care',name:{zh:'医疗与照护',en:'Health & care'}},
+  {id:'field',name:{zh:'户外与能源',en:'Field & energy'}},
+  {id:'public',name:{zh:'公共空间',en:'Public spaces'}}
+];
+const copy={
+  zh:{brand:'全球机器人应用探索计划',home:'首页',scenes:'应用场景',title:'从真实现场出发，<br>找到机器人的<em>应用</em>。',lead:'酒店、工厂、医院、仓库……每个现场都有自己的空间、流程与人。选择一个场景，查看机器人能承担什么任务、如何与现有系统协作，以及下一步需要验证什么。',browse:'浏览全部场景 ↓',hotel:'酒店样例 →',factory:'工厂样例 →',modelHead:'场景不是行业标签，而是可执行的任务现场',flow:['真实现场','空间 · 人员 · 系统','应用任务','动作 · 交接 · 流程','验证问题','边界 · 指标 · 复用'],modelBottom:'20 个现场可进入，巡检贯穿多个应用场景。',sectionTitle:'选择一个现场，展开应用',sectionSub:'每个现场都有可浏览的任务流程示意。巡检是跨现场的应用任务，可用下方筛选查看。',patrol:'仅看巡检',search:'搜索场景或应用任务',statusLive:'交互样例',statusPlanned:'内容规划中',tasks:'应用任务',challenge:'关键问题',open:'查看场景拆解 →',pending:'详细拆解待制作',empty:'没有匹配的场景。换个关键词或选择“全部现场”试试。',count:n=>`显示 ${n} / ${data.length} 个场景`,note:'所有子页均为技术流程示意；任务方向不构成已落地案例、产品能力或计划遴选结果。',org:'世界机器人合作组织',back:'返回首页 ↑'},
+  en:{brand:'Global Robot Application Exploration Program',home:'Home',scenes:'Scenes',title:'Start with a real place.<br>Find where robots <em>work</em>.',lead:'Hotels, factories, hospitals and warehouses each have their own spaces, people and workflows. Choose a setting to explore the tasks robots could take on, the systems they must work with and what needs validation.',browse:'Browse all scenes ↓',hotel:'Hotel demo →',factory:'Factory demo →',modelHead:'A scene is a working environment, not an industry label',flow:['Real site','Space · people · systems','Application','Actions · hand-offs · workflow','Validation','Limits · metrics · reuse'],modelBottom:'Explore 20 settings; inspection spans many of them.',sectionTitle:'Choose a setting. Explore its tasks.',sectionSub:'Every setting has an interactive task-flow illustration. Use the inspection filter to compare settings.',patrol:'Inspection only',search:'Search scenes or tasks',statusLive:'Interactive demo',statusPlanned:'Content planned',tasks:'APPLICATIONS',challenge:'KEY QUESTION',open:'Explore scene breakdown →',pending:'Breakdown to follow',empty:'No scenes match. Try another term or select All scenes.',count:n=>`Showing ${n} / ${data.length} scenes`,note:'All subpages illustrate technical workflows. Listed tasks do not imply deployment, verified capability or programme selection.',org:'World Robot Cooperation Organization',back:'Back to home ↑'}
+};
+const icons={
+  hotel:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2m4 0h1M9 11h2m4 0h1M9 15h2m4 0h1M11 21v-3h3v3"/>',
+  factory:'<path d="M3 21V9l6 4V9l6 4V5h6v16z"/><path d="M6 17h2m4 0h2m4 0h2"/>',
+  warehouse:'<path d="m2 9 10-6 10 6v12H2zM2 9h20M8 21v-8h8v8M8 16h8"/>',
+  hospital:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M12 7v7M8.5 10.5h7M9 21v-4h6v4"/>',
+  eldercare:'<path d="M7 21v-6h10v6M6 16a6 6 0 0 1 12 0M12 5c-2-3-6 0-3 3l3 3 3-3c3-3-1-6-3-3z"/>',
+  farm:'<path d="M12 21v-9M12 15c-5 0-7-3-7-7 4 0 7 2 7 7zm0-3c0-4 3-7 7-7 0 4-2 7-7 7zM4 21h16"/>',
+  construction:'<path d="M3 21h18M6 21V5h12v16M9 9h2m3 0h1M9 13h2m3 0h1M10 21v-4h4v4"/>',
+  energy:'<path d="m13 2-8 11h6l-1 9 9-12h-6z"/>',
+  city:'<path d="M3 21V10h6v11M9 21V4h6v17m0 0V9h6v12M5 13h2m-2 3h2m4-8h2m-2 4h2m-2 4h2m4-3h2m-2 4h2"/>',
+  retail:'<path d="M4 9h16l-1-5H5zM5 9v12h14V9M9 21v-8h6v8"/>',
+  education:'<path d="m2 9 10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6M22 9v8"/>',
+  home:'<path d="m3 11 9-8 9 8v10H3zM9 21v-7h6v7"/>'
+};
+const byId=id=>document.getElementById(id);
+let lang='zh',sector='all',patrolOnly=false;
+try{let saved=localStorage.getItem('wrco-home-lang');if(saved==='en'||saved==='zh')lang=saved}catch(e){}
+const tr=x=>x[lang];
+const hotelRoutes=['delivery-low','laundry','housekeeping','patrol'];
+const factoryRoutes=['machine-tending','assembly','inspection','equipment-patrol','line-supply'];
+function applicationMaturity(site,index){
+ if(site.id==='hotel'){const scene=window.WRCO_DATA.SCENES.find(x=>x.id===hotelRoutes[index]);return window.WRCO_DATA.MATURITY[scene?.maturity]}
+ if(site.id==='factory'){const id=factoryRoutes[index],key=id==='equipment-patrol'?'pilot':'commercial';return window.WRCO_FACTORY.MATURITY[key]}
+ if(site.id==='restaurant'){const app=window.WRCO_RESTAURANT.scenes[index];return window.WRCO_RESTAURANT.MATURITY[app.maturity]}
+ const app=window.WRCO_SCENE_DETAILS[site.id]?.apps[index],c=window.WRCO_SITE_COMPONENTS;if(!app)return null;const m=c.maturity[c.status(site.id,index,app.mode)];return {name:m.label,color:m.color};
+}
+function applicationLink(site,index){
+  if(!site.href)return '#explore';
+  const hash=site.id==='hotel'?hotelRoutes[index]:site.id==='factory'?factoryRoutes[index]:String(index+1);
+  return `${site.href}#${hash}`;
+}
+function render(){
+  const c=copy[lang];document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  document.title=lang==='zh'?'应用场景总览 · 全球机器人应用探索计划':'Application Scenes · WRCO';
+  byId('brand').firstChild.textContent=c.brand;
+  byId('navHome').textContent=c.home;byId('navScenes').textContent=c.scenes;
+  byId('heroTitle').innerHTML=c.title;byId('heroLead').textContent=c.lead;
+  byId('browse').textContent=c.browse;byId('hotelLink').textContent=c.hotel;byId('factoryLink').textContent=c.factory;
+  byId('modelHead').textContent=c.modelHead;
+  c.flow.forEach((x,i)=>byId(['flow1','flow1s','flow2','flow2s','flow3','flow3s'][i]).textContent=x);
+  byId('modelBottom').textContent=c.modelBottom;
+  byId('sectionTitle').textContent=c.sectionTitle;byId('sectionSub').textContent=c.sectionSub;
+  byId('patrolFilter').textContent=c.patrol;byId('patrolFilter').setAttribute('aria-pressed',String(patrolOnly));
+  byId('search').placeholder=c.search;byId('search').setAttribute('aria-label',c.search);
+  byId('filters').setAttribute('aria-label',lang==='zh'?'场景分类':'Scene categories');
+  byId('note').textContent=c.note;byId('footerTitle').textContent=c.brand;byId('footerOrg').textContent=c.org;byId('footerBack').textContent=c.back;
+  document.querySelector('.brand').setAttribute('aria-label',lang==='zh'?'返回首页':'Back to home');
+  document.querySelector('.model').setAttribute('aria-label',c.modelHead);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  byId('filters').innerHTML=groups.map(g=>`<button class="filter" type="button" data-sector="${g.id}" aria-pressed="${sector===g.id}">${tr(g.name)}</button>`).join('');
+  const term=byId('search').value.trim().toLocaleLowerCase();
+  const filtered=data.filter(s=>(sector==='all'||s.sector===sector)&&(!patrolOnly||s.applications.some(a=>/巡检|巡逻|巡护/.test(a.zh)))&&(!term||[s.name.zh,s.name.en,s.intro.zh,s.intro.en,...s.applications.flatMap(a=>[a.zh,a.en])].join(' ').toLocaleLowerCase().includes(term)));
+  byId('grid').innerHTML=filtered.map(s=>`<article class="scene ${s.status==='live'?'featured':''}" id="${s.id}">
+    <div class="scene-head"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[s.icon]}</svg></div><div><h3>${tr(s.name)}</h3><p class="en">${s.en}</p></div><span class="status">${s.status==='live'?c.statusLive:c.statusPlanned}</span></div>
+    <p class="intro">${tr(s.intro)}</p><p class="label">${c.tasks}</p><ul class="tasks">${s.applications.map((a,i)=>{const m=applicationMaturity(s,i);return `<li><a href="${applicationLink(s,i)}">${tr(a)}</a>${m?`<span class="task-maturity"><i style="background:${m.color}"></i>${tr(m.name)}</span>`:''}</li>`}).join('')}</ul>
+    <p class="challenge"><b>${c.challenge} · </b>${tr(s.challenge)}</p>
+    <div class="scene-bottom">${s.href?`<a href="${patrolOnly?applicationLink(s,s.applications.findIndex(a=>/巡检|巡逻|巡护/.test(a.zh))):s.href}">${c.open}</a>`:`<span>${c.pending}</span>`}</div>
+  </article>`).join('');
+  byId('count').textContent=c.count(filtered.length);
+  byId('empty').hidden=filtered.length>0;byId('empty').textContent=c.empty;
+}
+byId('filters').addEventListener('click',e=>{const b=e.target.closest('[data-sector]');if(b){sector=b.dataset.sector;render()}});
+byId('patrolFilter').addEventListener('click',()=>{patrolOnly=!patrolOnly;render()});
+byId('search').addEventListener('input',render);
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('wrco-home-lang',lang)}catch(e){}render()}));
+render();
+</script>
+</body>
+</html>

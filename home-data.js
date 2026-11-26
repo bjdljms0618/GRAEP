@@ -9,19 +9,23 @@
 window.WRCO_HOME = (function () {
 const S = (zh, en) => ({ zh, en });
 
-/* ---------- 行业：11 个领域（按工信部"机器人+"应用领域口径，可扩充） ---------- */
+/* ---------- 行业：按《"机器人+"应用行动实施方案》（工信部联通装〔2022〕187 号）
+ * 的 10 个重点领域展开；其中"制造业"按体量拆成 3 条子带，故共 12 条。
+ * 注意：计划的启动公告本身没有发布行业清单，这套分类是工作口径，可调整。
+ * ---------- */
 const INDUSTRIES = [
-  { id:'auto',   no:'01', name:S('汽车与零部件','Automotive & Parts') },
-  { id:'elec',   no:'02', name:S('3C 与半导体','Electronics & Semiconductor') },
-  { id:'mfg',    no:'03', name:S('一般制造','General Manufacturing') },
-  { id:'logi',   no:'04', name:S('仓储与物流','Warehousing & Logistics') },
-  { id:'agri',   no:'05', name:S('农业与林业','Agriculture & Forestry') },
-  { id:'build',  no:'06', name:S('建筑与基建','Construction') },
-  { id:'energy', no:'07', name:S('能源与电力','Energy & Power') },
-  { id:'med',    no:'08', name:S('医疗与健康','Healthcare') },
-  { id:'elder',  no:'09', name:S('养老与康复','Elderly Care & Rehab') },
-  { id:'biz',    no:'10', name:S('商业与酒店','Retail, Hotel & Food') },
-  { id:'safe',   no:'11', name:S('安全应急与极限','Safety, Emergency & Extreme') },
+  { id:'auto',   no:'01', name:S('汽车与零部件','Automotive & Parts'), group:S('制造业','Manufacturing') },
+  { id:'elec',   no:'02', name:S('3C 与半导体','Electronics & Semiconductor'), group:S('制造业','Manufacturing') },
+  { id:'mfg',    no:'03', name:S('一般制造','General Manufacturing'), group:S('制造业','Manufacturing') },
+  { id:'agri',   no:'04', name:S('农业与林业','Agriculture & Forestry') },
+  { id:'build',  no:'05', name:S('建筑与基建','Construction') },
+  { id:'energy', no:'06', name:S('能源与电力','Energy & Power') },
+  { id:'logi',   no:'07', name:S('商贸物流','Trade & Logistics') },
+  { id:'med',    no:'08', name:S('医疗健康','Healthcare') },
+  { id:'elder',  no:'09', name:S('养老服务与康复','Elderly Care & Rehabilitation') },
+  { id:'edu',    no:'10', name:S('教育实训','Education & Training') },
+  { id:'biz',    no:'11', name:S('商业与社区服务','Retail, Hotel & Community') },
+  { id:'safe',   no:'12', name:S('安全应急与极限环境','Safety, Emergency & Extreme') },
 ];
 
 /* ---------- 任务族词表：9 族（是标签体系，不是强制维度） ---------- */
@@ -79,6 +83,10 @@ const BANDS = {
   biz: {
     band:[ {t:'handle',n:2},{t:'inspect',n:1},{t:'clean',n:4},{t:'deliver',n:6},{t:'patrol',n:2},{t:'care',n:3} ],
     gaps:[ {t:'care', name:S('客房做房：铺床与布草折叠','Room turnover: bed making and linen folding')} ],
+  },
+  edu: {
+    band:[ {t:'handle',n:1},{t:'patrol',n:2},{t:'care',n:4} ],
+    gaps:[ {t:'care', name:S('面向真实产线的实训考核与安全边界','Assessing training on real production lines, safely')} ],
   },
   safe: {
     band:[ {t:'handle',n:1},{t:'inspect',n:1},{t:'deliver',n:1},{t:'patrol',n:6},{t:'care',n:5} ],
