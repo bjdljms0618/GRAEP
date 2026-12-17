@@ -269,6 +269,13 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 28px;marg
   .party{border-right:0;border-bottom:1px solid var(--line)}
   .sec{padding:56px 0}
 }
+.atlas-entry{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.atlas-link{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border:1px solid #D6CBE8;border-radius:16px;text-decoration:none;background:linear-gradient(130deg,#F8F4FE,#fff);transition:transform .2s,box-shadow .2s}
+.atlas-link:last-child{background:linear-gradient(130deg,#ECF7F7,#fff);border-color:#CBE4E0}
+.atlas-link:hover{transform:translateY(-3px);box-shadow:0 12px 26px -20px #372465}
+.atlas-link b{display:block;font-size:18px;color:#392268}.atlas-link:last-child b{color:#166F74}
+.atlas-link small{color:#738092;font-size:11px}.atlas-link i{font-style:normal;font-size:25px;color:#7A58AF}
+@media(max-width:620px){.atlas-entry{grid-template-columns:1fr}.atlas-link{padding:15px 17px}}
 </style>
 </head>
 <body>
@@ -287,6 +294,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 28px;marg
     </div>
     <nav class="nav">
       <a href="scenarios.html" id="nScenes">应用场景</a>
+      <a href="atlas-china.html" id="nAtlas">互动图谱</a>
       <a href="#library" id="nLib">场景库</a>
       <a href="#forms" id="nForm">形态谱系</a>
       <a href="#mech" id="nMech">参与机制</a>
@@ -337,6 +345,12 @@ footer{border-top:1px solid var(--line);background:#fff;padding:36px 0 28px;marg
       <div><span class="kicker" id="sceneEntryK" style="color:#9CCEC9"></span><h2 id="sceneEntryT"></h2><p id="sceneEntryS"></p></div>
       <a class="btn" href="scenarios.html" id="sceneEntryBtn"></a>
     </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0;padding-bottom:0" aria-label="互动图谱">
+  <div class="wrap atlas-entry">
+    <a class="atlas-link" href="atlas-china.html"><span><b id="atlasChina">中国机器人应用产业全景图</b><small id="atlasChinaSub">产业链 · 半圆场景图 · 企业矩阵</small></span><i aria-hidden="true">↗</i></a>
   </div>
 </section>
 
@@ -645,6 +659,9 @@ function setLang(){
   document.getElementById('hCta1').textContent = T(UI.c1);
   document.getElementById('hCta2').textContent = T(UI.c2);
   document.getElementById('nScenes').textContent = L==='zh'?'应用场景':'Scenes';
+  document.getElementById('nAtlas').textContent = L==='zh'?'互动图谱':'Atlas';
+  document.getElementById('atlasChina').textContent = L==='zh'?'中国机器人应用产业全景图':'China Robotics Industry Panorama';
+  document.getElementById('atlasChinaSub').textContent = L==='zh'?'产业链 · 半圆场景图 · 企业矩阵':'Value chain · application wheel · enterprise matrix';
   document.getElementById('nLib').textContent = L==='zh'?'场景库':'Library';
   document.getElementById('nForm').textContent = L==='zh'?'形态谱系':'Forms';
   document.getElementById('nMech').textContent = L==='zh'?'参与机制':'Mechanism';

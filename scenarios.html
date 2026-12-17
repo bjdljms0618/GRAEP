@@ -90,12 +90,17 @@ h2{font-size:30px;line-height:1.3;margin:8px 0 6px;letter-spacing:-.02em}
 .empty{padding:50px 20px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
 .empty[hidden],.scene[hidden]{display:none}
 .note{margin-top:28px;border-left:3px solid var(--teal);background:#EAF4F4;border-radius:0 12px 12px 0;padding:14px 18px;font-size:12px;color:#3F5861}
+.atlas-bridge{display:grid;grid-template-columns:1fr;gap:12px;padding-top:20px}
+.atlas-bridge a{background:#fff;border:1px solid #D9D1E8;border-radius:15px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;transition:transform .2s,border-color .2s}
+.atlas-bridge a:hover{transform:translateY(-3px);border-color:#8A64BD}
+.atlas-bridge b{display:block;font-size:17px;color:#503182}.atlas-bridge small{color:var(--muted);font-size:11px}.atlas-bridge i{font-style:normal;color:#7B54A8;font-size:22px}
 footer{border-top:1px solid var(--line);background:#fff;padding:32px 0;color:var(--muted);font-size:12px}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
 footer b{color:var(--navy)}
 footer a{font-weight:700;color:var(--blue)}
 @media(max-width:1050px){.hero .wrap{grid-template-columns:1fr;gap:35px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.wrap{padding:0 18px}.top .wrap{min-height:62px}.brand small,.nav a:not(:first-child){display:none}.nav{gap:5px}.switch{margin-left:0}.hero .wrap{padding-top:48px;padding-bottom:52px}.lead{font-size:14px}.model{padding:18px}.flow{gap:4px}.flow div{padding:10px 7px;min-height:82px}.flow b{font-size:12px}.flow span{font-size:9px}.section{padding:48px 0}.section-head{align-items:start;flex-direction:column;gap:5px}.grid{grid-template-columns:1fr}.search,.search input{width:100%}.intro{min-height:0}h2{font-size:26px}}
+@media(max-width:680px){.atlas-bridge{grid-template-columns:1fr}.atlas-bridge a{padding:14px 17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
 </style>
 </head>
@@ -106,7 +111,7 @@ footer a{font-weight:700;color:var(--blue)}
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#0F4C97" stroke-width="2.4"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#0F4C97" stroke-width="1.6"/><ellipse cx="20" cy="20" rx="7" ry="17" fill="none" stroke="#0F4C97" stroke-width="1.6"/><circle cx="20" cy="20" r="5" fill="#0F4C97"/></svg>
       <span id="brand">全球机器人应用探索计划<small>WORLD ROBOT COOPERATION ORGANIZATION</small></span>
     </a>
-    <nav class="nav" aria-label="页面导航"><a href="index.html" id="navHome">首页</a><a href="#explore" id="navScenes">应用场景</a></nav>
+    <nav class="nav" aria-label="页面导航"><a href="index.html" id="navHome">首页</a><a href="#explore" id="navScenes">应用场景</a><a href="atlas-china.html" id="navAtlas">互动图谱</a></nav>
     <div class="switch" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
@@ -130,6 +135,9 @@ footer a{font-weight:700;color:var(--blue)}
       </div>
     </div>
   </section>
+  <div class="wrap atlas-bridge" aria-label="互动图谱">
+    <a href="atlas-china.html"><span><b id="bridgeChina">中国机器人应用产业全景图</b><small id="bridgeChinaSub">上中下游 · 场景扇区 · 企业矩阵</small></span><i aria-hidden="true">↗</i></a>
+  </div>
   <section class="section" id="explore">
     <div class="wrap">
       <div class="section-head">
@@ -204,6 +212,9 @@ function render(){
   document.title=lang==='zh'?'应用场景总览 · 全球机器人应用探索计划':'Application Scenes · WRCO';
   byId('brand').firstChild.textContent=c.brand;
   byId('navHome').textContent=c.home;byId('navScenes').textContent=c.scenes;
+  byId('navAtlas').textContent=lang==='zh'?'互动图谱':'Atlas';
+  byId('bridgeChina').textContent=lang==='zh'?'中国机器人应用产业全景图':'China Robotics Industry Panorama';
+  byId('bridgeChinaSub').textContent=lang==='zh'?'上中下游 · 场景扇区 · 企业矩阵':'Value chain · application wheel · enterprise matrix';
   byId('heroTitle').innerHTML=c.title;byId('heroLead').textContent=c.lead;
   byId('browse').textContent=c.browse;byId('hotelLink').textContent=c.hotel;byId('factoryLink').textContent=c.factory;
   byId('modelHead').textContent=c.modelHead;
