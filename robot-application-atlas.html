@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WRCO 机器人应用图谱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#5b3f97;--ink:#1d1636;--mute:#5d5876;--dim:#8a85a3;--line:#e3dff0;--bg:#f6f4fb;--card:#fff;--soft:#efeaf9;
+--com:#22A06B;--pil:#E8A317;--rnd:#7B61FF;--gold:#b98500;
+--industry:#7252a8;--service:#b8468a;--care:#178f8c;--field:#c4731a;--public:#4f74a8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--brand)}
+header.bar{background:#5b3f97;color:#fff}
+header.bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brand i{width:34px;height:34px;border-radius:9px;background:#fff;color:#5b3f97;display:grid;place-items:center;font-style:normal;font-weight:900}
+.brand small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:#fff;border-radius:999px;padding:6px 14px;min-height:36px;font-size:14px}
+.lang button[aria-pressed=true]{background:#fff;color:#5b3f97;font-weight:700}
+nav.tabs{position:sticky;top:0;z-index:5;background:rgba(246,244,251,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:700;padding:8px 14px;border-radius:10px;background:var(--card)}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;padding:34px 0 26px;align-items:end}
+.lead h1{font-size:40px;line-height:1.2;margin:0 0 12px;font-weight:900;letter-spacing:-.01em}
+.lead p{margin:0;color:var(--mute);font-size:16px;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.figs b{display:block;font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--mute)}
+.mbar{display:flex;height:12px;border-radius:999px;overflow:hidden;grid-column:1/-1;background:var(--line)}
+.mbar i{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);grid-column:1/-1}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+section.blk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px;margin:0 0 22px}
+section.blk>h2{margin:0 0 6px;font-size:26px;font-weight:900}
+.desc{color:var(--mute);margin:0 0 16px;font-size:15px;max-width:90ch}
+.k{font-size:12px;color:var(--dim);letter-spacing:.04em}
+/* 矩阵 */
+.mx-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;min-height:36px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+.mf button{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.mf button[aria-pressed=false]{opacity:.4}
+.mxgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.mxwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table.mx{border-collapse:separate;border-spacing:0;width:100%;min-width:780px;font-size:14px;table-layout:fixed}
+.mx col.c0{width:178px}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:0}
+.mx thead th{position:sticky;top:0;background:var(--card);z-index:2;vertical-align:bottom}
+.mx th.sc,.mx td.sc{position:sticky;left:0;background:var(--card);z-index:1;text-align:left;border-right:1px solid var(--line)}
+.mx thead th.sc{z-index:3;padding:10px 12px;font-size:12px;color:var(--dim);font-weight:500}
+.colh{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;border:0;background:transparent;padding:10px 4px 8px;min-height:44px}
+.colh b{font-size:13px;line-height:1.25}
+.colh .cb{width:44px;height:6px;border-radius:999px;background:var(--line);overflow:hidden;display:flex}
+.colh small{font-size:11px;color:var(--dim)}
+.colh[aria-pressed=true]{background:var(--soft)}
+.rowh{display:grid;grid-template-columns:4px minmax(0,1fr);gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:8px 12px 8px 0;min-height:44px;align-items:center}
+.rowh i{align-self:stretch;border-radius:0 4px 4px 0;background:var(--c)}
+.rowh b{display:block;font-size:14px;line-height:1.3}
+.rowh .rb{display:flex;height:5px;border-radius:999px;overflow:hidden;margin-top:5px;background:var(--line);max-width:120px}
+.rowh[aria-pressed=true]{background:var(--soft)}
+tr.grp td{background:var(--bg);font-size:12px;font-weight:700;color:var(--c);padding:6px 12px;position:sticky;left:0}
+.cell{width:100%;min-height:46px;border:0;background:transparent;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;padding:6px}
+.cell:hover{background:var(--soft)}
+.cell[aria-pressed=true]{background:var(--soft);outline:2px solid var(--brand);outline-offset:-2px}
+.cell i{width:12px;height:12px;border-radius:50%;display:block}
+.cell i.pilot{background:transparent;border:2.5px solid var(--pil)}
+.cell i.commercial{background:var(--com)}
+.cell i.rnd{background:transparent;border:2px dashed var(--rnd)}
+.cell.dim i{opacity:.12}
+.cell:empty::after{content:"";width:6px;height:1px;background:var(--line)}
+td.dimrow{opacity:.35}
+/* 面板 */
+aside.pn{position:sticky;top:64px;background:#17112f;color:#f1eeff;border-radius:16px;padding:20px;max-height:calc(100vh - 84px);overflow:auto}
+aside.pn h3{margin:2px 0 6px;font-size:22px;line-height:1.3}
+aside.pn h4{margin:16px 0 6px;font-size:13px;color:#cfc4ff;font-weight:700}
+aside.pn .k{color:#a59cc9}
+aside.pn p{margin:6px 0;font-size:14px;color:#d8d2f0}
+.app{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid #2e2658;font-size:14px}
+.app em{font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap;margin-top:2px;color:#120d28}
+.app em.commercial{background:#5fd39d}.app em.pilot{background:#ffc94d}.app em.rnd{background:#b9a8ff}
+.app small{display:block;color:#a59cc9;font-size:12px}
+.sup{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding:8px 0;border-top:1px solid #2e2658;font-size:14px}
+.sup span{grid-column:2;font-size:12px;color:#a59cc9}
+.sup em{font-style:normal;font-size:11px;background:#2e2658;border-radius:6px;padding:1px 7px;height:fit-content;margin-top:2px}
+.bars{display:grid;gap:7px;margin-top:6px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px}
+.bars .t{display:flex;height:9px;border-radius:999px;overflow:hidden;background:#2e2658}
+.bars s{text-decoration:none;text-align:right;color:#cfc4ff;font-variant-numeric:tabular-nums}
+.bars button{all:unset;cursor:pointer;display:contents}
+a.open{display:inline-block;background:#ffe27a;color:#120d28;font-weight:700;border-radius:999px;padding:9px 16px;text-decoration:none;margin-top:12px;font-size:14px}
+.note{font-size:12px;color:#a59cc9;margin-top:12px}
+/* 链路 */
+.chain{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+.upcard{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.upcard h3{margin:0 0 4px;font-size:16px}
+.upg{padding:10px 0;border-top:1px solid var(--line)}
+.upg b{font-size:14px}.upg b small{font-weight:400;color:var(--dim);margin-left:6px}
+.upg p{margin:3px 0 0;font-size:12px;color:var(--mute)}
+.upg .fx{color:var(--brand)}
+svg.sk{width:100%;height:auto;display:block}
+.sk text{font-size:13px;fill:var(--ink)}
+.sk text.n{font-size:12px;fill:var(--dim)}
+.sk path{fill:none;stroke-opacity:.28;transition:stroke-opacity .2s}
+.sk.hl path{stroke-opacity:.06}.sk.hl path.on{stroke-opacity:.55}
+.sk rect{rx:3}
+.sk g.nd{cursor:pointer}
+.sk .ch{font-size:12px;fill:var(--dim);font-weight:700;letter-spacing:.06em}
+/* 地理 */
+.geo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.gbars div{display:grid;grid-template-columns:5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.gbars i{display:block;height:10px;border-radius:999px;background:var(--brand)}
+.gbars s{text-decoration:none;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 18px;min-height:44px}
+/* 规则 */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rules>div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.rules h3{margin:0 0 8px;font-size:16px}
+.rules ol,.rules ul{margin:0;padding-left:1.2em;font-size:14px;color:var(--mute)}
+.rules li{margin:4px 0}
+.todo li::marker{content:"□ "}
+footer{padding:20px 0 40px;font-size:12px;color:var(--dim)}
+@media(max-width:1100px){.mxgrid{grid-template-columns:minmax(0,1fr)}aside.pn{position:static;max-height:none}.chain,.geo{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:minmax(0,1fr)}.lead{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:600px){.mx col.c0{width:120px}.wrap{padding:0 14px}.lead h1{font-size:28px}section.blk{padding:18px 14px;border-radius:16px}.mx th.sc,.mx td.sc{min-width:132px}.rowh b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <div class="brand"><i>W</i><span id="bName">世界机器人合作组织<small>机器人应用图谱 · 原型</small></span></div>
+  <div class="lang" role="group" aria-label="语言 Language"><button id="lZh" aria-pressed="true">中文</button><button id="lEn" aria-pressed="false">EN</button></div>
+</div></header>
+<nav class="tabs" aria-label="分区"><div class="wrap" id="nav"></div></nav>
+<div class="wrap">
+  <div class="lead" id="lead"></div>
+  <section class="blk" id="matrix">
+    <h2 id="mxT"></h2><p class="desc" id="mxD"></p>
+    <div class="mx-tools"><div class="seg" role="group" id="sortG"></div><div class="mf" id="mf" role="group"></div></div>
+    <div class="mxgrid"><div class="mxwrap"><table class="mx" id="mx"></table></div><aside class="pn" id="pn" aria-live="polite"></aside></div>
+  </section>
+  <section class="blk" id="chain"><h2 id="chT"></h2><p class="desc" id="chD"></p><div class="chain"><div class="upcard" id="up"></div><div><svg class="sk" id="sk" role="img"></svg></div></div></section>
+  <section class="blk" id="geo"><h2 id="geT"></h2><p class="desc" id="geD"></p><div class="geo"><div class="gbars" id="gb"></div><div id="gm"></div></div></section>
+  <section class="blk" id="rules"><h2 id="ruT"></h2><p class="desc" id="ruD"></p><div class="rules" id="ru"></div></section>
+  <footer id="foot"></footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SITE="",MAPURL="robot-industry-map.html";
+let L='zh';const T=o=>o==null?'':typeof o==='string'?o:(o[L]??o.zh);
+/* ---------- 数据：来自 GRAEP 仓库的场景页（scenarios-data.js、scene-pages/detail-data.js、site-components.js、hotel/factory/restaurant 数据） ---------- */
+const SCENES=[{"id":"hotel","sec":"service","zh":"酒店","en":"Hotel","href":"hotel-robots-site/index.html","apps":[{"zh":"外卖配送 · 低配","en":"Food delivery · basic","m":"transport","raw":"transport","st":"commercial"},{"zh":"外卖配送 · 高配","en":"Food delivery · advanced","m":"transport","raw":"transport","st":"pilot"},{"zh":"洗衣全流程","en":"Laundry service","m":"manipulate","raw":"manipulate","st":"pilot"},{"zh":"做房","en":"Room turnover","m":"manipulate","raw":"manipulate","st":"rnd"},{"zh":"客房送物","en":"Amenity delivery","m":"transport","raw":"transport","st":"commercial"},{"zh":"行李运送","en":"Luggage delivery","m":"transport","raw":"transport","st":"pilot"},{"zh":"餐厅送餐","en":"Restaurant serving","m":"transport","raw":"transport","st":"commercial"},{"zh":"布草运输","en":"Linen logistics","m":"transport","raw":"transport","st":"pilot"},{"zh":"迎宾引导","en":"Greeting & guiding","m":"guide","raw":"guide","st":"commercial"},{"zh":"礼宾问询","en":"Concierge Q&A","m":"guide","raw":"guide","st":"commercial"},{"zh":"大堂清洁","en":"Lobby cleaning","m":"clean","raw":"clean","st":"commercial"},{"zh":"公区消杀","en":"Public-area disinfection","m":"clean","raw":"clean","st":"commercial"},{"zh":"安防巡逻","en":"Security patrol","m":"inspect","raw":"inspect","st":"commercial"},{"zh":"自主乘梯","en":"Autonomous elevator riding","m":"transport","raw":"transport","st":"commercial"}]},{"id":"factory","sec":"industry","zh":"工厂","en":"Factory","href":"factory-robots-site/index.html","apps":[{"zh":"线边物料配送","en":"Line-side replenishment","m":"transport","raw":"transport","st":"commercial"},{"zh":"机床自动上下料","en":"Machine tending","m":"manipulate","raw":"manipulate","st":"commercial"},{"zh":"柔性装配与拧紧","en":"Flexible assembly & fastening","m":"manipulate","raw":"manipulate","st":"commercial"},{"zh":"机器人焊接单元","en":"Robotic welding cell","m":"manipulate","raw":"manipulate","st":"commercial"},{"zh":"视觉质检与返修闭环","en":"Visual inspection & rework","m":"inspect","raw":"inspect","st":"commercial"},{"zh":"包装码垛与出库","en":"Packing, palletising & dispatch","m":"sort","raw":"sort","st":"commercial"},{"zh":"厂区设备与安全巡检","en":"Campus equipment & safety patrol","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"多品种柔性换线","en":"High-mix changeover","m":"manipulate","raw":"manipulate","st":"pilot"}]},{"id":"warehouse","sec":"industry","zh":"仓储与物流中心","en":"Warehouse & Logistics","href":"scene-pages/warehouse.html","apps":[{"zh":"托盘搬运与无人叉车","en":"Pallet transport and forklifts","m":"transport","raw":"transport","st":"commercial"},{"zh":"货到人拣选与拆码垛","en":"Goods-to-person picking and depalletising","m":"manipulate","raw":"manipulate","st":"pilot"},{"zh":"异形件分拣与包装","en":"Irregular-item sorting and packing","m":"sort","raw":"sort","st":"commercial"},{"zh":"月台转运与库存盘点","en":"Dock transfer and inventory checks","m":"transport","raw":"transport","st":"commercial"},{"zh":"货架、消防通道与设备巡检","en":"Rack, exit and equipment inspection","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"hospital","sec":"care","zh":"医院","en":"Hospital","href":"scene-pages/hospital.html","apps":[{"zh":"药品与标本配送","en":"Medication and sample delivery","m":"transport","raw":"transport","st":"commercial"},{"zh":"院内清洁与消杀","en":"Hospital cleaning and disinfection","m":"clean","raw":"clean","st":"commercial"},{"zh":"手术导航与辅助操作","en":"Surgical navigation and assistance","m":"care","raw":"assist","st":"rnd"},{"zh":"康复训练与患者转运","en":"Rehabilitation and patient transfer","m":"care","raw":"care","st":"pilot"},{"zh":"院内设施与公区巡检","en":"Facility and public-area inspection","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"eldercare","sec":"care","zh":"养老机构","en":"Senior Care","href":"scene-pages/eldercare.html","apps":[{"zh":"移位与助浴","en":"Transfer and bathing","m":"care","raw":"care","st":"pilot"},{"zh":"送餐送药与物资配送","en":"Meal, medication and supply delivery","m":"transport","raw":"transport","st":"commercial"},{"zh":"康复陪练与活动辅助","en":"Rehabilitation and activity support","m":"care","raw":"care","st":"pilot"},{"zh":"夜间巡检与异常提醒","en":"Night inspection and alerts","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"farm","sec":"field","zh":"农场与温室","en":"Farm & Greenhouse","href":"scene-pages/farm.html","apps":[{"zh":"果蔬识别与采摘","en":"Crop recognition and harvesting","m":"field","raw":"harvest","st":"pilot"},{"zh":"植保喷洒与精准作业","en":"Crop protection and precision treatment","m":"field","raw":"field","st":"pilot"},{"zh":"播种、除草与田间运输","en":"Seeding, weeding and field transport","m":"field","raw":"field","st":"pilot"},{"zh":"作物长势与灌溉设施巡检","en":"Crop and irrigation inspection","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"construction","sec":"field","zh":"工地","en":"Construction Site","href":"scene-pages/construction.html","apps":[{"zh":"测量放线与质量检测","en":"Surveying and quality inspection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"材料搬运与垂直运输","en":"Material and vertical transport","m":"transport","raw":"transport","st":"commercial"},{"zh":"钢筋、喷涂与表面作业","en":"Rebar, spraying and surface work","m":"manipulate","raw":"manipulate","st":"pilot"},{"zh":"高处与狭小空间巡检","en":"Elevated and confined-space inspection","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"energy","sec":"field","zh":"能源设施","en":"Energy Facility","href":"scene-pages/energy.html","apps":[{"zh":"电站设备巡检与热异常识别","en":"Plant equipment inspection and thermal anomaly detection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"光伏板清洗","en":"Solar-panel cleaning","m":"clean","raw":"clean","st":"commercial"},{"zh":"风机与高压设施检修辅助","en":"Wind and high-voltage maintenance support","m":"care","raw":"assist","st":"pilot"},{"zh":"应急响应与远程操作","en":"Emergency response and teleoperation","m":"remote","raw":"remote","st":"pilot"}]},{"id":"city","sec":"public","zh":"城市公共空间","en":"Urban Public Space","href":"scene-pages/city.html","apps":[{"zh":"道路与公园清洁","en":"Street and park cleaning","m":"clean","raw":"clean","st":"commercial"},{"zh":"管廊、桥梁与园区设施巡检","en":"Tunnel, bridge and campus inspection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"园区配送与引导","en":"Campus delivery and guidance","m":"transport","raw":"transport","st":"commercial"},{"zh":"安防巡逻与应急处置","en":"Security patrol and emergency response","m":"remote","raw":"remote","st":"pilot"}]},{"id":"retail","sec":"service","zh":"商场与零售","en":"Retail & Mall","href":"scene-pages/retail.html","apps":[{"zh":"导购与多语种问询","en":"Guidance and multilingual assistance","m":"guide","raw":"guide","st":"commercial"},{"zh":"店内补货与货架盘点","en":"Restocking and shelf inventory","m":"transport","raw":"transport","st":"commercial"},{"zh":"餐饮送餐与回收","en":"Food service and collection","m":"transport","raw":"transport","st":"commercial"},{"zh":"商场清洁","en":"Mall cleaning","m":"clean","raw":"clean","st":"commercial"},{"zh":"夜间设施巡检","en":"Night facility inspection","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"education","sec":"public","zh":"校园与实训基地","en":"Campus & Training Site","href":"scene-pages/education.html","apps":[{"zh":"产线实训与技能考核","en":"Production training and skills assessment","m":"care","raw":"assist","st":"pilot"},{"zh":"实验室物流与样品管理","en":"Lab logistics and sample handling","m":"transport","raw":"transport","st":"commercial"},{"zh":"校园配送与接待","en":"Campus delivery and reception","m":"guide","raw":"guide","st":"commercial"},{"zh":"校园设施巡检与科研数据采集","en":"Campus inspection and research data collection","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"home","sec":"service","zh":"家庭","en":"Home","href":"scene-pages/home.html","apps":[{"zh":"地面与卫浴清洁","en":"Floor and bathroom cleaning","m":"clean","raw":"clean","st":"commercial"},{"zh":"衣物整理与叠放","en":"Laundry handling and folding","m":"manipulate","raw":"manipulate","st":"pilot"},{"zh":"物品取放与收纳","en":"Fetching and tidying","m":"manipulate","raw":"manipulate","st":"pilot"},{"zh":"居家照护辅助","en":"In-home care assistance","m":"care","raw":"care","st":"pilot"},{"zh":"居家安全与设备巡检","en":"Home safety and equipment inspection","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"restaurant","sec":"service","zh":"餐厅","en":"Restaurant","href":"scene-pages/restaurant.html","apps":[{"zh":"餐品配送","en":"Food delivery","m":"transport","raw":"transport","st":"commercial"},{"zh":"餐具回收与洗碗交接","en":"Dish collection & wash hand-off","m":"transport","raw":"transport","st":"commercial"},{"zh":"闭店清洁","en":"After-hours floor cleaning","m":"clean","raw":"clean","st":"commercial"},{"zh":"夜间巡检","en":"Night inspection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"饮品与备餐辅助","en":"Beverage & prep assistance","m":"manipulate","raw":"manipulate","st":"pilot"}]},{"id":"airport","sec":"public","zh":"机场航站楼","en":"Airport Terminal","href":"scene-pages/airport.html","apps":[{"zh":"旅客引导与问询","en":"Passenger guidance and assistance","m":"guide","raw":"guide","st":"commercial"},{"zh":"行李转运与交接","en":"Baggage transfer and hand-off","m":"transport","raw":"transport","st":"commercial"},{"zh":"公区清洁与消杀","en":"Public-area cleaning and disinfection","m":"clean","raw":"clean","st":"commercial"},{"zh":"航站楼设施巡检","en":"Terminal facility inspection","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"office","sec":"service","zh":"办公楼","en":"Office Building","href":"scene-pages/office.html","apps":[{"zh":"快递与文件配送","en":"Parcel and document delivery","m":"transport","raw":"transport","st":"commercial"},{"zh":"会议室服务与补给","en":"Meeting-room service and restocking","m":"transport","raw":"transport","st":"commercial"},{"zh":"楼层清洁","en":"Floor cleaning","m":"clean","raw":"clean","st":"commercial"},{"zh":"机电设施与夜间安全巡检","en":"Plant and night safety inspection","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"datacenter","sec":"industry","zh":"数据中心","en":"Data Center","href":"scene-pages/datacenter.html","apps":[{"zh":"机柜热异常巡检","en":"Rack thermal inspection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"表计与供配电巡检","en":"Power and meter inspection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"备件配送","en":"Spare-part delivery","m":"transport","raw":"transport","st":"commercial"},{"zh":"通道安防与环境监测","en":"Aisle security and environment monitoring","m":"inspect","raw":"inspect","st":"pilot"}]},{"id":"port","sec":"industry","zh":"港口与集装箱码头","en":"Port & Container Terminal","href":"scene-pages/port.html","apps":[{"zh":"堆场运输与交接","en":"Yard transport and hand-off","m":"transport","raw":"transport","st":"commercial"},{"zh":"箱号识别与盘点","en":"Container identification and inventory","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"岸桥与轨道设备巡检","en":"Crane and rail equipment inspection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"危险区域远程操作","en":"Hazard-zone teleoperation","m":"remote","raw":"remote","st":"pilot"}]},{"id":"mining","sec":"field","zh":"矿山","en":"Mine","href":"scene-pages/mining.html","apps":[{"zh":"采区运输与装卸","en":"Haulage and loading","m":"transport","raw":"transport","st":"pilot"},{"zh":"巷道测绘与环境巡检","en":"Tunnel mapping and environment inspection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"设备热异常巡检","en":"Equipment thermal inspection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"应急侦察与远程处置","en":"Emergency reconnaissance and remote response","m":"remote","raw":"remote","st":"pilot"}]},{"id":"water","sec":"field","zh":"水厂与污水处理","en":"Water & Wastewater","href":"scene-pages/water.html","apps":[{"zh":"泵站表计与泄漏巡检","en":"Pump meter and leak inspection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"池体与管网检测","en":"Tank and pipeline inspection","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"取样与样本配送","en":"Sampling and sample delivery","m":"transport","raw":"transport","st":"commercial"},{"zh":"清淤与远程维护","en":"Desilting and remote maintenance","m":"remote","raw":"remote","st":"pilot"}]},{"id":"recycling","sec":"industry","zh":"资源回收中心","en":"Recycling Center","href":"scene-pages/recycling.html","apps":[{"zh":"混合物料识别与分拣","en":"Mixed-material recognition and sorting","m":"sort","raw":"sort","st":"commercial"},{"zh":"危险物识别与隔离","en":"Hazard identification and isolation","m":"inspect","raw":"inspect","st":"pilot"},{"zh":"打包与搬运","en":"Baling and handling","m":"manipulate","raw":"manipulate","st":"pilot"},{"zh":"输送线设备与消防巡检","en":"Conveyor and fire-safety inspection","m":"inspect","raw":"inspect","st":"pilot"}]}];
+const SECT=[['industry',{zh:'生产与物流',en:'Production & logistics'}],['service',{zh:'生活与商业',en:'Life & commerce'}],['care',{zh:'医疗与照护',en:'Health & care'}],['field',{zh:'户外与能源',en:'Field & energy'}],['public',{zh:'公共空间',en:'Public spaces'}]];
+const SN=id=>SECT.find(s=>s[0]===id)[1];
+const TASKS=[['transport',{zh:'运输配送',en:'Transport'}],['clean',{zh:'清洁消杀',en:'Cleaning'}],['inspect',{zh:'巡检质检',en:'Inspection'}],['guide',{zh:'导引交互',en:'Guidance'}],['manipulate',{zh:'操作装配',en:'Manipulation'}],['sort',{zh:'分拣码垛',en:'Sorting'}],['care',{zh:'照护辅助',en:'Care & assist'}],['remote',{zh:'远程特种',en:'Remote ops'}],['field',{zh:'田间作业',en:'Field work'}]];
+const TN=id=>TASKS.find(t=>t[0]===id)[1];
+const MAT={commercial:{zh:'已商用',en:'In commercial use'},pilot:{zh:'试点验证',en:'Piloting'},rnd:{zh:'研发阶段',en:'In R&D'}};
+const MC={commercial:'var(--com)',pilot:'var(--pil)',rnd:'var(--rnd)'};
+/* 整机供给方：与场景页「公开产品参考」一致（scene-pages/supplier-data.js），非确认部署 */
+const V=(zh,en,city,form,pz,pe,url)=>({zh,en,city,form,p:{zh:pz,en:pe},url});
+const VEN={
+ yunji:V('云迹科技','YUNJI',{zh:'北京',en:'Beijing'},'service','酒店配送机器人','Hotel delivery robots','https://www.yunjichina.com.cn/solution'),
+ keenon:V('擎朗智能','KEENON',{zh:'上海',en:'Shanghai'},'service','送餐与酒店配送机器人','Serving and hotel delivery robots','https://www.keenon.com/en'),
+ pudu:V('普渡机器人','PUDU',{zh:'深圳',en:'Shenzhen'},'service','BellaBot 送餐、商用清洁机器人','BellaBot serving and commercial cleaning robots','https://www.pudurobotics.com/en/products'),
+ gausium:V('高仙机器人','Gausium',{zh:'上海',en:'Shanghai'},'service','Phantas 商用清洁机器人','Phantas commercial cleaning robot','https://www.gausium.com/products/phantas'),
+ omron:V('欧姆龙','OMRON',{zh:'日本',en:'Japan'},'amr','LD / HD 系列移动机器人','LD / HD mobile robots','https://robotics.omron.com/products/mobile-robots/'),
+ geek:V('极智嘉','Geek+',{zh:'北京',en:'Beijing'},'amr','货到人拣选机器人','Goods-to-person picking robots','https://www.geekplus.com/'),
+ unitree:V('宇树科技','Unitree',{zh:'杭州',en:'Hangzhou'},'legged','Go2 四足、G1 / H2 人形','Go2 quadruped, G1 / H2 humanoids','https://www.unitree.com/go2/'),
+ agibot:V('智元机器人','AgiBot',{zh:'上海',en:'Shanghai'},'humanoid','远征 A2、精灵 G2 人形','A2 and G2 humanoids','https://store.agibot.com/'),
+ abb:V('ABB','ABB Robotics',{zh:'瑞士',en:'Switzerland'},'ind','IRB 工业机器人、GoFa 协作臂','IRB industrial robots, GoFa cobots','https://www.abb.com/global/en/areas/robotics/products/robots'),
+ fanuc:V('发那科','FANUC',{zh:'日本',en:'Japan'},'ind','M / R 系列工业机器人','M / R series industrial robots','https://www.fanuc.com/'),
+ kuka:V('库卡（美的控股）','KUKA',{zh:'佛山 / 德国',en:'Foshan / Germany'},'ind','KR 系列工业机器人','KR series industrial robots','https://www.kuka.com/'),
+ ecovacs:V('科沃斯','ECOVACS',{zh:'苏州',en:'Suzhou'},'home','地宝扫地机器人、窗宝','DEEBOT robot vacuums, WINBOT','https://www.ecovacs.com/'),
+ roborock:V('石头科技','Roborock',{zh:'北京',en:'Beijing'},'home','扫拖一体机器人','Robot vacuum-mops','https://www.roborock.com/'),
+ dreame:V('追觅科技','Dreame',{zh:'苏州',en:'Suzhou'},'home','扫地与洗地机器人','Robot vacuums and wet cleaners','https://www.dreametech.com/'),
+ narwal:V('云鲸智能','Narwal',{zh:'深圳',en:'Shenzhen'},'home','自清洁扫拖机器人','Self-cleaning robot mops','https://www.narwal.com/'),
+ naio:V('Naïo','Naïo Technologies',{zh:'法国',en:'France'},'agri','田间除草机器人','Field weeding robots','https://www.naio-technologies.com/en/home/'),
+ ff:V('FFRobotics','FFRobotics',{zh:'以色列',en:'Israel'},'agri','果园采摘机器人','Orchard harvesting robots','https://www.ffrobotics.com/'),
+};
+const OEM={transport:['pudu','keenon','omron','geek'],inspect:['unitree','keenon'],clean:['gausium','pudu','keenon'],manipulate:['agibot','abb'],sort:['abb','fanuc'],care:['agibot'],guide:['keenon','pudu'],assist:['abb','kuka'],field:['naio'],harvest:['ff'],remote:['unitree','agibot']};
+const OVR={home:{clean:['ecovacs','roborock','dreame','narwal']},hotel:{transport:['yunji','keenon','pudu'],manipulate:['agibot'],guide:['keenon','pudu'],clean:['gausium','pudu'],inspect:['keenon','unitree']},restaurant:{transport:['pudu','keenon'],clean:['gausium','pudu'],inspect:['keenon','unitree'],manipulate:['abb','kuka']},factory:{transport:['omron','pudu'],manipulate:['fanuc','abb','kuka'],inspect:['unitree'],sort:['abb','fanuc']}};
+const supOf=(sid,a)=>(OVR[sid]&&OVR[sid][a.m])||OEM[a.raw]||[];
+const FORMS={service:{zh:'商用服务移动',en:'Service mobile'},amr:{zh:'物流移动机器人',en:'Logistics AMR'},legged:{zh:'足式机器人',en:'Legged'},humanoid:{zh:'人形机器人',en:'Humanoid'},ind:{zh:'工业机械臂',en:'Industrial arm'},home:{zh:'家用机器人',en:'Home robot'},agri:{zh:'农业机器人',en:'Agricultural'}};
+const FC={service:'#b8468a',amr:'#4f74a8',legged:'#178f8c',humanoid:'#7252a8',ind:'#c4731a',home:'#d4689a',agri:'#5a8f29'};
+/* 上游：本图收录的核心部件企业（与产业地图名录一致） */
+const UP=[[{zh:'大脑',en:'Brain'},{zh:'具身模型、芯片、数据',en:'Models, chips, data'},13,2,'华为、腾讯 Robotics X、自变量、IDEA 研究院、上海 AI 实验室、科大讯飞、地平线、智源、字节 Seed','英伟达、Physical Intelligence'],
+ [{zh:'小脑',en:'Cerebellum'},{zh:'运动控制',en:'Motion control'},4,1,'固高科技、广州数控、华中数控','西门子'],
+ [{zh:'感知',en:'Perception'},{zh:'视觉、激光雷达、力觉',en:'Vision, LiDAR, force'},9,2,'奥比中光、速腾聚创、禾赛、帕西尼、宇立仪器、舜宇、柯力','基恩士、ATI'],
+ [{zh:'驱动与传动',en:'Drives'},{zh:'伺服电机、减速器',en:'Servos, reducers'},11,4,'汇川、雷赛、绿的谐波、双环传动、中大力德、秦川、昊志','哈默纳科、纳博特斯克、安川、maxon'],
+ [{zh:'关节与末端',en:'Joints & hands'},{zh:'执行器、灵巧手',en:'Actuators, hands'},6,2,'拓普集团、兆威机电、因时、强脑科技','雄克 SCHUNK、博世力士乐']];
+const CITY=[['深圳',{zh:'深圳',en:'Shenzhen'},24],['北京',{zh:'北京',en:'Beijing'},15],['上海',{zh:'上海',en:'Shanghai'},13],['杭州',{zh:'杭州',en:'Hangzhou'},7],['宁波',{zh:'宁波',en:'Ningbo'},4],['广州',{zh:'广州',en:'Guangzhou'},4],['苏州',{zh:'苏州',en:'Suzhou'},4],['东莞',{zh:'东莞',en:'Dongguan'},3]];
+
+/* ---------- 文案 ---------- */
+const UI={
+ zh:{brand:'世界机器人合作组织<small>机器人应用图谱 · 原型</small>',nav:[['matrix','成熟度矩阵'],['chain','供给链路'],['geo','地理分布'],['rules','收录规则与口径']],
+  h1:(n,c,m,i)=>`${n} 项机器人应用里 ${c} 项已商用，巡检和操作装配仍以试点为主`,
+  sub:'WRCO 把 20 类现场拆成具体作业任务，逐项标出成熟度和整机供给方参考。地图回答“在哪里”，这张图回答“能做什么、做到哪一步、找谁”。',
+  figs:[['类现场','WRCO 已建模'],['项应用任务','逐项判断成熟度'],['项已商用','可规模采购'],['项试点验证','需现场验证']],
+  mxT:'现场 × 任务 成熟度矩阵',mxD:'每个圆点是一项具体应用：实心绿点已商用，黄圈试点验证，紫色虚线圈研发阶段。点格子看这项应用和供给方，点行看整个现场，点列看一类任务跨现场的成熟度。',
+  sort:[['sec','按场景类别'],['mat','按成熟度']],scene:'现场',share:'已商用占比',
+  ov:'各类任务的成熟度',ovP:'清洁、导引、分拣和运输最成熟；巡检质检和操作装配大多仍在试点；照护、远程和田间作业还没有已商用的应用。',
+  apps:'应用',sups:'整机供给方参考',supN:'与 WRCO 场景页一致的公开产品参考，不代表已确认部署或合作。',open:'打开场景页 ↗',noSup:'暂无供给方参考',
+  sceneK:'现场',taskK:'任务类型',cellK:'现场 × 任务',byScene:'各现场里的这类任务',
+  chT:'供给链路：整机 → 任务 → 现场',chD:'宽度是应用数量。左侧是供给这些任务的整机构型（按场景页供给方参考折算），中间是任务，右侧是现场类别。点任意节点高亮它的链路。',
+  upT:'上游 · 核心部件',upD:'本图收录的部件企业，供给所有整机构型。',dom:'国内',fx:'海外',
+  geT:'地理分布',geD:'企业所在城市只是辅助视角。完整的城市地图、订单流向和海外供应商停靠栏在产业地图里。',geB:'收录企业数最多的城市',mapBtn:'打开完整产业地图 ↗',
+  ruT:'收录规则与口径',ruD:'以 WRCO 名义发布前需要对外说明的规则。以下为建议稿，待确认。',
+  ru:[['收录规则（建议）',['满足任一项即收录：A 股、港股、美股上市；公开估值超 10 亿美元；近 12 个月公开融资前 30；近 12 个月公开中标金额前 20；国家级、省级创新中心。','每家企业只记一个主环节，代表产品取官网在售型号。','设公开纠错入口，企业可申请增补或更正，每季度更新一次。']],
+   ['成熟度定义',['已商用：有在售产品和公开的付费部署，可按标准方案采购。','试点验证：有样机或小范围试点，需要现场改造和人工兜底。','研发阶段：实验室或演示阶段，尚无可复制的现场方案。','判断来自 WRCO 场景页的应用探索，具体部署与验收须另行核实。']],
+   ['发布前待办',['地理视图换成带审图号的标准底图，或只保留城市列表。','确认收录规则，并按规则补齐或删减企业。','补全企业产品的英文信息。','为每项成熟度判断补一条公开案例链接。']]],
+  foot:'数据截至 2026 年 12 月。现场与应用、成熟度、供给方参考来自 WRCO GRAEP 场景页；上游企业来自 WRCO 机器人产业地图名录。所有内容为应用探索示意，不构成采购建议。'},
+ en:{brand:'World Robot Cooperation Organization<small>Robot Application Atlas · Prototype</small>',nav:[['matrix','Maturity matrix'],['chain','Supply flow'],['geo','Geography'],['rules','Rules & definitions']],
+  h1:(n,c,m,i)=>`${c} of ${n} robot applications are in commercial use; inspection and manipulation are still mostly pilots`,
+  sub:'WRCO breaks 20 real-world settings into concrete tasks and rates each one for maturity, with reference robot makers. A map answers "where"; this atlas answers "what robots can do, how far along they are, and who supplies them".',
+  figs:[['settings','modelled by WRCO'],['applications','each rated for maturity'],['in commercial use','ready to procure'],['piloting','needs on-site validation']],
+  mxT:'Setting × task maturity matrix',mxD:'Each dot is one application: solid green is in commercial use, amber ring is piloting, dashed purple is in R&D. Tap a cell for the application and suppliers, a row for the whole setting, a column for one task type across settings.',
+  sort:[['sec','By sector'],['mat','By maturity']],scene:'Setting',share:'commercial share',
+  ov:'Maturity by task type',ovP:'Cleaning, guidance, sorting and transport are the most mature. Inspection and manipulation are mostly pilots. Care, remote operation and field work have no commercial applications yet.',
+  apps:'Applications',sups:'Reference robot makers',supN:'Public product references matching the WRCO scene pages. Not confirmed deployments or partnerships.',open:'Open scene page ↗',noSup:'No reference yet',
+  sceneK:'Setting',taskK:'Task type',cellK:'Setting × task',byScene:'This task across settings',
+  chT:'Supply flow: robot → task → setting',chD:'Width is the number of applications. Left: robot forms that supply the tasks (split across scene-page references). Middle: task types. Right: setting sectors. Tap any node to highlight its flows.',
+  upT:'Upstream · core components',upD:'Component makers in the WRCO industry map, supplying every robot form.',dom:'China',fx:'Overseas',
+  geT:'Geography',geD:'Location is a secondary lens. The full city map, order flows and overseas suppliers are in the industry map.',geB:'Cities with the most listed companies',mapBtn:'Open the full industry map ↗',
+  ruT:'Inclusion rules & definitions',ruD:'Rules WRCO should state publicly before release. Draft for review.',
+  ru:[['Inclusion rules (draft)',['Included if any applies: listed in Shanghai, Shenzhen, Hong Kong or the US; public valuation over USD 1 bn; top 30 by public funding in the last 12 months; top 20 by public tender value in the last 12 months; national or provincial innovation centre.','One primary segment per company; products are current models on the official site.','A public correction channel, with quarterly updates.']],
+   ['Maturity definitions',['In commercial use: products on sale with public paid deployments; can be bought as a standard solution.','Piloting: prototypes or small pilots that need site changes and human fallback.','In R&D: lab or demo stage, no repeatable site solution yet.','Ratings come from WRCO scene-page exploration; deployments must be verified separately.']],
+   ['Before release',['Replace the map view with an approved standard base map, or keep only the city list.','Confirm the inclusion rules and adjust the company list.','Complete English product information.','Add a public case link for each maturity rating.']]],
+  foot:'Data as of December 2026. Settings, applications, maturity and supplier references come from the WRCO GRAEP scene pages; upstream companies come from the WRCO industry map directory. Illustrative only; not procurement advice.'}
+};
+
+/* ---------- 统计 ---------- */
+const ALL=SCENES.flatMap(s=>s.apps.map(a=>({...a,s})));
+const cnt=list=>{const c={commercial:0,pilot:0,rnd:0};list.forEach(a=>c[a.st]++);return c};
+const pct=(c,n)=>n?Math.round(c/n*100):0;
+const taskApps=t=>ALL.filter(a=>a.m===t);
+let sort='sec',sel=null,show={commercial:true,pilot:true,rnd:true};
+
+function mbar(c,h=''){const n=c.commercial+c.pilot+c.rnd;return ['commercial','pilot','rnd'].map(k=>c[k]?`<i style="width:${c[k]/n*100}%;background:${MC[k]}${h}"></i>`:'').join('')}
+function renderLead(){const u=UI[L],c=cnt(ALL),m=cnt(taskApps('manipulate'));
+ $('lead').innerHTML=`<div><h1>${esc(u.h1(ALL.length,c.commercial,pct(m.commercial,taskApps('manipulate').length)+'%'))}</h1><p>${esc(u.sub)}</p></div><div class="figs">${[SCENES.length,ALL.length,c.commercial,c.pilot].map((v,i)=>`<div><b>${v}</b><span>${esc(u.figs[i][0])} · ${esc(u.figs[i][1])}</span></div>`).join('')}<div class="mbar">${mbar(c)}</div><div class="legend">${Object.keys(MAT).map(k=>`<span><i class="dot" style="background:${MC[k]}"></i>${T(MAT[k])} ${c[k]}</span>`).join('')}</div></div>`}
+
+function rowsOrdered(){if(sort==='mat')return [...SCENES].sort((a,b)=>{const ca=cnt(a.apps),cb=cnt(b.apps);return cb.commercial/b.apps.length-ca.commercial/a.apps.length||b.apps.length-a.apps.length});return SECT.flatMap(([id])=>SCENES.filter(s=>s.sec===id))}
+function renderMatrix(){const u=UI[L];
+ $('sortG').innerHTML=u.sort.map(([k,n])=>`<button data-sort="${k}" aria-pressed="${sort===k}">${n}</button>`).join('');
+ $('mf').innerHTML=Object.keys(MAT).map(k=>`<button data-mf="${k}" aria-pressed="${show[k]}"><i class="dot" style="background:${MC[k]}"></i>${T(MAT[k])}</button>`).join(' ');
+ const head=`<thead><tr><th class="sc">${u.scene}</th>${TASKS.map(([t,n])=>{const l=taskApps(t),c=cnt(l);return `<th><button class="colh" data-task="${t}" aria-pressed="${sel?.type==='task'&&sel.t===t}"><b>${T(n)}</b><span class="cb">${mbar(c)}</span><small>${l.length?pct(c.commercial,l.length)+'%':'—'}</small></button></th>`}).join('')}</tr></thead>`;
+ let body='',last=null;
+ for(const s of rowsOrdered()){
+  if(sort==='sec'&&s.sec!==last){last=s.sec;body+=`<tr class="grp" style="--c:var(--${s.sec})"><td colspan="${TASKS.length+1}">${T(SN(s.sec))}</td></tr>`}
+  const c=cnt(s.apps);
+  body+=`<tr><td class="sc"><button class="rowh" data-scene="${s.id}" style="--c:var(--${s.sec})" aria-pressed="${sel?.type==='scene'&&sel.s===s.id}"><i></i><span><b>${esc(T(s))}</b><span class="rb">${mbar(c)}</span></span></button></td>${TASKS.map(([t])=>{const l=s.apps.filter(a=>a.m===t);if(!l.length)return '<td><div class="cell"></div></td>';const on=sel?.type==='cell'&&sel.s===s.id&&sel.t===t;return `<td><button class="cell${l.every(a=>!show[a.st])?' dim':''}" data-cell="${s.id}|${t}" aria-pressed="${on}" aria-label="${esc(T(s))} · ${esc(T(TN(t)))} · ${l.length}">${l.map(a=>`<i class="${a.st}${show[a.st]?'':' off'}" style="${show[a.st]?'':'opacity:.12'}" title="${esc(T(a))} · ${esc(T(MAT[a.st]))}"></i>`).join('')}</button></td>`}).join('')}</tr>`}
+ $('mx').innerHTML=`<colgroup><col class="c0">${TASKS.map(()=>'<col>').join('')}</colgroup>`+head+`<tbody>${body}</tbody>`;
+}
+const supRows=keys=>keys.length?keys.map(k=>{const v=VEN[k];return `<div class="sup"><em>${esc(T(FORMS[v.form]))}</em><b>${esc(L==='zh'?v.zh:v.en)}<small style="color:#a59cc9;font-weight:400"> · ${esc(T(v.city))}</small></b><span>${esc(T(v.p))}</span></div>`}).join(''):`<p>${UI[L].noSup}</p>`;
+const appRows=list=>list.map(a=>`<div class="app"><em class="${a.st}">${T(MAT[a.st])}</em><div>${esc(T(a))}${a.s&&a.showS?`<small>${esc(T(a.s))}</small>`:''}</div></div>`).join('');
+const openLink=s=>SITE===null?`<p class="note">${L==='zh'?'场景页链接在 GRAEP 项目目录里的版本中可直接打开。':'Scene-page links open in the copy inside the GRAEP project folder.'}</p>`:`<a class="open" href="${SITE}${s.href}" target="_blank" rel="noopener">${UI[L].open}</a>`;
+function renderPanel(){const u=UI[L],pn=$('pn');
+ if(!sel){pn.innerHTML=`<span class="k">${u.taskK}</span><h3>${u.ov}</h3><p>${u.ovP}</p><div class="bars">${[...TASKS].sort((a,b)=>{const ca=cnt(taskApps(a[0])),cb=cnt(taskApps(b[0]));return pct(cb.commercial,taskApps(b[0]).length)-pct(ca.commercial,taskApps(a[0]).length)}).map(([t,n])=>{const l=taskApps(t),c=cnt(l);return `<div><span>${T(n)} <small style="color:#a59cc9">${l.length}</small></span><span class="t">${mbar(c)}</span><s>${pct(c.commercial,l.length)}%</s></div>`}).join('')}</div><p class="note">${u.share}：${L==='zh'?'条形中的绿色部分；名称旁的小字是应用数。':'the green part of each bar; small grey number is the count of applications.'}</p>`;return}
+ if(sel.type==='cell'){const s=SCENES.find(x=>x.id===sel.s),l=s.apps.filter(a=>a.m===sel.t),keys=[...new Set(l.flatMap(a=>supOf(s.id,a)))];
+  pn.innerHTML=`<span class="k">${u.cellK} · ${T(SN(s.sec))}</span><h3>${esc(T(s))} · ${esc(T(TN(sel.t)))}</h3><h4>${u.apps} · ${l.length}</h4>${appRows(l)}<h4>${u.sups}</h4>${supRows(keys)}<p class="note">${u.supN}</p>${openLink(s)}`;return}
+ if(sel.type==='scene'){const s=SCENES.find(x=>x.id===sel.s),c=cnt(s.apps),keys=[...new Set(s.apps.flatMap(a=>supOf(s.id,a)))];
+  pn.innerHTML=`<span class="k">${u.sceneK} · ${T(SN(s.sec))}</span><h3>${esc(T(s))}</h3><div class="bars"><div><span>${T(MAT.commercial)}</span><span class="t">${mbar(c)}</span><s>${c.commercial}/${s.apps.length}</s></div></div><h4>${u.apps} · ${s.apps.length}</h4>${s.apps.map(a=>`<div class="app"><em class="${a.st}">${T(MAT[a.st])}</em><div>${esc(T(a))}<small>${esc(T(TN(a.m)))}</small></div></div>`).join('')}<h4>${u.sups}</h4>${supRows(keys)}<p class="note">${u.supN}</p>${openLink(s)}`;return}
+ if(sel.type==='task'){const l=taskApps(sel.t),c=cnt(l),by=SCENES.map(s=>({s,l:s.apps.filter(a=>a.m===sel.t)})).filter(x=>x.l.length).sort((a,b)=>cnt(b.l).commercial/b.l.length-cnt(a.l).commercial/a.l.length),keys=[...new Set(l.flatMap(a=>supOf(a.s.id,a)))];
+  pn.innerHTML=`<span class="k">${u.taskK}</span><h3>${esc(T(TN(sel.t)))}</h3><p>${l.length} ${L==='zh'?'项应用，已商用':'applications, commercial'} ${c.commercial}（${pct(c.commercial,l.length)}%）</p><div class="bars"><div><span>${T(TN(sel.t))}</span><span class="t">${mbar(c)}</span><s>${pct(c.commercial,l.length)}%</s></div></div><h4>${u.byScene}</h4><div class="bars">${by.map(x=>`<button data-scene="${x.s.id}"><div><span>${esc(T(x.s))}</span><span class="t">${mbar(cnt(x.l))}</span><s>${x.l.length}</s></div></button>`).join('')}</div><h4>${u.sups}</h4>${supRows(keys)}<p class="note">${u.supN}</p>`}
+}
+/* ---------- 链路 Sankey ---------- */
+function renderChain(){const u=UI[L];
+ $('up').innerHTML=`<h3>${u.upT}</h3><p class="k" style="margin:0 0 6px">${u.upD}</p>${UP.map(g=>`<div class="upg"><b>${T(g[0])}<small>${T(g[1])} · ${g[2]}</small></b><p>${u.dom}：${esc(g[4])}</p><p class="fx">${u.fx}：${esc(g[5])}</p></div>`).join('')}`;
+ const fw={},tw={},ft={},ts={};
+ ALL.forEach(a=>{const ks=supOf(a.s.id,a),fs={};ks.forEach(k=>fs[VEN[k].form]=(fs[VEN[k].form]||0)+1/ks.length);const key=a.m;tw[key]=(tw[key]||0)+1;for(const f in fs){fw[f]=(fw[f]||0)+fs[f];ft[f+'|'+key]=(ft[f+'|'+key]||0)+fs[f]}ts[key+'|'+a.s.sec]=(ts[key+'|'+a.s.sec]||0)+1});
+ const W=860,H=480,nw=14,gap=10,X=[150,W/2-nw/2,W-200],tot=ALL.length;
+ const col=(ids,wt)=>{const n=ids.length,sc=(H-gap*(n-1))/tot;let y=0;return ids.map(id=>{const h=wt[id]*sc,o={id,y,h,sc,oo:0,io:0};y+=h+gap;return o})};
+ const fIds=Object.keys(FORMS).filter(f=>fw[f]).sort((a,b)=>fw[b]-fw[a]),tIds=TASKS.map(t=>t[0]).filter(t=>tw[t]),sw={};ALL.forEach(a=>sw[a.s.sec]=(sw[a.s.sec]||0)+1);
+ const C0=col(fIds,fw),C1=col(tIds,tw),C2=col(SECT.map(s=>s[0]),sw),N=a=>(C0.find(x=>x.id===a)||C1.find(x=>x.id===a)||C2.find(x=>x.id===a));
+ const rib=(a,b,xa,xb,w,color,cls)=>{const A=a.y+a.oo+w/2,B=b.y+b.io+w/2;a.oo+=w;b.io+=w;const m=(xa+xb)/2;return `<path class="${cls}" d="M${xa},${A}C${m},${A} ${m},${B} ${xb},${B}" stroke="${color}" stroke-width="${Math.max(w,1)}"/>`};
+ let p='';
+ for(const f of C0)for(const t of C1){const v=ft[f.id+'|'+t.id];if(v)p+=rib(f,t,X[0]+nw,X[1],v*f.sc,FC[f.id],`f-${f.id} t-${t.id}`)}
+ for(const t of C1)for(const s of C2){const v=ts[t.id+'|'+s.id];if(v)p+=rib(t,s,X[1]+nw,X[2],v*t.sc,`var(--${s.id})`,`t-${t.id} s-${s.id}`)}
+ const node=(o,x,label,color,anchor,cls)=>`<g class="nd" data-n="${cls}"><rect x="${x}" y="${o.y}" width="${nw}" height="${Math.max(o.h,2)}" fill="${color}"/><text x="${anchor==='end'?x-8:x+nw+8}" y="${o.y+o.h/2+4}" text-anchor="${anchor}">${esc(label)}</text></g>`;
+ const hdr=`<text class="ch" x="${X[0]+nw}" y="-12" text-anchor="end">${L==='zh'?'整机构型':'ROBOT FORM'}</text><text class="ch" x="${X[1]+nw/2}" y="-12" text-anchor="middle">${L==='zh'?'任务':'TASK'}</text><text class="ch" x="${X[2]}" y="-12">${L==='zh'?'现场类别':'SECTOR'}</text>`;
+ $('sk').setAttribute('viewBox',`0 -30 ${W} ${H+40}`);$('sk').setAttribute('aria-label',u.chT);
+ $('sk').innerHTML=hdr+p+C0.map(o=>node(o,X[0],T(FORMS[o.id]),FC[o.id],'end','f-'+o.id)).join('')+C1.map(o=>`<g class="nd" data-n="t-${o.id}"><rect x="${X[1]}" y="${o.y}" width="${nw}" height="${o.h}" fill="#3b3060"/><text x="${X[1]+nw+6}" y="${o.y+o.h/2+4}" font-size="12">${esc(T(TN(o.id)))} <tspan class="n">${tw[o.id]}</tspan></text></g>`).join('')+C2.map(o=>node(o,X[2],T(SN(o.id))+' '+sw[o.id],`var(--${o.id})`,'start','s-'+o.id)).join('');
+}
+let skOn=null;
+$('sk').addEventListener('click',e=>{const g=e.target.closest('.nd');const sk=$('sk');if(!g||skOn===g.dataset.n){skOn=null;sk.classList.remove('hl');sk.querySelectorAll('path.on').forEach(p=>p.classList.remove('on'));return}skOn=g.dataset.n;sk.classList.add('hl');sk.querySelectorAll('path').forEach(p=>p.classList.toggle('on',p.classList.contains(skOn)))});
+/* ---------- 地理 & 规则 ---------- */
+function renderGeo(){const u=UI[L],mx=CITY[0][2];
+ $('gb').innerHTML=`<h3 style="margin:0 0 10px;font-size:16px">${u.geB}</h3>`+CITY.map(c=>`<div><span>${T(c[1])}</span><i style="width:${c[2]/mx*100}%"></i><s>${c[2]}</s></div>`).join('');
+ $('gm').innerHTML=`<p class="desc">${L==='zh'?'长三角链条最完整，珠三角电子供应链最密，北京集中了具身智能的研发与资本。':'The Yangtze River Delta has the most complete chain, the Pearl River Delta the densest electronics supply base, and Beijing concentrates embodied-AI research and capital.'}</p><a class="btn" href="${MAPURL}" target="_blank" rel="noopener">${u.mapBtn}</a>`}
+function renderRules(){const u=UI[L];$('ru').innerHTML=u.ru.map((r,i)=>`<div><h3>${r[0]}</h3><${i===2?'ul class="todo"':'ol'}>${r[1].map(x=>`<li>${esc(x)}</li>`).join('')}</${i===2?'ul':'ol'}></div>`).join('')}
+function renderStatic(){const u=UI[L];document.documentElement.lang=L==='zh'?'zh-CN':'en';document.title=L==='zh'?'WRCO 机器人应用图谱':'WRCO Robot Application Atlas';
+ $('bName').innerHTML=u.brand;$('nav').innerHTML=u.nav.map(([id,n])=>`<a href="#${id}">${n}</a>`).join('');
+ [['mxT','mxT'],['mxD','mxD'],['chT','chT'],['chD','chD'],['geT','geT'],['geD','geD'],['ruT','ruT'],['ruD','ruD'],['foot','foot']].forEach(([id,k])=>$(id).textContent=u[k]);
+ $('lZh').setAttribute('aria-pressed',L==='zh');$('lEn').setAttribute('aria-pressed',L==='en')}
+function all(){renderStatic();renderLead();renderMatrix();renderPanel();renderChain();renderGeo();renderRules()}
+function pickSel(v){const same=sel&&v&&JSON.stringify(sel)===JSON.stringify(v);sel=same?null:v;renderMatrix();renderPanel();if(sel&&matchMedia('(max-width:1100px)').matches)$('pn').scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.addEventListener('click',e=>{
+ const so=e.target.closest('[data-sort]');if(so){sort=so.dataset.sort;renderMatrix();return}
+ const mf=e.target.closest('[data-mf]');if(mf){show[mf.dataset.mf]=!show[mf.dataset.mf];renderMatrix();return}
+ const c=e.target.closest('[data-cell]');if(c){const [s,t]=c.dataset.cell.split('|');pickSel({type:'cell',s,t});return}
+ const r=e.target.closest('[data-scene]');if(r){pickSel({type:'scene',s:r.dataset.scene});return}
+ const t=e.target.closest('[data-task]');if(t){pickSel({type:'task',t:t.dataset.task});return}
+});
+$('lZh').onclick=()=>{L='zh';all()};$('lEn').onclick=()=>{L='en';all()};
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==='en'){L='en';all();return}if(SCENES.some(s=>s.id===h)){sel={type:'scene',s:h};all();return}const m=h.match(/^t-(\w+)$/);if(m&&TASKS.some(t=>t[0]===m[1])){sel={type:'task',t:m[1]};all();return}const c=h.match(/^(\w+)\|(\w+)$/);if(c){sel={type:'cell',s:c[1],t:c[2]};all()}}
+all();route();addEventListener('hashchange',route);
+})();
+</script>
+</body>
+</html>
