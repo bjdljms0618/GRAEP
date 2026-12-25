@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WRCO 全球机器人需求（样版）</title>
+<meta name="claude:search" content="WRCO 产业图谱的全球机器人需求模块样版，汇总各国政府、地方和企业公开发布的机器人与具身智能应用需求。可以按行业场景和地区矩阵查看需求分布，按类型、状态、可信度筛选，并打开每条需求查看任务要求和原文链接。深蓝与白色的数据目录风格，类似招标信息库。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#0b1220);--card:light-dark(#fff,#111b2e);--ink:light-dark(#0f1b2d,#e8edf5);--mut:light-dark(#5a6678,#9aa6b8);--line:light-dark(#e3e7ee,#24324a);--acc:light-dark(#1f4fd1,#7aa2ff);--navy:#0b1a2e;--gold:#f2b233;--hi:light-dark(#e8eefc,#1a2950)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:28px 0 26px}
+header .tag{display:inline-block;font-size:13px;color:#0b1a2e;background:var(--gold);border-radius:4px;padding:1px 8px;font-weight:600}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;margin:12px 0 8px;font-weight:700;letter-spacing:-.01em}
+header p{margin:0;color:#c5d0e0;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:2px solid #2b4268;padding-top:8px}
+.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:700}
+.kpi.g b{color:var(--gold)}
+.kpi span{font-size:13px;color:#b7c3d6}
+section{padding:26px 0}
+h2{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.scroll{overflow-x:auto}
+table.mx{border-collapse:collapse;width:100%;min-width:640px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.mx th,.mx td{padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px;text-align:center}
+.mx th{font-weight:600;color:var(--mut);background:var(--card)}
+.mx th.name,.mx td.name{text-align:left;font-weight:600;color:var(--ink);white-space:nowrap}
+.mx td.c{cursor:pointer;font-variant-numeric:tabular-nums}
+.mx td.c:hover,.mx td.c:focus{outline:2px solid var(--acc);outline-offset:-2px}
+.mx td.z{color:light-dark(#b6bfcc,#3a4a66)}
+.mx td.sel{outline:2px solid var(--gold);outline-offset:-2px}
+.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.oc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;cursor:pointer}
+.oc .dl{font-weight:700;font-size:15px}
+.oc .nm{margin:2px 0;font-weight:600}
+.oc small{color:var(--mut)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search],select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input[type=search]{flex:1 1 260px}
+select{flex:0 1 auto}
+label.ck{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);min-height:44px}
+button{font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,.oc:focus-visible,.it:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.count{font-size:14px;color:var(--mut);margin:12px 0 8px}
+.list{display:grid;gap:8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.it:hover{border-color:var(--acc)}
+.it .t{font-weight:600}
+.it .m{color:var(--mut);font-size:14px}
+.it .d{grid-column:1/-1;font-size:14px;color:var(--ink);opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px;margin-right:4px;white-space:nowrap}
+.g1{background:light-dark(#dfe8ff,#1d3266);color:light-dark(#1a3fae,#bcd0ff)}
+.g2{background:light-dark(#dff3ec,#103a2e);color:light-dark(#0f6a4f,#9fe3c8)}
+.g3{background:light-dark(#efe7fb,#2c1f4a);color:light-dark(#5b33a8,#d4c2ff)}
+.g4{background:light-dark(#eceff3,#232f42);color:light-dark(#4a5566,#c1cad8)}
+.st-o{background:var(--gold);color:#0b1a2e}
+.st-x{background:light-dark(#f1f2f4,#232f42);color:var(--mut)}
+.lv{font-size:12px;color:var(--mut)}
+.more{display:block;margin:14px auto 0;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+dialog{border:0;border-radius:12px;padding:0;max-width:680px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,12,24,.55)}
+.dh{background:var(--navy);color:#fff;padding:18px 20px}
+.dh h3{margin:6px 0 0;font-size:20px;line-height:1.3}
+.db{padding:16px 20px 20px}
+.db dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;margin:0}
+.db dt{color:var(--mut);font-size:14px}
+.db dd{margin:0;font-size:15px;overflow-wrap:anywhere}
+.x{float:right;background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;min-width:44px;min-height:44px;margin:-10px -12px 0 0}
+.note{font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--mut)}
+footer ul{margin:6px 0 0;padding-left:18px}
+@media(max-width:600px){.it{grid-template-columns:1fr}.db dl{grid-template-columns:1fr}.db dt{margin-top:6px}.scroll .name{position:sticky;inset-inline-start:0;background:var(--card)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<span class="tag">WRCO 产业图谱 · 全球需求 · 样版</span>
+<h1 id="h1">全球公开机器人需求</h1>
+<p id="lead">汇总各国政府、地方和企业公开发布的机器人与具身智能应用需求。每条都标明类型、状态和可信度，并附原文链接。</p>
+<div class="kpis" id="kpis"></div>
+</div>
+</header>
+
+<main class="wrap">
+<section>
+<h2>需求分布：行业场景 × 地区</h2>
+<p class="sub">点击格子即可筛选下方列表，再点一次取消。数字代表公开的条目数，不代表需求的大小：中国发布了逐条清单，所以条目远多于其他地区。</p>
+<div class="scroll"><table class="mx" id="mx"></table></div>
+</section>
+
+<section>
+<h2>仍在征集</h2>
+<p class="sub">截止日期在今天之后的征集和资助，按截止日期排列。</p>
+<div class="open" id="open"></div>
+</section>
+
+<section style="padding-top:6px">
+<div class="bar">
+<div class="row">
+<input type="search" id="q" placeholder="搜索需求、单位、任务，如“巡检”“负载”" aria-label="搜索">
+<select id="fr" aria-label="地区"><option value="">全部地区</option></select>
+<select id="fg" aria-label="类型"><option value="">全部类型</option></select>
+<select id="fs" aria-label="状态"><option value="">全部状态</option><option>开放中</option><option>未写明</option><option>已截止</option></select>
+<label class="ck"><input type="checkbox" id="fc"> 包含待核实（C 级）</label>
+</div>
+<div class="chips" id="chips"></div>
+</div>
+<p class="count" id="count"></p>
+<div class="list" id="list"></div>
+<button class="more" id="more" hidden>显示更多</button>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<b>怎么读这些数据</b>
+<ul>
+<li>类型分四类，不能直接加总：明确需求（需求清单、试点、采购计划）、竞赛与资助、政府目标、案例与动态。</li>
+<li>可信度：A 级读过官方原文，B 级来自媒体或转载，C 级只有搜索摘要。默认不显示 C 级。</li>
+<li>河北清单已去掉 3 条重复申报、11 条软件或普通设备和 7 条对话类软件，剩 144 条。浙江清单收录 42 个具体场景。</li>
+<li>不收录联系人和电话等个人信息，需要联系请看原文。数据整理于 2026年12月25日。</li>
+</ul>
+</div>
+</footer>
+
+<dialog id="dlg"><div class="dh"><button class="x" id="dx" aria-label="关闭">×</button><div id="dt"></div><h3 id="dn"></h3></div><div class="db" id="dbody"></div></dialog>
+
+<script>
+{
+const CATS=['制造','物流仓储','医疗','养老','农业','电力能源','矿山','油气化工','建筑施工','交通基础设施','安全应急','商业服务','教育科研','国防航天','综合'];
+const REG=['中国','亚洲其他','北美','欧洲','中东','其他'];
+const GRP=['明确需求','竞赛与资助','政府目标','案例与动态'];
+const GC={'明确需求':'g1','竞赛与资助':'g2','政府目标':'g3','案例与动态':'g4'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+let D=[],cat='',cell=null,shown=40;
+const st={q:'',r:'',g:'',s:'',c:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem('wrco-demand')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('wrco-demand',JSON.stringify(st))}catch(e){}};
+const base=()=>D.filter(d=>st.c||d.level!=='C');
+const pass=d=>{
+  if(!st.c&&d.level==='C')return false;
+  if(st.r&&d.region!==st.r)return false;
+  if(st.g&&d.group!==st.g)return false;
+  if(st.s&&d.status!==st.s)return false;
+  if(cat&&!d.cats.includes(cat))return false;
+  if(cell&&(!d.cats.includes(cell[0])||d.region!==cell[1]))return false;
+  if(st.q){const t=(d.name+d.issuer+d.task+d.scene+d.country+(d.parent||'')).toLowerCase();if(!st.q.toLowerCase().split(/\s+/).every(w=>t.includes(w)))return false}
+  return true};
+function kpis(){
+  const b=base(),n=b.length,ex=b.filter(d=>d.group==='明确需求').length,op=b.filter(d=>d.status==='开放中').length,cs=new Set(b.map(d=>d.country.split('·')[0])).size;
+  $('kpis').innerHTML=[[n,'条公开需求'],[ex,'条为明确需求'],[cs,'个国家和地区'],[op,'条仍在征集','g']].map(([v,l,c])=>`<div class="kpi ${c||''}"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+function matrix(){
+  const b=base();
+  const cnt=(c,r)=>b.filter(d=>d.cats.includes(c)&&d.region===r).length;
+  const max=Math.max(1,...CATS.flatMap(c=>REG.map(r=>cnt(c,r))));
+  let h='<thead><tr><th class="name">场景</th>'+REG.map(r=>`<th>${r}</th>`).join('')+'</tr></thead><tbody>';
+  h+=CATS.map(c=>'<tr><td class="name">'+c+'</td>'+REG.map(r=>{const v=cnt(c,r);if(!v)return '<td class="z">·</td>';const a=.12+.7*Math.sqrt(v/max);const sel=cell&&cell[0]===c&&cell[1]===r?' sel':'';return `<td class="c${sel}" tabindex="0" data-c="${c}" data-r="${r}" style="background:color-mix(in srgb,var(--acc) ${Math.round(a*100)}%,transparent);color:${a>.5?'#fff':'var(--ink)'}">${v}</td>`}).join('')+'</tr>').join('');
+  $('mx').innerHTML=h+'</tbody>';
+}
+function openCalls(){
+  const o=base().filter(d=>d.status==='开放中').sort((a,b)=>(a.deadline.match(/20\d\d-\d\d-\d\d/)||['9'])[0].localeCompare((b.deadline.match(/20\d\d-\d\d-\d\d/)||['9'])[0]));
+  $('open').innerHTML=o.length?o.map(d=>`<div class="oc" tabindex="0" data-id="${esc(d.id)}"><div class="dl">${esc(d.deadline)}</div><div class="nm">${esc(d.name)}</div><small>${esc(d.country)} · ${esc(d.issuer)}</small></div>`).join(''):'<p class="note">当前没有仍在征集的条目。</p>';
+}
+function chips(){
+  const b=base();
+  $('chips').innerHTML=['',...CATS].map(c=>{const n=c?b.filter(d=>d.cats.includes(c)).length:b.length;return `<button class="chip" data-cat="${c}" aria-pressed="${cat===c}">${c||'全部场景'} ${n}</button>`}).join('');
+}
+function list(){
+  const r=D.filter(pass).sort((a,b)=>(a.status==='已截止')-(b.status==='已截止')||(a.level>b.level)-(a.level<b.level)||(b.date||'').localeCompare(a.date||''));
+  $('count').textContent=`共 ${r.length} 条`+(cell?`，已按“${cell[0]} × ${cell[1]}”筛选`:'');
+  $('list').innerHTML=r.slice(0,shown).map(d=>`<div class="it" tabindex="0" data-id="${esc(d.id)}"><div><span class="pill ${GC[d.group]}">${esc(d.group)}</span>${d.status==='开放中'?'<span class="pill st-o">开放中</span>':d.status==='已截止'?'<span class="pill st-x">已截止</span>':''}<span class="t">${esc(d.name)}</span></div><div class="lv">${esc(d.level)} 级</div><div class="m">${esc(d.country)} · ${esc(d.issuer)}${d.date?' · '+esc(d.date):''}</div><div class="d">${esc(d.task)}</div></div>`).join('')||'<p class="note">没有符合条件的需求，试试放宽筛选。</p>';
+  $('more').hidden=r.length<=shown;
+}
+function all(){kpis();matrix();openCalls();chips();list();}
+function show(id){
+  const d=D.find(x=>x.id===id);if(!d)return;
+  $('dt').innerHTML=`<span class="pill ${GC[d.group]}">${esc(d.group)}</span><span class="pill st-x">${esc(d.kind)}</span>`;
+  $('dn').textContent=d.name;
+  const f=[['国家/地区',d.country],['提出方',d.issuer],['所属清单',d.parent],['行业/场景',d.scene],['任务与要求',d.task],['数量/金额',d.qty],['工期',d.period],['发布日期',d.date],['截止',d.deadline||'未写明'],['状态',d.status],['备注',d.note],['可信度',{A:'A 级：读过官方原文',B:'B 级：媒体或转载',C:'C 级：仅搜索摘要，待核实'}[d.level]]].filter(x=>x[1]);
+  $('dbody').innerHTML='<dl>'+f.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')+(d.url?`<dt>原文</dt><dd><a href="${esc(d.url)}" target="_blank" rel="noopener">打开原文链接</a></dd>`:'')+'</dl><p class="note" style="margin-top:14px">第二版会在这里列出图谱中公开参数可对照的机器人，并标出“达到 / 未达到 / 未公开”。</p>';
+  $('dlg').showModal();
+}
+function init(){
+  $('fr').insertAdjacentHTML('beforeend',REG.map(r=>`<option>${r}</option>`).join(''));
+  $('fg').insertAdjacentHTML('beforeend',GRP.map(r=>`<option>${r}</option>`).join(''));
+  $('q').value=st.q;$('fr').value=st.r;$('fg').value=st.g;$('fs').value=st.s;$('fc').checked=st.c;
+  const upd=()=>{st.q=$('q').value.trim();st.r=$('fr').value;st.g=$('fg').value;st.s=$('fs').value;st.c=$('fc').checked;shown=40;save();all()};
+  ['q','fr','fg','fs','fc'].forEach(i=>$(i).addEventListener(i==='q'?'input':'change',upd));
+  $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.cat;shown=40;chips();list()});
+  const cellAct=e=>{const t=e.target.closest('td.c');if(!t)return;const k=[t.dataset.c,t.dataset.r];cell=cell&&cell[0]===k[0]&&cell[1]===k[1]?null:k;shown=40;matrix();list();if(cell)$('count').scrollIntoView({behavior:'smooth',block:'start'})};
+  $('mx').addEventListener('click',cellAct);
+  $('mx').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cellAct(e)}});
+  const op=e=>{const t=e.target.closest('[data-id]');if(t)show(t.dataset.id)};
+  for(const i of['list','open']){$(i).addEventListener('click',op);$(i).addEventListener('keydown',e=>{if(e.key==='Enter'){op(e)}})}
+  $('more').addEventListener('click',()=>{shown+=40;list()});
+  $('dx').addEventListener('click',()=>$('dlg').close());
+  $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+}
+init();
+fetch('demand.json').then(r=>r.json()).then(j=>{D=j;all()}).catch(()=>{$('list').innerHTML='<p class="note">数据加载失败，请刷新重试。</p>'});
+}
+</script>
+</body>
+</html>
