@@ -239,6 +239,64 @@ html[lang=en] nav#nav a{font-size:13.5px;padding:7px 10px}
 
 
 
+<style id="wrco-demand-style">
+nav#nav .dm-dd{position:relative;display:inline-block}
+nav#nav .dm-dd>button{font:inherit;font-size:14px;color:#c9d6ea;background:none;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+nav#nav .dm-dd>button:hover{background:rgba(255,255,255,.08);color:#fff}
+nav#nav .dm-dd>button.on{background:#fff;color:var(--navy);font-weight:600}
+nav#nav .dm-dd>button:after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.dm-menu{display:none;position:absolute;left:0;top:100%;min-width:176px;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 16px 36px rgba(15,27,45,.22);z-index:30}
+.dm-dd.open .dm-menu{display:block}
+nav#nav .dm-menu a{display:block;color:var(--ink);padding:9px 12px}
+nav#nav .dm-menu a:hover{background:#f1f3f6;color:var(--ink)}
+nav#nav .dm-menu a.on{background:#e8eefc;color:var(--acc)}
+.dm-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 26px}
+.dm-cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid rgba(255,255,255,.35);color:#fff}
+.dm-cta a.p{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.dm-sec{margin-top:30px}
+.dm-sec .sech{flex-wrap:wrap}.dm-sec .sech a{margin-left:auto;font-size:13.5px;font-weight:600}
+.dm-list{display:grid;gap:8px}
+.dm-row{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--ink);box-shadow:0 1px 2px rgba(15,27,45,.04)}
+.dm-row:hover{border-color:var(--acc)}
+.dm-row .n{display:block;font-weight:650;font-size:15px;margin:5px 0 2px;overflow-wrap:anywhere}
+.dm-row .m{display:block;font-size:12.5px;color:var(--mut)}
+.dm-row .d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;margin-top:4px;color:#33415a}
+.dm-open{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tg.dm-o{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.tg.dm-x{background:#f1f2f4;border-color:#d9dee5;color:var(--mut)}
+.dm-types{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.dm-types a{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink)}
+.dm-types a:hover{border-color:var(--acc)}
+.dm-types b{display:block;font-size:14px}.dm-types span span{font-size:12.5px;color:var(--mut)}
+.dm-types .fsvg{width:26px;height:36px;flex:none;stroke-width:3}
+.dm-gap{margin-top:10px;background:#fff;border:1px dashed #aab4bf;border-radius:12px;padding:12px 16px}
+.dm-gap p{margin:2px 0 10px;font-size:13px;color:var(--mut)}
+.dm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dm-chips a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink);background:#fff}
+.dm-chips a:hover{border-color:var(--acc);color:var(--acc)}.dm-chips i{font-style:normal;color:var(--mut);margin-left:3px}
+.dm-mxw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.dm-mx{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.dm-mx th,.dm-mx td{padding:0;border-bottom:1px solid #eef1f4;text-align:center;height:36px}
+.dm-mx th{font-weight:600;color:var(--mut);padding:0 12px}.dm-mx th[scope=row]{text-align:left;color:var(--ink);white-space:nowrap;position:sticky;left:0;background:#fff}
+.dm-mx td.z{color:#b6bfcc}
+.dm-mx button{font:inherit;width:100%;height:36px;border:0;background:none;color:inherit;cursor:pointer}
+.dm-mx button:hover{outline:2px solid var(--acc);outline-offset:-2px}
+.dm-mx button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-3px}
+.dm-side .fg label{align-items:flex-start;min-height:26px}
+.dm-side summary{font-size:12.5px;font-weight:700;cursor:pointer;margin-bottom:5px}
+.dm-side .fg s{padding-left:6px}
+.rbar #dmq{flex:1;min-width:200px;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.dm-tip{font-size:13px;color:var(--mut);margin:0 0 12px;max-width:820px}
+.dm-spec td:first-child{white-space:nowrap;color:var(--mut);width:110px}.dm-spec td{overflow-wrap:anywhere}
+.dm-head{max-width:900px}.dm-head h1{margin-top:8px}.dm-head>.tags{margin-top:10px}#dmlist{scroll-margin-top:76px}
+.dm-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 18px;border-radius:10px;background:var(--acc);color:#fff;font-weight:600}
+.dm-grp{margin-top:20px}.dm-grp h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font-size:16px}
+.dm-grp h3 a{margin-left:auto;font-size:13.5px}
+.dm-row:focus-visible,.dm-mx button:focus-visible,.dm-dd button:focus-visible,.dm-types a:focus-visible,.dm-chips a:focus-visible,.dm-cta a:focus-visible,.dm-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#dmf{display:none}@media(max-width:900px){#dmf{display:block;width:100%;min-height:44px;margin:0 0 12px;font:inherit;cursor:pointer}.dm-side:not(.open){display:none}}
+@media(max-width:1100px){.dm-types{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){#dmlist{scroll-margin-top:110px}.dm-types{grid-template-columns:1fr 1fr}.topin{flex-wrap:wrap;height:auto;row-gap:4px;padding:8px 12px}nav#nav{order:3;width:100%;flex-wrap:nowrap;gap:0;justify-content:space-between}nav#nav>a,nav#nav .dm-dd>button{padding:10px 8px;font-size:14px}nav#nav .dm-dd>button:after{margin-left:5px}.dm-dd:last-child .dm-menu{left:auto;right:0}.dm-spec td:first-child{width:76px}.home .hstats{flex-wrap:wrap;gap:16px 28px}}
+</style>
 </head>
 <body><div class="top"><div class="topin"><a class="logo" href="#/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="16" cy="16" rx="6.5" ry="14.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/><path d="M2 16h28M5 9h22M5 23h22" stroke="currentColor" stroke-width="1.1" opacity=".55"/><circle cx="16" cy="16" r="3.2" fill="#f2b233"/></svg><span class="lw">WRCO</span><span class="lt">全球机器人产业图谱</span><span class="beta">试验版</span></a><nav id="nav"></nav></div></div><div class="wrap" id="app"></div><footer class="foot"><div class="footin"><div class="fl"><b>WRCO 世界机器人合作组织</b><span>全球机器人产业图谱 · 试验版</span></div><div class="fr"><span>不收费上榜 · 不做排名 · 每条资料附来源</span><span>型号与规格核对至 2026 年 12 月；公开标价仅供参考，WRCO 不做价格背书</span></div></div></footer>
 <script>const VCOS={
@@ -773,4 +831,154 @@ function route(){const a=(location.hash||'#/').slice(2).split('/');let html,b=nu
  window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 
-</script></body></html>
+</script><script id="wrco-demand-module">
+/* 全球公开机器人需求模块：自成一块，不改图谱原有代码。
+ * 依赖图谱的全局量：route NAV V FORMS FBY FO ALL FSVG rcard ocard esc LANG I18N_NAV。数据：demand.json（由 wrco-demand/tag_robots.py 生成）。 */
+{
+const EN=LANG==='en',L=(zh,en)=>EN?en:zh;
+Object.assign(I18N_NAV,{'全球需求':'Global demand'});
+if(typeof I18N_D==='object')Object.assign(I18N_D,{'全球需求':'Global demand'});
+const CATS={'制造':'Manufacturing','物流仓储':'Logistics','医疗':'Healthcare','养老':'Elder care','农业':'Agriculture','电力能源':'Power & energy','矿山':'Mining','油气化工':'Oil, gas & chemicals','建筑施工':'Construction','交通基础设施':'Transport infrastructure','安全应急':'Safety & emergency','商业服务':'Commercial services','教育科研':'Education & research','国防航天':'Defence & space','综合':'Cross-sector'};
+const REG={'中国':'China','亚洲其他':'Rest of Asia','北美':'North America','欧洲':'Europe','中东':'Middle East','其他':'Other'};
+const GRP={'明确需求':['Stated need','#1f4fd1'],'竞赛与资助':['Challenge or grant','#0f7a5a'],'政府目标':['Government target','#6b3fc0'],'案例与动态':['Case or news','#5a6678']};
+const STA={'开放中':'Open','预告':'Forthcoming','未写明':'No deadline stated','已截止':'Closed'};
+const LEV={A:['A 级：读过官方原文','A: official source read'],B:['B 级：媒体或转载','B: media or reprint'],C:['C 级：仅搜索摘要，待核实','C: search snippet only, unverified']};
+const KIND={'需求目录':'Demand catalogue'};
+const OEN={surgery:'Surgical robots',rehab:'Rehabilitation robots & exoskeletons',care:'Nursing-care robots',massage:'Therapy & massage robots',disinfect:'Disinfection robots',companion:'Companion robots',diag:'Diagnostic-support robots',edu:'Educational robots',patrol:'Wheeled & explosion-proof inspection robots',rescue:'Rescue & hazardous-work robots',uav:'Drones',uw:'Underwater robots',agv:'AGVs & warehouse robots',agri:'Farm & forestry robots',mine:'Mining robots',build:'Construction robots',infra:'Bridge & culvert inspection robots',power:'Power-grid work robots',sweep:'Street-cleaning robots',gantry:'Gantry robots'};
+const PLACE={'中国':'China','日本':'Japan','韩国':'South Korea','美国':'United States','加拿大':'Canada','欧盟':'European Union','德国':'Germany','英国':'United Kingdom','法国':'France','西班牙':'Spain','荷兰':'Netherlands','新加坡':'Singapore','印度':'India','越南':'Vietnam','马来西亚':'Malaysia','土耳其':'Türkiye','阿联酋':'UAE','沙特':'Saudi Arabia','卡塔尔':'Qatar','以色列':'Israel','澳大利亚':'Australia','智利':'Chile','巴西':'Brazil','非洲':'Africa','河北':'Hebei','浙江':'Zhejiang','北京':'Beijing','上海':'Shanghai','深圳':'Shenzhen','广州':'Guangzhou','广东':'Guangdong','河南':'Henan','江苏':'Jiangsu','江西':'Jiangxi','杭州':'Hangzhou','迪拜':'Dubai','阿布扎比':'Abu Dhabi','路易斯安那':'Louisiana'};
+const place=s=>EN?s.split(/([·、])/).map(p=>PLACE[p]||(p==='、'?', ':p==='·'?' · ':p)).join(''):s;
+let OT={},D=[],BY={},ready=false,failed=false,listY=0,lastDetail=false,shown=30,curT='',fopen=false;
+const today=(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date());
+const isA=t=>!!FBY[t];
+const tname=t=>isA(t)?(EN?FBY[t].en:FBY[t].name):(EN?OEN[t]||OT[t]:OT[t]);
+const live=()=>D.filter(x=>!x.agg);
+const pub=()=>live().filter(x=>x.level!=='C');
+const need=t=>pub().filter(x=>x.bots.some(b=>b.t===t));
+const rank={'开放中':0,'预告':1,'未写明':2,'已截止':3};
+const order=(a,b)=>rank[a.status]-rank[b.status]||a.level.localeCompare(b.level)||(b.date||'').localeCompare(a.date||'')||a.i-b.i;
+const zh=s=>`<span data-noi18n lang="zh">${esc(s)}</span>`;
+const t2=(s,c='',lc='')=>`<span class="tg ${c}" data-noi18n${lc?` style="--lc:${lc}"`:''}>${esc(s)}</span>`;
+const stag=x=>x.status==='开放中'?t2(L('仍在征集','Open'),'dm-o'):x.status==='已截止'?t2(L('已截止','Closed'),'dm-x'):x.status==='预告'?t2(L('预告','Forthcoming'),'dm-o'):'';
+const btag=x=>x.bots.map(b=>t2(tname(b.t),isA(b.t)?'':'dash')).join('');
+const row=x=>`<a class="dm-row" href="#/demand/${x.id}"><span class="tags">${t2(L(x.group,GRP[x.group][0]),'',GRP[x.group][1])}${stag(x)}${btag(x)}</span><span class="n">${zh(x.name)}</span><span class="m" data-noi18n>${esc(place(x.country))} · ${esc(x.issuer)}${x.date?' · '+esc(x.date):''}${x.deadline&&rank[x.status]<2?' · '+L('截止：','Deadline: ')+esc(x.deadline):''}</span>${x.task&&x.task!=='—'?`<span class="d">${zh(x.task)}</span>`:''}</a>`;
+const wait=()=>`<p class="na" data-noi18n>${failed?L('需求数据加载失败，请刷新重试。','Could not load the demand data. Please refresh.'):L('正在加载需求数据…','Loading demand data…')}</p>`;
+const crumb=r=>`<div class="crumb" data-noi18n><a href="#/">${L('首页','Home')}</a> / ${r?`<a href="#/demand">${L('全球需求','Global demand')}</a> / ${r}`:L('全球需求','Global demand')}</div>`;
+/* ---- 列表页 ---- */
+const S={q:'',c:false,cat:new Set(),reg:new Set(),bot:new Set(),grp:new Set(),sta:new Set()};
+const clear=()=>{S.q='';S.c=false;['cat','reg','bot','grp','sta'].forEach(k=>S[k].clear());shown=30};
+const VAL={cat:x=>x.cats,reg:x=>[x.region],bot:x=>x.bots.length?[...new Set(x.bots.map(b=>b.t))]:['none'],grp:x=>[x.group],sta:x=>[x.status]};
+const LAB={cat:k=>L(k,CATS[k]||k),reg:k=>L(k,REG[k]||k),bot:k=>k==='none'?L('原文未指明类型','Type not stated'):tname(k),grp:k=>L(k,GRP[k][0]),sta:k=>L(k,STA[k])};
+const pass=(x,skip)=>(S.c||x.level!=='C')&&Object.keys(VAL).every(k=>k===skip||!S[k].size||VAL[k](x).some(v=>S[k].has(v)))&&(!S.q||S.q.toLowerCase().split(/\s+/).every(w=>[x.name,x.issuer,x.task,x.scene,x.country,place(x.country),x.parent,...x.bots.map(b=>tname(b.t))].join(' ').toLowerCase().includes(w)));
+V.demand=()=>{
+ const head=`${crumb()}<div class="intro"><div data-noi18n><h1>${L('全球公开机器人需求','Published robot demand worldwide')}</h1><p class="lead">${L('各国政府、地方和企业公开发布的机器人应用需求。每条标明类型、状态和可信度，附原文链接，并连到图谱里同类型的机器人。','Robot needs published by governments, regions and companies. Each entry shows its type, status and reliability, links to the source, and connects to the same kind of robot in the atlas. Entries are shown in Chinese.')}</p></div></div>`;
+ if(!ready)return head+wait();
+ const p=pub(),n=f=>p.filter(f).length,op=p.filter(x=>rank[x.status]<2).sort((a,b)=>rank[a.status]-rank[b.status]||a.due.localeCompare(b.due));
+ const gaps=Object.keys(OT).map(k=>[k,need(k).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ return head+`<div data-noi18n><div class="kpis"><div><b>${p.length}</b><span>${L('条公开条目','published entries')}</span></div><div><b>${n(x=>x.group==='明确需求')}</b><span>${L('条为明确需求','are stated needs')}</span></div><div><b>${new Set(p.flatMap(x=>x.country.split('·')[0].split('、'))).size}</b><span>${L('个国家和地区','countries and regions')}</span></div><div><b>${n(x=>x.status==='开放中')}</b><span>${L('条仍在征集','still open')}</span></div></div>
+ ${op.length?`<section class="dm-sec"><div class="sech"><h2>${L('征集中和预告','Open and forthcoming calls')}</h2><span>${L('申请资格和截止时间以原文为准','Check eligibility and deadlines at the source')}</span></div><div class="dm-open">${op.map(row).join('')}</div></section>`:''}
+ <section class="dm-sec"><div class="sech"><h2>${L('需要哪类机器人','Which robots are needed')}</h2><span>${L('点一类，只看相关需求；一条需求可能涉及多类','Pick a type to filter; one entry may involve several')}</span></div>
+ <div class="dm-types">${FORMS.map(f=>`<a href="#/demand/t/${f.id}">${FSVG[f.id].replace('<svg','<svg class="fsvg" aria-hidden="true"')}<span><b>${esc(tname(f.id))}</b><span>${L(`${need(f.id).length} 条需求`,`${need(f.id).length} entries`)}</span></span></a>`).join('')}</div>
+ <div class="dm-gap"><b>${L('图谱暂未收录的类型','Types not yet in the atlas')}</b><p>${L('这些需求涉及图谱还没有收录的机器人类型。这只说明图谱待补，不代表市场上没有产品。','These entries involve robot types the atlas does not cover yet. That is a gap in the atlas, not proof that no product exists.')}</p><div class="dm-chips">${gaps.map(([k,c])=>`<a href="#/demand/t/${k}">${esc(tname(k))}<i>${c}</i></a>`).join('')}</div></div></section>
+ <section class="dm-sec"><div class="sech"><h2>${L('行业场景 × 地区','Sector × region')}</h2><span>${L('点格子筛选下方列表','Select a cell to filter the list')}</span></div><p class="dm-tip">${L('数字是公开条目数，不代表需求大小。中国的河北、浙江发布了逐条清单，所以条目远多于其他地区。一条需求可能属于多个场景。','Numbers count published entries, not the size of demand. Hebei and Zhejiang in China publish itemised lists, so China has far more entries. One entry may belong to several sectors.')}</p><div class="dm-mxw" id="dmmx"></div></section>
+ <section class="dm-sec" id="dmlist"><div class="sech"><h2>${L('全部需求','All entries')}</h2></div><button class="btnl" id="dmf" type="button" aria-expanded="${fopen}" aria-controls="dmside">${L('筛选','Filters')}</button><div class="catwrap"><aside class="side dm-side${fopen?' open':''}" id="dmside"></aside><div><div class="rbar"><input id="dmq" type="search" value="${esc(S.q)}" placeholder="${L('搜索需求、单位或任务，如 巡检、负载','Search entries (Chinese), places or robot types')}" aria-label="${L('搜索需求','Search demand')}"><span id="dmn" class="k" aria-live="polite"></span></div><div class="chipsel" id="dmchips" style="margin-bottom:10px"></div><div class="dm-list" id="dmrows"></div><button class="btnl morebtn" id="dmmore" type="button">${L('显示更多','Show more')}</button></div></div></section>
+ <div class="hnote"><b>${L('怎么读这些数据','How to read this')}</b><p>${L('四种性质不能直接加总：明确需求（需求清单、试点、采购）、竞赛与资助、政府目标、案例与动态。A 级读过官方原文，B 级来自媒体或转载，C 级只有搜索摘要，默认不显示。河北清单已去掉重复申报、软件和普通设备。河北、浙江两份清单已逐条收录，清单本身不再计数。机器人类型由 WRCO 整理，原文没写明的标为“按任务推断”。数据整理于 2026 年 12 月 25 日，不收录联系人和电话。','The four kinds should not be added together: stated needs, challenges and grants, government targets, and cases or news. A means the official source was read, B media or reprints, C search snippets only (hidden by default). Robot types were assigned by WRCO; types not stated in the source are marked as inferred. Compiled on 25 December 2026. Contact details are not listed.')}</p></div></div>`};
+function bindDemand(){
+ if(!ready)return;const $=i=>document.getElementById(i);
+ const fac=[['cat',L('行业场景','Sector'),Object.keys(CATS)],['reg',L('地区','Region'),Object.keys(REG)],['bot',L('机器人类型','Robot type'),FORMS.map(f=>f.id)],['bot',L('图谱暂未收录的类型','Types not in the atlas'),[...Object.keys(OT),'none'],1],['grp',L('需求性质','Kind'),Object.keys(GRP)],['sta',L('状态','Status'),Object.keys(STA)]];
+ const matrix=()=>{const b=live().filter(x=>S.c||x.level!=='C'),n=(c,r)=>b.filter(x=>x.cats.includes(c)&&x.region===r).length,mx=Math.max(1,...Object.keys(CATS).flatMap(c=>Object.keys(REG).map(r=>n(c,r))));
+  $('dmmx').innerHTML=`<table class="dm-mx"><thead><tr><th scope="col" style="text-align:left">${L('场景','Sector')}</th>${Object.keys(REG).map(r=>`<th scope="col">${LAB.reg(r)}</th>`).join('')}</tr></thead><tbody>${Object.keys(CATS).map(c=>`<tr><th scope="row">${LAB.cat(c)}</th>${Object.keys(REG).map(r=>{const v=n(c,r);if(!v)return '<td class="z">·</td>';const a=.1+.75*Math.sqrt(v/mx),on=S.cat.size===1&&S.cat.has(c)&&S.reg.size===1&&S.reg.has(r);return `<td style="background:rgba(31,79,209,${a.toFixed(2)});color:${a>.5?'#fff':'var(--ink)'}"><button type="button" data-c="${c}" data-r="${r}" aria-pressed="${on}" aria-label="${LAB.cat(c)} · ${LAB.reg(r)}: ${v}">${v}</button></td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+  $('dmmx').querySelectorAll('button').forEach(e=>e.addEventListener('click',()=>{const on=e.getAttribute('aria-pressed')==='true';S.cat.clear();S.reg.clear();if(!on){S.cat.add(e.dataset.c);S.reg.add(e.dataset.r)}shown=30;const y=document.querySelector('.dm-mxw').scrollLeft;draw();document.querySelector('.dm-mxw').scrollLeft=y;if(!on)$('dmlist').scrollIntoView({block:'start'})}))};
+ const rows=()=>{const r=live().filter(x=>pass(x)).sort(order);$('dmn').textContent=L(`${r.length} 条`,`${r.length} entries`);$('dmrows').innerHTML=r.slice(0,shown).map(row).join('')||`<p class="na">${L('没有符合条件的需求，试试放宽筛选。','Nothing matches. Try fewer filters.')}</p>`;$('dmmore').style.display=r.length>shown?'block':'none'};
+ const side=()=>{const seen=$('dmside').querySelector('details'),op=seen?seen.open:[...S.bot].some(b=>!isA(b));
+  $('dmside').innerHTML=fac.map(([k,t,vs,fold])=>{const n=v=>live().filter(x=>pass(x,k)&&VAL[k](x).includes(v)).length;const h=vs.map(v=>[v,n(v)]).filter(x=>x[1]||S[k].has(x[0])).map(([v,c])=>`<label><input type="checkbox" data-k="${k}" value="${esc(v)}" ${S[k].has(v)?'checked':''}> <span>${esc(LAB[k](v))}</span> <s>${c}</s></label>`).join('');return !h?'':fold?`<details class="fg" ${op?'open':''}><summary>${t}</summary>${h}</details>`:`<div class="fg"><b>${t}</b>${h}</div>`}).join('')+`<div class="fg"><label><input type="checkbox" id="dmc" ${S.c?'checked':''}> <span>${L('包含待核实（C 级）','Include unverified (level C)')}</span></label></div><button class="reset" id="dmr" type="button">${L('重置筛选','Reset filters')}</button>`;
+  $('dmside').querySelectorAll('[data-k]').forEach(i=>i.addEventListener('change',()=>{i.checked?S[i.dataset.k].add(i.value):S[i.dataset.k].delete(i.value);shown=30;draw()}));
+  $('dmc').addEventListener('change',e=>{S.c=e.target.checked;shown=30;draw()});
+  $('dmr').addEventListener('click',()=>{clear();$('dmq').value='';draw()});
+  $('dmchips').innerHTML=Object.keys(VAL).flatMap(k=>[...S[k]].map(v=>`<button type="button" data-k="${k}" data-v="${esc(v)}">${esc(LAB[k](v))} ×</button>`)).join('');
+  $('dmchips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{S[b.dataset.k].delete(b.dataset.v);draw()}))};
+ const draw=()=>{matrix();side();rows()};
+ $('dmq').addEventListener('input',e=>{S.q=e.target.value.trim();shown=30;side();rows()});
+ $('dmf').addEventListener('click',e=>e.currentTarget.setAttribute('aria-expanded',fopen=$('dmside').classList.toggle('open')));
+ $('dmmore').addEventListener('click',()=>{shown+=30;rows()});
+ draw();
+}
+/* ---- 需求详情 ---- */
+const FOT={d:/配送/,c:/清洁/,g:/迎宾/};
+const robotsFor=b=>b.t==='hum'?ALL.filter(r=>b.sub!=='w'||r.form==='轮式人形').sort((a,c)=>!!c.v-!!a.v||!!c.img-!!a.img):FO.filter(o=>o.f===b.t&&(b.t==='amr'&&b.sub?FOT[b.sub].test(o.type):b.t==='quad'&&b.sub!=='show'?!/消费/.test(o.type):true)).sort((a,c)=>!!c.img-!!a.img);
+V.demandItem=id=>{
+ if(!ready)return crumb()+wait();
+ const x=BY[id];if(!x)return V.nf();
+ const kids=x.agg?D.filter(y=>y.id.startsWith(id==='m14'?'hb':'zj')):[];
+ const f=[[L('提出方','Issuer'),x.issuer],[L('国家或地区','Country or region'),place(x.country)],[L('行业场景','Sector'),x.cats.map(LAB.cat).join(L('、',', '))],[L('任务与要求','Task and requirements'),x.task==='—'?'':x.task],[L('数量或金额','Quantity or amount'),x.qty||L('未写明','Not stated')],[L('工期','Schedule'),x.period],[L('发布日期','Published'),x.date||L('未写明','Not stated')],[L('截止','Deadline'),x.deadline||L('未写明','Not stated')],[L('状态','Status'),LAB.sta(x.status)],[L('所属清单','Listed in'),x.parent],[L('备注','Note'),x.note],[L('可信度','Reliability'),LEV[x.level][EN?1:0]]].filter(r=>r[1]);
+ const at=x.bots.filter(b=>isA(b.t)),ot=x.bots.filter(b=>!isA(b.t));
+ const sure=b=>t2(b.sure?L('原文写明','Stated in source'):L('按任务推断','Inferred from task'),b.sure?'ok':'dash');
+ const sib=live().filter(y=>y.id!==id&&y.level!=='C'&&y.cats[0]===x.cats[0]).sort((a,b)=>(b.bots.some(p=>x.bots.some(q=>q.t===p.t))-a.bots.some(p=>x.bots.some(q=>q.t===p.t)))||order(a,b)).slice(0,5);
+ return `${crumb(zh(x.name))}<div class="dm-head"><div class="tags">${t2(L(x.group,GRP[x.group][0]),'',GRP[x.group][1])}${stag(x)}</div><h1>${zh(x.name)}</h1><table class="spec dm-spec" data-noi18n><tbody>${f.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>${/^https?:/.test(x.url||'')?`<a class="dm-btn" data-noi18n href="${esc(x.url)}" target="_blank" rel="noopener">${L('查看原文','Open the source')}</a>`:''}</div>
+ ${kids.length?`<section class="dm-sec"><div class="sech" data-noi18n><h2>${L('清单里的逐条需求','Entries in this list')}</h2><span>${kids.length}</span></div><div class="dm-list">${kids.map(row).join('')}</div></section>`:`<section class="dm-sec"><div class="sech" data-noi18n><h2>${L('图谱中的相关机器人','Related robots in the atlas')}</h2></div>
+ ${at.length?`<p class="dm-tip" data-noi18n>${L('按机器人类型列出，还没有逐项对照参数，不代表满足这条需求，也不是推荐。有核实资料和图片的排在前面。','Listed by robot type only. Specifications have not been compared, so this is neither a match nor a recommendation. Robots with verified data and images come first.')}</p>`:''}
+ ${at.map(b=>{const r=robotsFor(b),href=b.t==='hum'?(b.sub==='w'?'#/oem/wheeled':'#/oem'):`#/f/${b.t}/oem`,all=b.t==='hum'?r.length:FO.filter(o=>o.f===b.t).length;return `<div class="dm-grp"><h3 data-noi18n>${esc(tname(b.t))}${b.sub==='w'?L('（轮式）',' (wheeled)'):''} ${sure(b)}<a href="${href}">${L(`查看全部 ${all} 款 →`,`See all ${all} →`)}</a></h3><div class="grid">${r.slice(0,4).map(b.t==='hum'?rcard:ocard).join('')}</div></div>`}).join('')}
+ ${ot.map(b=>`<div class="emptyspec" data-noi18n><b>${L('图谱暂未收录：','Not yet in the atlas: ')}${esc(tname(b.t))}</b> ${sure(b)}<p>${L('这类机器人还没有收进图谱，不代表市场上没有产品。','The atlas does not cover this robot type yet. Products may well exist.')} <a href="#/demand/t/${b.t}">${L('看同类需求 →','See similar entries →')}</a></p></div>`).join('')}
+ ${x.bots.length?'':`<p class="na" data-noi18n>${L('原文没有指明需要哪类机器人，这里不作猜测。','The source does not say which kind of robot is needed, so none is suggested.')}</p>`}</section>`}
+ ${sib.length&&!kids.length?`<section class="dm-sec"><div class="sech" data-noi18n><h2>${L('同场景的其他需求','Other entries in this sector')}</h2><span>${LAB.cat(x.cats[0])}</span></div><div class="dm-list">${sib.map(row).join('')}</div></section>`:''}`};
+/* ---- 图谱页面上的“相关公开需求” ---- */
+function related(t,keep,n){const r=need(t).filter(x=>x.bots.some(b=>b.t===t&&keep(b))).sort((a,b)=>b.bots.find(q=>q.t===t).sure-a.bots.find(q=>q.t===t).sure||order(a,b));if(!r.length)return null;
+ const s=document.createElement('section');s.className='dm-sec';s.id='dm-related';
+ s.innerHTML=`<div class="sech" data-noi18n><h2>${L('相关公开需求','Related published demand')}</h2><span>${L(`${r.length} 条，按机器人类型关联，不代表这款产品适合`,`${r.length} entries, linked by robot type only, not by suitability`)}</span><a href="#/demand/t/${t}">${L('查看这类需求 →','See demand for this type →')}</a></div><div class="dm-list">${r.slice(0,n).map(row).join('')}</div>`;return s}
+function decorate(a){
+ const app=document.getElementById('app');
+ if(!a[0])return home(app);
+ if(!ready)return;
+ let s=null;
+ if(a[0]==='hum'||a[0]==='f'&&!a[2]&&FBY[a[1]]){const t=a[0]==='hum'?'hum':a[1];s=related(t,()=>true,3);const k=app.querySelector('.kpis');if(s&&k){s.style.margin='16px 0 22px';s.querySelector('.sech span').textContent=L(`${need(t).length} 条`,`${need(t).length} entries`);k.after(s)}return}
+ if(a[0]==='robot'){const r=AB[a[1]];if(r)s=related('hum',b=>b.sub!=='w'||r.form==='轮式人形',5)}
+ else if(a[0]==='fo'){const o=FO.find(o=>o.id===a[1]);if(o)s=related(o.f,b=>o.f==='amr'?!b.sub||FOT[b.sub].test(o.type):o.f==='quad'?(b.sub==='show')===/消费/.test(o.type)||b.sub==='show':true,5)}
+ if(s)app.append(s)}
+function home(app){
+ const h=app.querySelector('.hero');if(!h)return;
+ const h1=h.querySelector('h1'),p=h.querySelector('.hlead'),st=h.querySelector('.hstats');
+ if(h1){h1.setAttribute('data-noi18n','');h1.textContent=L('谁需要机器人，谁能造出来','Who needs robots, and who can build them')}
+ if(p){p.setAttribute('data-noi18n','');p.textContent=L('一边是各国公开发布的机器人需求，一边是整机、部件和供应商。两边按机器人类型连起来，每条资料附来源。','Published robot demand on one side; robots, components and suppliers on the other. The two are linked by robot type, and every record cites its source.');
+  p.insertAdjacentHTML('afterend',`<div class="dm-cta" data-noi18n><a class="p" href="#/demand">${L('找需求','Find demand')}</a><a href="#/" id="dmfind">${L('找机器人','Find robots')}</a></div>`);
+  document.getElementById('dmfind').addEventListener('click',e=>{e.preventDefault();app.querySelector('.fgrid').scrollIntoView({behavior:'smooth',block:'center'})})}
+ if(!ready)return;
+ if(st)st.insertAdjacentHTML('afterbegin',`<div data-noi18n><b>${pub().length}</b><span>${L('条公开需求条目','published demand entries')}</span></div>`);
+ const g=app.querySelector('.fgrid'),op=pub().filter(x=>rank[x.status]<2).sort((a,b)=>rank[a.status]-rank[b.status]||a.due.localeCompare(b.due));
+ if(g&&op.length)g.insertAdjacentHTML('afterend',`<section class="dm-sec"><div class="sech" data-noi18n><h2>${L('征集中和预告','Open and forthcoming calls')}</h2><a href="#/demand">${L('全部需求 →','All demand →')}</a></div><div class="dm-open">${op.map(row).join('')}</div></section>`)}
+/* ---- 导航：五类机器人和部件各收进一个菜单 ---- */
+if(!NAV.some(n=>n[0]==='#/demand'))NAV.splice(1,0,['#/demand','全球需求']);
+function nav(a){
+ const el=document.getElementById('nav'),forms=NAV.filter(n=>n[0]==='#/hum'||n[0].startsWith('#/f/')),rest=NAV.filter(n=>!forms.includes(n));
+ let cur=el.querySelector('a.on');cur=cur?cur.getAttribute('href'):'';if(a[0]==='demand')cur='#/demand';
+ const parts=['c','p','cmp','fp'].includes(a[0])||a[0]==='f'&&a[2]==='c',inF=forms.some(n=>n[0]===cur);
+ const ph=h=>h==='#/hum'?'#/c/all':h+'/c/all';
+ const dd=(label,on,items)=>`<div class="dm-dd"><button type="button" data-noi18n class="${on?'on':''}" aria-expanded="false">${label}</button><div class="dm-menu">${items}</div></div>`;
+ el.innerHTML=rest.map(n=>`<a href="${n[0]}" class="${n[0]===cur&&!inF?'on':''}">${n[1]}</a>`).join('')+dd(L('机器人','Robots'),inF&&!parts,forms.map(n=>`<a href="${n[0]}" class="${n[0]===cur&&!parts?'on':''}">${n[1]}</a>`).join(''))+dd(L('零部件与供应商','Components'),inF&&parts,forms.map(n=>`<a href="${ph(n[0])}" class="${n[0]===cur&&parts?'on':''}">${n[1]}</a>`).join(''));
+ el.querySelectorAll('.dm-dd>button').forEach(b=>b.addEventListener('click',()=>{const o=!b.parentElement.classList.contains('open');shut();b.parentElement.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}))}
+function shut(){document.querySelectorAll('.dm-dd.open').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')})}
+document.addEventListener('click',e=>{if(!e.target.closest('.dm-dd'))shut()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.dm-dd.open');shut();if(o)o.firstElementChild.focus()}});
+/* ---- 路由 ---- */
+const base=route;
+removeEventListener('hashchange',base);
+function go(){
+ const a=(location.hash||'#/').slice(2).split('/');
+ const isT=a[0]==='demand'&&a[1]==='t',back=isT&&lastDetail&&curT===a[2];
+ if(isT&&!back){clear();if(ready&&(isA(a[2])||OT[a[2]]))S.bot.add(a[2]);curT=ready?a[2]:''}
+ else if(a[0]==='demand'&&!a[1]&&curT){clear();curT=''}
+ if(a[0]!=='demand'){base();decorate(a)}
+ else{
+  const list=!a[1]||a[1]==='t';
+  document.getElementById('app').innerHTML=list?V.demand():V.demandItem(a[1]);
+  if(list)bindDemand();
+  const t=document.getElementById('tray');if(t)t.style.display='none';
+  if(isT&&!back&&ready)document.getElementById('dmlist').scrollIntoView({block:'start'});
+  else scrollTo(0,list&&lastDetail?listY:0)}
+ lastDetail=a[0]==='demand'&&!!a[1]&&a[1]!=='t';
+ nav(a)}
+document.addEventListener('click',e=>{if(e.target.closest('#dmrows .dm-row'))listY=scrollY},true);
+window.route=go;addEventListener('hashchange',go);
+fetch('demand.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{OT=j.types;D=j.items;D.forEach((x,i)=>{x.i=i;const d=(x.deadline||'').match(/20\d\d-\d\d-\d\d/);x.due=d?d[0]:'9999';if(x.status==='开放中'){if(d&&d[0]<today)x.status='已截止';else if(/预告/.test(x.name))x.status='预告'}});BY=Object.fromEntries(D.map(x=>[x.id,x]));ready=true}).catch(()=>{failed=true}).finally(go);
+go();
+}
+</script>
+</body></html>
