@@ -107,11 +107,11 @@ footer a{font-weight:700;color:var(--blue)}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="返回全球机器人应用探索计划首页">
+    <a class="brand" href="wrco-atlas/" aria-label="返回全球机器人应用探索计划首页">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#0F4C97" stroke-width="2.4"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="#0F4C97" stroke-width="1.6"/><ellipse cx="20" cy="20" rx="7" ry="17" fill="none" stroke="#0F4C97" stroke-width="1.6"/><circle cx="20" cy="20" r="5" fill="#0F4C97"/></svg>
       <span id="brand">全球机器人应用探索计划<small>WORLD ROBOT COOPERATION ORGANIZATION</small></span>
     </a>
-    <nav class="nav" aria-label="页面导航"><a href="index.html" id="navHome">首页</a><a href="#explore" id="navScenes">应用场景</a><a href="atlas-china.html" id="navAtlas">互动图谱</a></nav>
+    <nav class="nav" aria-label="页面导航"><a href="wrco-atlas/" id="navHome">首页</a><a href="#explore" id="navScenes">应用场景</a><a href="atlas-china.html" id="navAtlas">互动图谱</a><a href="capital-rings/" id="navRings">资本年轮</a></nav>
     <div class="switch" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
@@ -155,7 +155,7 @@ footer a{font-weight:700;color:var(--blue)}
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span><b id="footerTitle">全球机器人应用探索计划</b> · <span id="footerOrg">世界机器人合作组织</span></span><a href="index.html" id="footerBack">返回首页 ↑</a></div></footer>
+<footer><div class="wrap"><span><b id="footerTitle">全球机器人应用探索计划</b> · <span id="footerOrg">世界机器人合作组织</span></span><a href="wrco-atlas/" id="footerBack">返回首页 ↑</a></div></footer>
 <script src="scenarios-data.js"></script>
 <script src="scene-pages/detail-data.js"></script>
 <script src="scene-pages/site-components.js"></script>
@@ -213,6 +213,7 @@ function render(){
   byId('brand').firstChild.textContent=c.brand;
   byId('navHome').textContent=c.home;byId('navScenes').textContent=c.scenes;
   byId('navAtlas').textContent=lang==='zh'?'互动图谱':'Atlas';
+  byId('navRings').textContent=lang==='zh'?'资本年轮':'Capital Rings';
   byId('bridgeChina').textContent=lang==='zh'?'中国机器人应用产业全景图':'China Robotics Industry Panorama';
   byId('bridgeChinaSub').textContent=lang==='zh'?'上中下游 · 场景扇区 · 企业矩阵':'Value chain · application wheel · enterprise matrix';
   byId('heroTitle').innerHTML=c.title;byId('heroLead').textContent=c.lead;
@@ -243,7 +244,7 @@ function render(){
 byId('filters').addEventListener('click',e=>{const b=e.target.closest('[data-sector]');if(b){sector=b.dataset.sector;render()}});
 byId('patrolFilter').addEventListener('click',()=>{patrolOnly=!patrolOnly;render()});
 byId('search').addEventListener('input',render);
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('wrco-home-lang',lang)}catch(e){}render()}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('wrco-home-lang',lang);localStorage.setItem('wrco-lang',lang)}catch(e){}render()}));
 render();
 </script>
 </body>
