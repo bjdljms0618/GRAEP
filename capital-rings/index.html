@@ -31,9 +31,64 @@ html{scroll-padding-top:145px}#dmlist{scroll-margin-top:12px}.dm-cta{gap:7px}.dm
 .site .dm-menu{position:absolute;top:100%;left:0;min-width:180px;background:white;box-shadow:0 16px 36px #0a16263d;border-radius:12px;padding:6px;z-index:4}.site .dm-menu a{display:block;color:#10223c;padding:10px;text-align:left}.site .dm-menu a:hover{background:#edf3fb;color:#0f4c97}.site .nav details:last-of-type .dm-menu{left:auto;right:0}
 @media(max-width:720px){.site nav#nav details{position:static}.site nav#nav details:last-of-type .dm-menu{left:50%;right:auto}}
 #quick{display:flex;gap:16px;font-size:13px;margin:8px 0 12px}#quick a{color:#0f4c97;font-weight:600}
+</style><style>
+[hidden]{display:none!important}
+#switcher{display:flex;align-items:center;column-gap:12px;row-gap:6px;flex-wrap:wrap;margin:0 0 12px}
+#switcher .tabs{background:#e4ecf5;padding:4px;border-radius:11px;gap:3px}
+#switcher button{font-size:14px;font-weight:650;color:#506278;border:0;background:none;letter-spacing:0;padding:8px 18px;border-radius:8px}
+#switcher button.on{background:#0e2741;color:#fff;box-shadow:0 2px 4px #142d461f}
+#switcher button:hover:not(.on){background:#f7fbff}
+#switcher #quick{margin:0 0 0 auto}
+#switcher #coverage{font-size:12px;color:#51657f}
+#relations{min-width:0;position:relative;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 44%,#14364b,#091929 78%);padding:12px 14px 8px}
+#findNode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:5}
+#findNode input,#findNode select{background:#101f30;color:#e8f3ff;border:1px solid #35536b;min-width:0;max-width:100%;font-size:13px;padding:8px 10px;border-radius:7px}
+#findNode input{width:225px;flex:1 1 150px;max-width:320px;cursor:text}
+#findNode input::placeholder{color:#a1bace}
+#findNode select{flex:1 1 150px;max-width:262px}
+#findNode button,#pages button{font-size:13px;padding:6px 9px}
+#matches{position:absolute;top:100%;left:0;width:min(360px,100%);max-height:280px;overflow:auto;border:1px solid #355370;background:#0d2032;border-radius:10px;padding:5px;box-shadow:0 10px 30px #0005}
+#matches button{width:100%;text-align:left;display:block;background:none;border:0;line-height:1.4;padding:9px}
+#matches button:hover{background:#1a3951}
+#orbit{position:relative;flex:1;min-height:clamp(410px,36vw,570px);overflow:hidden}
+#orbit svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#orbit .node{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:65px;height:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px;border:1.5px solid var(--tone);color:var(--tone);background:#0b2032;box-shadow:0 0 0 4px #0c1c2f66;font-size:12px;font-weight:650;letter-spacing:0;line-height:1.2;transition:background .2s,box-shadow .2s}
+#orbit .node.investor{--tone:#f3ce77}#orbit .node.company{--tone:#75e6dc}
+#orbit .node:hover,#orbit .node:focus-visible{background:#243d50;box-shadow:0 0 0 5px #ffffff20;z-index:3}
+#orbit .node .tag{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);width:max-content;max-width:126px;line-height:1.2;text-align:center;padding:3px 6px;color:#edf6ff;background:#071522ed;border-radius:5px;font-size:12px;font-weight:600;overflow-wrap:anywhere}
+#orbit .node .count{font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}
+#orbit .node .unit{font-size:10px;font-weight:400}
+#orbit .node.core{width:142px;height:142px;background:var(--tone);color:#0d2434;border:0;box-shadow:0 0 0 8px #a4d8ff0b,0 0 0 10px #a4d8ff1c,0 0 38px #a4f2ff16;padding:10px;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+#orbit .node.core span{font-size:11px;font-weight:500}
+#orbit .node.core:hover{box-shadow:0 0 0 8px #a4d8ff26,0 0 30px #a4f2ff55}
+#orbit .node.core.compact{width:110px;height:110px;font-size:14px}
+#orbit .empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;font-size:15px}
+#orbit .empty button{justify-self:center}
+#relkey{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#a9c4d5;font-size:12px;min-height:32px}
+#relkey .legend{display:inline-flex;gap:6px;align-items:center}
+#relkey i{width:9px;height:9px;display:inline-block;border-radius:50%;background:var(--dot)}
+#relkey .lead{background:transparent;width:20px;height:2px;border-radius:0;border-top:2px solid #efc16d}
+#pages{display:flex;align-items:center;margin-left:auto;gap:8px}
+#side .toRel,#side .mapBack{display:block;text-align:center;width:100%;background:#163b4a;color:#9df1e7;border-color:#386875;margin:12px 0 8px;font-weight:600}
+#side .toRel:hover,#side .mapBack:hover{background:#205366}
+#side .investLine{color:#ebd597;font-size:12px;margin:7px 0;line-height:1.7}
+#side .relrow{padding:10px 0;border-bottom:1px solid #274156}
+#side .relrow button{display:block;background:none;color:#ebf6ff;border:none;text-align:left;font-weight:650;padding:2px 0;width:100%;font-size:14px}
+#side .relrow button:hover{color:#79ebdb}
+#side .relrow a{font-size:12px;color:#abbfd2;line-height:1.5;margin:2px 0}
+#side .relrow a:hover{color:#83f2e0}
+#side .relrow .lead{color:#f3ce77}
+#side .relrow .sub{margin:3px 0}
+#side .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#side .tags button{font-size:12px;padding:5px 7px}
+#side .relhead{margin-top:13px}
+#side .relhead b{font-size:14px;color:#dcf1fb}
+#side .relrow .context{font-size:12px;color:#97c6d4}
+#side h2{overflow-wrap:anywhere}
+@media(max-width:760px){#switcher .tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}#switcher button{padding:7px 8px}#switcher #quick{margin-left:0}#switcher #coverage{font-size:11px}#relations{padding:10px 6px}#orbit{min-height:430px}#orbit .node{width:52px;height:52px}#orbit .node .tag{font-size:11px;max-width:91px;padding:3px 4px}#orbit .node.core{width:106px;height:106px;font-size:14px}#orbit .node.core.compact{width:86px;height:86px;font-size:12px}#orbit .node .count{font-size:16px}#orbit .node.core span{font-size:10px}#relkey{font-size:11px;gap:8px}#findNode input,#findNode select{max-width:100%;font-size:12px}#findNode input{flex-basis:128px}#findNode select{flex-basis:130px}#side .relrow a{font-size:12px}}
 </style><body><header class=site><div class=inside><a class=mark href="../wrco-atlas/"><svg  viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="16" cy="16" rx="6.5" ry="14.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/><path d="M2 16h28M5 9h22M5 23h22" stroke="currentColor" stroke-width="1.1" opacity=".55"/><circle cx="16" cy="16" r="3.2" fill="#f2b233"/></svg><b>WRCO</b><span class="lt" id=brand>全球机器人产业图谱</span></a><nav class=nav id=nav></nav><div class=lang role=group aria-label="Language"><button id=zh>中文</button><button id=en>EN</button></div></div></header><main>
 <div id=title class=flex><div><small>WRCO CAPITAL RINGS　 /　2016 – 2026</small><h1>Global robotics investment</h1><p>Selected funding records · Circle area shows mapped funding in USD</p></div><div id=summary></div></div>
-<div id=quick><a href="#ledger">企业名录</a><a href="#methods" id=quickMethods>统计口径</a></div><section class=panel><div id=bar class=flex><span>Drag a ring to move it. Select it for funding details. Drag the map to pan.</span><div class=ctrl><select id=labels aria-label="Map labels"><option value=all>All names</option><option value=focus>Selected only</option></select><button id=out aria-label="Zoom out">−</button><button id=fit>100%</button><button id=in aria-label="Zoom in">+</button><button id=undo disabled>Undo</button><button id=reset>Reset layout</button><button id=wide>Expand</button></div></div><div class=stage><section id=map><canvas id=chart width=2400 height=1240 aria-label="Company funding rings on a world map"></canvas><div id=key><span>◉ &nbsp; Ring area = yearly funding</span><span>× &nbsp; No amount mapped yet</span><span>≈ &nbsp; Approximate</span><span>&gt; &nbsp; Lower bound</span><span>• &nbsp; City anchor</span><span style="background:#f3ce77;color:#291e09;padding:2px 7px;border-radius:4px;font-weight:700">Listed</span></div></section><aside id=side></aside></div>
+<div id=switcher><div class=tabs><button id=mapTab>融资地图</button><button id=relTab>投资谱系</button></div><span id=coverage></span><div id=quick><a href="#ledger">企业名录</a><a href="#methods" id=quickMethods>统计口径</a></div></div><section class=panel><div id=bar class=flex><span>Drag a ring to move it. Select it for funding details. Drag the map to pan.</span><div class=ctrl><select id=labels aria-label="Map labels"><option value=all>All names</option><option value=focus>Selected only</option></select><button id=out aria-label="Zoom out">−</button><button id=fit>100%</button><button id=in aria-label="Zoom in">+</button><button id=undo disabled>Undo</button><button id=reset>Reset layout</button><button id=wide>Expand</button></div></div><div class=stage><section id=map><canvas id=chart width=2400 height=1240 aria-label="Company funding rings on a world map"></canvas><div id=key><span>◉ &nbsp; Ring area = yearly funding</span><span>× &nbsp; No amount mapped yet</span><span>≈ &nbsp; Approximate</span><span>&gt; &nbsp; Lower bound</span><span>• &nbsp; City anchor</span><span style="background:#f3ce77;color:#291e09;padding:2px 7px;border-radius:4px;font-weight:700">Listed</span></div></section><section id=relations hidden><div id=findNode><input type=search id=nodeSearch autocomplete=off aria-label="Search"><select id=compare aria-label="Compare company"></select><button id=backNode>Back</button><div id=matches hidden></div></div><div id=orbit></div><div id=relkey></div></section><aside id=side></aside></div>
 <div id=years></div>
 <div class=ctrl><button id=play>▶ Replay</button><button id=prev aria-label="Previous event">‹</button><button id=next aria-label="Next event">›</button><input type=range id=range min=0 step=1 aria-label="Timeline"><div id=date></div><select id=speed aria-label=Speed><option value=1>1×</option><option value=2>2×</option><option value=.5>0.5×</option></select></div>
 <div id=notice></div>
@@ -55,6 +110,175 @@ function mappedNotice(){return L('收录 '+all.length+' 家企业及机构，地
 const $=s=>document.getElementById(s),cv=$('chart'),c=cv.getContext('2d'),colors=['#8795ff','#5cafff','#37c7fc','#4be0ed','#34cfbd','#5bdf98','#b5de60','#ffda58','#ffa83b','#ff7753','#fa5167'],coords={Suzhou:[120.59,31.3],Shenzhen:[114,22],Beijing:[116,40],Corvallis:[-123,44],'Cambridge UK':[0,52],Singapore:[104,1],'Bay Area':[-122,38],'Boston area':[-71,42],Lille:[3,51],Gindie:[148,-24],Moss:[11,59],Metzingen:[9,48],Tokyo:[140,36],Pittsburgh:[-80,40],Seattle:[-122,48],Austin:[-98,30],Lausanne:[6,46],London:[0,51],Shanghai:[121,31],Hangzhou:[120,30],Toulouse:[1.44,43.6]};
 const listings={"UBTECH":["2023-12-29","HKEX 9880","https://www.hkexnews.hk/listedco/listconews/sehk/2024/0912/2024091201433_c.pdf#page=25"],"Geek+":["2025-07-09","HKEX 2590","https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303219_c.pdf#page=36"],"Yunji Technology":["2025-10-16","HKEX 2670","https://www.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042906273_c.pdf#page=24"],"Unitree":["2026-08-19","SSE 688836","https://static.cninfo.com.cn/finalpage/2026-08-18/1225478658.PDF"]};
 Object.assign(dictionary,{'IPO · net proceeds':'首次公开发行 · 募资净额','Over-allotment · net proceeds':'超额配售 · 募资净额','New H-share placing · net proceeds':'上市后 H 股配售 · 募资净额'});
+
+// Each record references a dated event. The same financing may disclose two separate rounds.
+const investorNames={"鼎晖资本":"CDH Investments","中信证券":"CITIC Securities","金石创投":"Goldstone Investment","软银集团":"SoftBank Group","富士康集团":"Foxconn","中科乐创基金":"Zhongke Lechuang","博将资本":"Bojang Capital","深创投":"SCGC","启明星辰":"Venustech","清华大学河北研究院":"Research Institute of Tsinghua University in Hebei","中关村发展集团":"ZGC Development Group","荣诚科技":"Rongcheng Technology","腾讯":"Tencent","工商银行":"ICBC","海尔":"Haier","民生证券":"Minsheng Securities","民生银行":"China Minsheng Bank","宜信集团":"CreditEase","中广核":"CGN","铁投集团":"Tietou Group","松禾资本":"Pine VC","澳洲电信":"Telstra","居然之家":"Easyhome","正大集团":"CP Group","腾讯投资":"Tencent Investment","美团战投":"Meituan Strategic Investments","红杉中国":"HongShan","SoftBank Vision Fund 2":"SoftBank Vision Fund 2","Ally Bridge Group":"Ally Bridge Group","软银愿景基金":"SoftBank Vision Fund","中金甲子":"CICC Jiazi","Prosperity7 Ventures":"Prosperity7 Ventures","睿聚投资":"Ruiju Investment","阿里巴巴网络技术":"Alibaba Network Technology","河南科投":"Henan Science & Technology Investment","上海沸点":"Shanghai Boiling Point","QM165":"QM165","泰州东南文投基金":"Taizhou Southeast Cultural Fund","海南沸点":"Hainan Boiling Point","天津海银":"Tianjin Haiyin","北京启明":"Beijing Qiming","AlphaX":"AlphaX","Goldman Sachs Asset Management":"Goldman Sachs Asset Management","83North":"83North","Dell Technologies Capital":"Dell Technologies Capital","DCVC":"DCVC","Playground Global":"Playground Global","Amazon Industrial Innovation Fund":"Amazon Industrial Innovation Fund","淡马锡":"Temasek","淡明资本":"TrueLight Capital","OpenAI Startup Fund":"OpenAI Startup Fund","Tiger Global":"Tiger Global","Sandwater":"Sandwater","Alliance Ventures":"Alliance Ventures","Skagerak Capital":"Skagerak Capital","高瓴创投":"GL Ventures","奇绩创投":"MiraclePlus","高榕资本":"Gaorong Ventures","临港新片区基金":"Lingang Special Area Fund","百度风投":"Baidu Ventures","经纬创投":"Matrix Partners China","Parkway Venture Capital":"Parkway Venture Capital","Aliya Capital":"Aliya Capital","Bold Capital Partners":"Bold Capital Partners","Tamarack Global":"Tamarack Global","FJ Labs":"FJ Labs","比亚迪":"BYD","沃赋创投":"Wofu Ventures","蓝驰创投":"BlueRun Ventures China","EQT Ventures":"EQT Ventures","Microsoft":"Microsoft","NVIDIA":"NVIDIA","Bezos Expeditions":"Bezos Expeditions","Intel Capital":"Intel Capital","Align Ventures":"Align Ventures","ARK Invest":"ARK Invest","北汽产投":"BAIC Capital","商汤国香基金":"SenseTime Guoxiang Fund","讯飞基金":"iFlytek Fund","启明创投":"Qiming Venture Partners","源码资本":"Source Code Capital","IDG资本":"IDG Capital","光源资本":"Lighthouse Capital","Lightspeed Venture Partners":"Lightspeed Venture Partners","Coatue":"Coatue","Felicis Ventures":"Felicis Ventures","Sequoia Capital":"Sequoia Capital","Menlo Ventures":"Menlo Ventures","General Catalyst":"General Catalyst","CRV":"CRV","SV Angel":"SV Angel","Carnegie Mellon University":"Carnegie Mellon University","Alexa Fund":"Alexa Fund","恒旭资本":"Hengxu Capital","香港投资公司":"HKIC","上海人工智能产业基金":"Shanghai AI Fund","北京机器人产业发展投资基金":"Beijing Robotics Fund","建银国际":"CCB International","智友科学家基金":"Zhiyou Scientists Fund","容亿投资":"Winreal Investment","金景资本":"Jinjing Capital","北京人工智能产业基金":"Beijing AI Fund","OpenAI":"OpenAI","Thrive Capital":"Thrive Capital","Lux Capital":"Lux Capital","国鑫投资":"Guoxin Investment","浦东创投":"Pudong VC","张江科投":"Zhangjiang Science & Technology Investment","张科垚坤基金":"Zhangke Yaokun Fund","钧山资本":"Junshan Capital","B Capital":"B Capital","Capital Factory":"Capital Factory","Google":"Google","蚂蚁集团":"Ant Group","同歌创投":"Tongge Ventures","凯辉基金":"Cathay Capital","联想创投":"Lenovo Capital","海尔资本":"Haier Capital","美团龙珠":"Meituan Longzhu","宁德时代":"CATL","首程控股":"Shoucheng Holdings","国开科创":"CDB Science & Technology","中移和创":"China Mobile Digital Transformation Fund","腾讯科技":"Tencent Technology","无锡锦秋":"Wuxi Jinqiu","杭州灏月":"Hangzhou Haoyue","上海云场":"Shanghai Yunchang","合创投资":"Hechuang Investment","今日资本":"Capital Today","中金保时捷基金":"CICC Porsche Fund","襄禾资本":"Xiang He Capital","米哈游":"miHoYo","无锡创投集团":"Wuxi Venture Capital Group","亦庄国投":"E-Town Capital","LG电子":"LG Electronics","未来资产集团":"Mirae Asset Group","Robostrategy":"Robostrategy","First Round Capital":"First Round Capital","Salesforce Ventures":"Salesforce Ventures","NVentures":"NVentures","Samsung Next":"Samsung Next","LG Technology Ventures":"LG Technology Ventures","阿里云":"Alibaba Cloud","国科投资":"CAS Investment","国开金融":"CDB Capital","渶策资本":"INCE Capital","联想之星":"Legend Star","君联资本":"Legend Capital","深投控资本":"SZ Capital","深圳龙华资本":"Longhua Capital","前海基础投资":"Qianhai Infrastructure Investment","石景山产业基金":"Shijingshan Industry Fund","东方精工":"Dongfang Precision","拓普集团":"Tuopu Group","中信金石":"Goldstone Capital","中证投资":"CS Investment","道禾长期投资":"Daohe Investment","盛奕资本":"Shengyi Capital","联新资本":"Lianxin Capital","探针创投":"Probe Ventures","玖兆投资":"Jiuzhao Investment","中美绿色基金":"China-US Green Fund","合肥产投":"Hefei Industrial Investment","招银国际":"CMB International","华夏基金":"ChinaAMC","云晖资本":"Yunhui Capital","中芯聚源":"SMIC Capital","浙大基金会":"Zhejiang University Foundation","达晨财智":"Fortune Capital","前海方舟":"Qianhai Ark","央视融媒体基金":"CMG Media Fund","华映资本":"Meridian Capital","Macquarie Capital":"Macquarie Capital","LG":"LG","Schneider Electric":"Schneider Electric","CommonSpirit":"CommonSpirit","Disruptive":"Disruptive","1789 Capital":"1789 Capital","IQT":"IQT","TF Capital":"TF Capital","Andra Capital":"Andra Capital","Palo Alto Growth Capital":"Palo Alto Growth Capital","Alpha Square":"Alpha Square","Mirae Asset":"Mirae Asset","Destiny":"Destiny","字节跳动":"ByteDance","北京信息产业发展基金":"Beijing IT Industry Fund","锡创投":"Wuxi Venture Capital","南山战新投":"Nanshan Emerging Industries Investment","Mercedes-Benz":"Mercedes-Benz","PEAK6":"PEAK6","AT&T Ventures":"AT&T Ventures","John Deere":"John Deere","金鼎资本":"Ginton Capital","碧鸿投资":"Bihong Investment","正心谷资本":"Loyal Valley Capital","毅峰资本":"Yifeng Capital","百度战投":"Baidu Strategic Investments","中车资本":"CRRC Capital","沄柏资本":"Yunbai Capital","国泰海通":"Guotai Haitong","上汽金控":"SAIC Financial Holdings","中金上汽基金":"CICC SAIC Fund","啟赋资本":"QF Capital","广发信德":"GF Xinde","中国移动链长基金":"China Mobile Chain Leader Fund","中金资本":"CICC Capital","中科院基金":"CAS Fund","苏创投":"Suzhou Venture Capital","天奇股份":"Tianqi Automation","中金汇融":"CICC Huirong","洪山资本":"Hongshan Capital","广州产投":"Guangzhou Industrial Investment","谢诺投资":"Xienuo Investment","吴中金控":"Wuzhong Financial Holdings","涌铧投资":"Yonghua Capital","普华资本":"Puhua Capital","洪泰基金":"Hongtai Fund","广发乾和":"GF Qianhe","华登科技":"Walden Technology","蓝思科技":"Lens Technology","矽芯投资":"Xixin Investment","时代伯乐":"Time Bole","航发基金":"Aero Engine Fund","修远资本":"Xiuyuan Capital","弘章投资":"Hongzhang Investment","御海资本":"Yuhai Capital","金融街资本":"Financial Street Capital","金浦投资":"Jinpu Investment","北京科创":"Beijing Science & Technology Innovation","国元股权":"Guoyuan Equity","国家中小企业基金":"National SME Fund","中国文化产业基金":"China Cultural Industry Fund","广东省人工智能基金":"Guangdong AI Fund","敦鸿资产":"Dunhong Asset","道得投资":"Daode Investment","梁创投":"Liang Venture Capital","中国生物制药":"Sino Biopharmaceutical","康龙化成":"Pharmaron","茅台集团":"Moutai Group","招商局资本":"China Merchants Capital","五洲新春":"XCC Group","万丰控股":"Wanfeng Holdings","中贝通信":"BCI Group","中国移动":"China Mobile","国投创新":"SDIC Innovation","中保投资":"China Insurance Investment","深投控":"Shenzhen Investment Holdings","宝安区引导基金":"Baoan Guidance Fund","小米战投":"Xiaomi Strategic Investments","Premji Invest":"Premji Invest","Khosla Ventures":"Khosla Ventures","Eclipse":"Eclipse","Durable Capital Partners":"Durable Capital Partners","T. Rowe Price Associates":"T. Rowe Price Associates","Bpifrance":"Bpifrance","HSG":"HSG","AMD Ventures":"AMD Ventures","Zoom":"Zoom","Ericsson":"Ericsson","绿地集团":"Greenland Group","柯力传感":"Keli Sensing","华工创投":"Huagong Ventures","新景富盈":"Xinjing Fuying","红鸟启航基金":"Redbird Fund","玉林产投":"Yulin Industrial Investment"};
+const disclosures=[["2016-07","UBTECH","Series B","https://finance.sina.com.cn/stock/t/2016-07-29/doc-ifxunyyf6238863.shtml",[["鼎晖资本","L"],["中信证券","P"],["金石创投","P"]],""],["2017-02","CloudMinds","Series A","https://it.people.com.cn/n1/2017/0228/c1009-29111480.html",[["软银集团","P"],["富士康集团","P"],["中科乐创基金","P"],["博将资本","P"],["深创投","P"],["启明星辰","P"],["清华大学河北研究院","P"],["中关村发展集团","P"],["荣诚科技","P"]],""],["2018-05","UBTECH","Series C","https://it.people.com.cn/n1/2018/0503/c1009-29962583.html",[["腾讯","L"],["工商银行","P"],["海尔","P"],["民生证券","P"],["民生银行","P"],["宜信集团","P"],["中广核","P"],["铁投集团","P"],["松禾资本","P"],["鼎晖资本","F"],["澳洲电信","P"],["居然之家","P"],["正大集团","P"]],""],["2021-05","Pudu Robotics","Series C1","https://finance.sina.com.cn/tech/2021-05-18/doc-ikmyaawc6036587.shtml",[["腾讯投资","P"],["美团战投","P"],["红杉中国","P"]],""],["2021-06","CMR Surgical","Series D","https://www.globenewswire.com/news-release/2021/06/28/2253559/0/en/CMR-Surgical-raises-600-million-in-Series-D-financing.html",[["SoftBank Vision Fund 2","L"],["Ally Bridge Group","L"]],""],["2021-09","Keenon Robotics","Series D","https://www.forbeschina.com/investment/57395",[["软银愿景基金","L"],["中金甲子","P"],["Prosperity7 Ventures","P"]],""],["2021-12","Yunji Technology","Series D","https://www.rccaijing.com/news-7309763179969181153.html",[["睿聚投资","P"],["阿里巴巴网络技术","P"],["河南科投","P"],["上海沸点","P"],["QM165","P"],["泰州东南文投基金","P"],["海南沸点","P"],["天津海银","P"],["北京启明","P"],["AlphaX","P"]],""],["2022-01","Exotec","Series D","https://www.exotec.com/app/uploads/2022/10/Exotec_PR_Fundraising_EN.pdf#page=1",[["Goldman Sachs Asset Management","L"],["83North","F"],["Dell Technologies Capital","F"]],""],["2022-04","Agility Robotics","Series B","https://www.safar.partners/portfolio-companies/agility-robotics-raises-150m-series-b-led-by-dcvc-and-playground-global/",[["DCVC","L"],["Playground Global","L"],["Amazon Industrial Innovation Fund","P"]],""],["2022-07","JAKA Robotics","Series D (approx.)","https://www.pro-capital.cn/news/135.html",[["淡马锡","L"],["淡明资本","L"],["SoftBank Vision Fund 2","L"],["Prosperity7 Ventures","L"]],""],["2023-03","1X","Series A2","https://www.1x.tech/discover/1x-rasies-23-5m-in-series-a2-funding-led-by-open-ai",[["OpenAI Startup Fund","L"],["Tiger Global","P"],["Sandwater","P"],["Alliance Ventures","P"],["Skagerak Capital","P"]],""],["2023-03","AGIBOT","Angel","https://robotics.sg/wp-content/uploads/2024/03/2024%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BA%A7%E4%B8%9A%E9%93%BE%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf#page=88",[["高瓴创投","P"],["奇绩创投","P"]],""],["2023-04","AGIBOT","Series A","https://robotics.sg/wp-content/uploads/2024/03/2024%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BA%A7%E4%B8%9A%E9%93%BE%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf#page=88",[["高瓴创投","P"],["鼎晖资本","P"],["高榕资本","P"],["临港新片区基金","P"]],""],["2023-04","AGIBOT","Series A+","https://robotics.sg/wp-content/uploads/2024/03/2024%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BA%A7%E4%B8%9A%E9%93%BE%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf#page=88",[["百度风投","P"],["经纬创投","P"]],""],["2023-05","Figure","First external round","https://www.prnewswire.com/news-releases/figure-announces-70m-series-a-to-support-commercialization-of-figure-01-humanoid-robot-301832819.html",[["Parkway Venture Capital","L"],["Aliya Capital","P"],["Bold Capital Partners","P"],["Tamarack Global","P"],["FJ Labs","P"]],""],["2023-08","AGIBOT","Series A++","https://robotics.sg/wp-content/uploads/2024/03/2024%E4%BA%BA%E5%BD%A2%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BA%A7%E4%B8%9A%E9%93%BE%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf#page=88",[["比亚迪","P"],["沃赋创投","P"],["蓝驰创投","P"]],""],["2024-01","1X","Series B","https://1x-tech.webflow.io/discover/1x-secures-100m-in-series-b-funding",[["EQT Ventures","P"]],""],["2024-02","Figure","Series B","https://www.prnewswire.com/news-releases/figure-raises-675m-at-2-6b-valuation-and-signs-collaboration-agreement-with-openai-302074897.html",[["Microsoft","P"],["OpenAI Startup Fund","P"],["NVIDIA","P"],["Bezos Expeditions","P"],["Parkway Venture Capital","F"],["Intel Capital","P"],["Align Ventures","P"],["ARK Invest","P"]],""],["2024-06","Galbot","Angel round","https://www.cls.cn/detail/1712761",[["美团战投","P"],["北汽产投","P"],["商汤国香基金","P"],["讯飞基金","P"],["启明创投","P"],["蓝驰创投","P"],["经纬创投","P"],["源码资本","P"],["IDG资本","P"],["光源资本","P"]],""],["2024-07","Skild AI","Series A","https://www.skild.ai/blogs/announcing-our-300m-series-a",[["Lightspeed Venture Partners","L"],["Coatue","L"],["软银集团","L"],["Bezos Expeditions","L"],["Felicis Ventures","P"],["Sequoia Capital","P"],["Menlo Ventures","P"],["General Catalyst","P"],["CRV","P"],["SV Angel","P"],["Carnegie Mellon University","P"],["Amazon Industrial Innovation Fund","P"],["Alexa Fund","P"]],""],["2024-11","Galbot","Strategic investment","https://news.10jqka.com.cn/20241118/c663612259.shtml",[["恒旭资本","P"],["香港投资公司","P"],["上海人工智能产业基金","P"],["北京机器人产业发展投资基金","P"],["深创投","P"],["建银国际","P"],["智友科学家基金","P"],["容亿投资","P"],["金景资本","P"],["IDG资本","F"],["经纬创投","F"],["蓝驰创投","F"],["北京人工智能产业基金","F"]],""],["2024-11","Physical Intelligence","Early stage","https://www.reuters.com/technology/artificial-intelligence/robot-ai-startup-physical-intelligence-raises-400-mln-bezos-openai-2024-11-04/",[["OpenAI","P"],["Thrive Capital","P"],["Lux Capital","P"]],""],["2025-01","Fourier","Series E combined","https://www.yicai.com/news/102430454.html",[["国鑫投资","P"],["浦东创投","P"],["张江科投","P"],["张科垚坤基金","P"],["Prosperity7 Ventures","P"],["钧山资本","P"]],""],["2025-02","Apptronik","Series A","https://apptronik.com/news-collection/apptronik-raises-350-million-in-series-a-funding",[["B Capital","L"],["Capital Factory","L"],["Google","P"]],""],["2025-02","Galaxea Dynamics","Series A","https://companies.caixin.com/2025-07-09/102339626.html",[["蚂蚁集团","L"],["高瓴创投","P"],["IDG资本","P"],["北京机器人产业发展投资基金","P"],["百度风投","P"],["同歌创投","P"]],""],["2025-04","Galaxea Dynamics","A2 + A3 combined","https://www.cnstock.com/commonDetail/389550",[["凯辉基金","L"],["联想创投","P"],["海尔资本","P"],["IDG资本","F"],["高瓴创投","F"],["百度风投","F"],["同歌创投","F"]],""],["2025-05","X Square Robot","Series A","https://www.yicai.com/news/102608814.html",[["美团战投","L"],["美团龙珠","P"]],""],["2025-06","Galbot","Funding round","https://www.shougangfund.cn/jj_xwdt/jj_xwdt1/479cf8b2bade426fabb28ba39652a9e4.html",[["北京机器人产业发展投资基金","F"],["宁德时代","P"],["首程控股","P"],["国开科创","P"]],""],["2025-06","Unitree","Series C","https://static.cninfo.com.cn/finalpage/2026-08-14/1225472621.PDF#page=59",[["中移和创","P"],["腾讯科技","P"],["无锡锦秋","P"],["杭州灏月","P"],["上海云场","P"],["合创投资","P"]],""],["2025-07","Galaxea Dynamics","A4 + A5 combined","https://companies.caixin.com/2025-07-09/102339626.html",[["今日资本","L"],["美团龙珠","L"],["中金保时捷基金","P"],["襄禾资本","P"],["米哈游","P"],["无锡创投集团","P"]],"A4"],["2025-07","Galaxea Dynamics","A4 + A5 combined","https://companies.caixin.com/2025-07-09/102339626.html",[["美团龙珠","L"],["美团战投","L"],["北京机器人产业发展投资基金","F"],["亦庄国投","P"],["IDG资本","F"],["百度风投","F"],["凯辉基金","F"],["今日资本","F"],["襄禾资本","F"]],"A5"],["2025-08","AGIBOT","Strategic","https://finance.cnr.cn/cjgs/20250801/t20250801_527295845.shtml",[["LG电子","L"],["未来资产集团","L"]],""],["2025-09","Dyna Robotics","Series A","https://www.prnewswire.com/news-releases/dyna-robotics-raises-120-million-to-advance-robotic-foundation-models-on-the-path-to-physical-artificial-general-intelligence-302556817.html",[["Robostrategy","L"],["CRV","L"],["First Round Capital","L"],["Salesforce Ventures","P"],["NVentures","P"],["Amazon Industrial Innovation Fund","P"],["Samsung Next","P"],["LG Technology Ventures","P"]],""],["2025-09","X Square Robot","Series A+","https://m.21jingji.com/article/20250916/herald/cf42231d9fd182f624e16ae9692f745c.html",[["阿里云","L"],["国科投资","L"],["国开金融","P"],["红杉中国","P"],["渶策资本","P"],["美团战投","F"],["联想之星","F"],["君联资本","F"]],""],["2025-10","Leju Robotics","Pre-IPO round","https://www.cs.com.cn/ssgs/gsxw/202510/t20251022_6518715.html",[["深投控资本","P"],["深圳龙华资本","P"],["前海基础投资","P"],["石景山产业基金","P"],["东方精工","P"],["拓普集团","P"],["中信金石","P"],["中证投资","P"],["道禾长期投资","P"],["盛奕资本","P"],["联新资本","P"],["探针创投","P"],["玖兆投资","P"],["中美绿色基金","P"],["合肥产投","P"]],""],["2025-12","DEEP Robotics","Series C","https://www.deeprobotics.cn/news/detail/19.html",[["招银国际","L"],["华夏基金","L"],["云晖资本","P"],["中芯聚源","P"],["浙大基金会","P"],["首程控股","P"],["达晨财智","F"],["前海方舟","F"],["央视融媒体基金","F"],["北京机器人产业发展投资基金","F"],["华映资本","F"]],""],["2026-01","Skild AI","Series C","https://www.skild.ai/blogs/series-c",[["软银集团","L"],["NVentures","P"],["Macquarie Capital","P"],["Bezos Expeditions","F"],["Lightspeed Venture Partners","F"],["Felicis Ventures","F"],["Coatue","F"],["Sequoia Capital","F"],["LG","P"],["Schneider Electric","P"],["CommonSpirit","P"],["Salesforce Ventures","P"],["Disruptive","P"],["1789 Capital","P"],["IQT","P"],["TF Capital","P"],["Andra Capital","P"],["Palo Alto Growth Capital","P"],["Alpha Square","P"],["Mirae Asset","P"],["Destiny","P"]],""],["2026-01","X Square Robot","Series A++","https://www.cnfin.com/gs-lb/detail/20260112/4363872_1.html",[["字节跳动","P"],["红杉中国","P"],["深创投","P"],["北京信息产业发展基金","P"],["锡创投","P"],["南山战新投","P"]],""],["2026-02","Apptronik","Series A-X","https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a",[["B Capital","F"],["Google","F"],["Mercedes-Benz","P"],["PEAK6","P"],["AT&T Ventures","P"],["John Deere","P"]],""],["2026-02","Galaxea Dynamics","Series B","https://www.gintoncapital.com/news/id/226",[["金鼎资本","L"],["北汽产投","P"],["碧鸿投资","P"],["正心谷资本","P"],["前海方舟","P"],["毅峰资本","P"],["凯辉基金","F"],["美团龙珠","F"],["今日资本","F"],["襄禾资本","F"],["高瓴创投","F"]],""],["2026-02","AI² Robotics","Series B","https://www.sznews.com/news/content/mb/2026-02/24/content_31954116.htm",[["百度战投","P"],["中车资本","P"],["沄柏资本","P"],["国泰海通","P"]],""],["2026-02","X Square Robot","Funding round","https://www.cnstock.com/commonDetail/640604",[["上汽金控","L"],["中金上汽基金","L"],["美团龙珠","F"],["红杉中国","F"],["北京信息产业发展基金","F"],["国开金融","F"],["啟赋资本","F"],["渶策资本","F"],["广发信德","F"]],""],["2026-03","Galbot","Funding round","https://www.winrealfund.com/nd.jsp?fromMid=452&id=485",[["中国移动链长基金","L"],["中金资本","P"],["中科院基金","P"],["苏创投","P"],["央视融媒体基金","P"],["天奇股份","P"]],""],["2026-03","UniX AI","Equity financing","https://m.bjnews.com.cn/detail/1772429535129822.html",[["中金汇融","P"],["洪山资本","P"],["广州产投","P"],["谢诺投资","P"],["吴中金控","F"],["涌铧投资","F"]],""],["2026-04","Galaxea Dynamics","Series B+","https://www.puhuacapital.com/index.php/news/info/289",[["普华资本","P"],["洪泰基金","P"],["广发乾和","P"],["华登科技","P"],["蓝思科技","P"],["矽芯投资","P"],["时代伯乐","P"],["航发基金","P"],["修远资本","P"],["弘章投资","P"],["御海资本","P"],["金融街资本","P"],["金浦投资","P"],["北京科创","P"],["国元股权","P"]],""],["2026-06","AI² Robotics","New financing","https://app.dahecube.com/nweb/spider/20260629/812690nb42de9418bc.htm",[["国家中小企业基金","P"],["中国文化产业基金","P"],["广东省人工智能基金","P"],["南山战新投","P"],["达晨财智","F"],["敦鸿资产","F"],["道得投资","F"],["锡创投","F"],["梁创投","F"],["中国生物制药","P"],["康龙化成","P"],["茅台集团","P"],["招商局资本","P"],["五洲新春","P"],["万丰控股","P"],["中贝通信","P"]],""],["2026-06","X Square Robot","Series B through C · four rounds","https://www.cnstock.com/commonDetail/736401",[["中国移动","P"],["红杉中国","P"],["IDG资本","P"],["源码资本","P"],["达晨财智","P"],["中金资本","P"],["国投创新","P"],["中保投资","P"],["深投控","P"],["宝安区引导基金","P"],["小米战投","P"]],""],["2026-11","Genesis AI","Series A","https://www.prnewswire.com/news-releases/genesis-ai-raises-500m-series-a-at-3-5b-valuation-to-master-human-level-dexterity-in-general-purpose-robots-and-deploy-at-scale-302941249.html",[["Premji Invest","L"],["Khosla Ventures","L"],["Eclipse","L"],["Durable Capital Partners","P"],["T. Rowe Price Associates","P"],["Bpifrance","P"],["HSG","P"],["NVIDIA","P"],["AMD Ventures","P"],["Zoom","P"],["Samsung Next","P"],["Ericsson","P"]],""],["2026-11","UniX AI","Pre-A","https://www.sipac.gov.cn/kjzszx/jqhd/202611/da8aeeeb916f4283952f570aac135860.shtml",[["谢诺投资","F"],["涌铧投资","F"],["绿地集团","P"],["柯力传感","P"],["华工创投","P"],["新景富盈","P"],["红鸟启航基金","P"],["玉林产投","P"]],""]];
+for(const [date,co,round,url] of disclosures){
+ if(!D.some(d=>d[0]===date&&d[1]===co&&d[3]===round)){
+  const origin=D.find(d=>d[1]===co);
+  D.push([date,co,'',round,'CNY',url,origin[6],origin[7],'',1,'NA','']);
+ }
+}
+D.sort((a,b)=>a[0].localeCompare(b[0]));
+const investmentData=disclosures.flatMap(([date,co,round,url,participants,part])=>{
+ const at=D.findIndex(d=>d[0]===date&&d[1]===co&&d[3]===round);
+ return participants.map(([investor,role])=>({at,co,investor,role,part,url,date,round}));
+});
+const investorSet=new Set(investmentData.map(d=>d.investor)), coveredCompanies=new Set(investmentData.map(d=>d.co));
+let network=false,center='',compare='',highlight='',page=0,trail=[],searchKey='';
+const isInvestor=n=>investorSet.has(n),label=n=>isInvestor(n)?L(n,investorNames[n]):company(n);
+const cutoff=()=>Math.min(Math.floor(pos),last),visible=()=>investmentData.filter(d=>d.at<=cutoff());
+const roleName=r=>({L:L('领投 / 联合领投','Lead / co-lead'),F:L('追投','Follow-on'),P:L('参投','Participant')})[r];
+const roundName=d=>d.part?d.part+L(' 轮',''):T(d.round);
+function groupsFor(n,edges){
+ const groups=new Map();
+ for(const d of edges){
+  if((isInvestor(n)?d.investor:d.co)!==n)continue;
+  const peer=isInvestor(n)?d.co:d.investor;
+  if(!groups.has(peer))groups.set(peer,[]);
+  groups.get(peer).push(d);
+ }
+ return [...groups].sort((a,b)=>isInvestor(n)?by(a[0])[0][7].localeCompare(by(b[0])[0][7])||a[1][0].at-b[1][0].at:a[1][0].at-b[1][0].at||Number(b[1][0].role==='L')-Number(a[1][0].role==='L'));
+}
+function choose(n,save=true){
+ if(!n)return;
+ pause();
+ if(save&&center&&center!==n)trail.push([center,compare,page]);
+ 
+ center=n;compare='';page=0;searchKey='';shown='';selectedReg='';hover='';
+ $('nodeSearch').value='';$('matches').hidden=true;draw();
+}
+function switchView(open,n=''){
+ if(open===network&&!n)return;
+ pause();selectedReg='';hover='';shown='';searchKey='';
+ if(open){
+  
+  if(!network)trail=[];
+  network=true;highlight='';
+  const current=n||selected||center||'Galaxea Dynamics';
+  if(current!==center){compare='';page=0}
+  center=current;
+  
+ }else{
+  network=false;highlight=isInvestor(center)?center:'';
+  selected=highlight?'':center&&by(center).some(d=>E.indexOf(d)<=cutoff())?center:'';
+ }
+ $('matches').hidden=true;viewUI();draw();
+}
+function viewUI(){
+ $('relations').hidden=!network;$('map').hidden=network;
+ $('mapTab').classList.toggle('on',!network);$('relTab').classList.toggle('on',network);
+ $('mapTab').setAttribute('aria-pressed',!network);$('relTab').setAttribute('aria-pressed',network);
+ $('labels').hidden=network;for(const id of ['in','out','fit','undo','reset'])$(id).hidden=network;
+ $('mapTab').textContent=L('融资地图','Funding map');$('relTab').textContent=L('投资谱系','Investment network');
+ $('coverage').textContent=L('投资样本 · '+coveredCompanies.size+' 家企业 · '+investorSet.size+' 家投资方','Network sample · '+coveredCompanies.size+' companies · '+investorSet.size+' investors');
+ $('nodeSearch').placeholder=L('搜索企业或投资方','Find a company or investor');
+ $('backNode').textContent=L('返回上一个','Back');$('backNode').disabled=!trail.length;
+ if($('bar').querySelector('span'))$('bar').querySelector('span').textContent=network?L('点击外圈切换中心。选择第二家公司，查看共同投资人。','Select a node to refocus. Compare two companies to see shared investors.'):L('点击查看融资记录，拖动圆圈或名称调整位置，拖动地图平移。','Select a company for details. Drag a circle or name to move it. Drag the map to pan.');
+ $('notice').innerHTML=network?L('仅展示截至当前事件已收录的投资关系。连线等宽，节点数字表示披露的参与次数。部分轮次合并披露，按一条记录计。','Only sampled relationships through this event are shown. Counts reflect disclosed participations. A combined announcement counts once unless rounds are identified separately.'):mappedNotice();
+}
+function pickHTML(n,name,cls=''){return '<button class="'+cls+'" data-pick="'+esc(n)+'">'+esc(name)+'</button>'}
+function renderSearch(){
+ let q=$('nodeSearch').value.toLowerCase().trim(),nodes=[...coveredCompanies,...investorSet].filter(n=>[n,label(n),company(n),investorNames[n]||'',names[n]||''].join(' ').toLowerCase().includes(q));
+ const avail=new Set(visible().flatMap(d=>[d.co,d.investor]));
+ nodes.sort((a,b)=>Number(avail.has(b))-Number(avail.has(a))||label(a).localeCompare(label(b),zh?'zh':'en'));
+ $('matches').innerHTML=nodes.slice(0,24).map(n=>pickHTML(n,label(n)+' · '+(isInvestor(n)?L('投资方','Investor'):L('企业','Company'))+(avail.has(n)?'':L(' · 时间轴之后',' · Later')))).join('')||'<p>'+L('没有匹配的记录','No matches')+'</p>';
+ $('matches').hidden=false;
+}
+function networkRows(n,rows){
+ return rows.map(([peer,items])=>'<div class="relrow">'+pickHTML(peer,label(peer))+(isInvestor(n)?'<div class="context">'+esc(T(by(peer)[0][7]))+' · '+esc(T(by(peer)[0][6]))+'</div>':'')+items.slice().reverse().map(d=>'<a class="'+(d.role==='L'?'lead':'')+'" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+dt(d.date)+' · '+esc(roundName(d))+' · '+roleName(d.role)+' ↗</a>').join('<br>')+'</div>').join('');
+}
+function networkScene(){
+ const edges=visible(),inv=isInvestor(center),left=groupsFor(center,edges),other=compare?new Map(groupsFor(compare,edges)):null;
+ const rows=other?left.filter(([n])=>other.has(n)):left;
+ const orbit=$('orbit'),w=orbit.clientWidth||900,h=orbit.clientHeight||510,small=w<620;
+ let limit=small?6:w<810?9:12;
+ if(compare)limit=small?4:8;
+ const pages=Math.max(1,Math.ceil(rows.length/limit));page=clamp(page,0,pages-1);
+ const chunk=rows.slice(page*limit,(page+1)*limit);
+ let key=[cutoff(),center,compare,page,zh,w,h].join('|');
+ if(key===searchKey)return;
+ searchKey=key;viewUI();
+ $('compare').hidden=inv;
+ $('compare').innerHTML='<option value="">'+L('对比另一家公司','Compare company')+'</option>'+[...new Set(edges.map(d=>d.co))].filter(n=>n!==center).sort((a,b)=>label(a).localeCompare(label(b),zh?'zh':'en')).map(n=>'<option value="'+esc(n)+'">'+esc(label(n))+'</option>').join('');
+ $('compare').value=compare;
+ $('relkey').innerHTML='<span class="legend"><i style="--dot:#75e6dc"></i>'+L('企业','Company')+'</span><span class="legend"><i style="--dot:#f3ce77"></i>'+L('投资方','Investor')+'</span><span class="legend"><i class="lead"></i>'+L('曾领投','Lead role')+'</span><span>'+L('数字 = 参与次数','Number = participations')+'</span><div id=pages>'+(pages>1?'<button data-page="-1" '+(page===0?'disabled':'')+'>‹</button>'+ (page+1)+' / '+pages+'<button data-page="1" '+(page===pages-1?'disabled':'')+'>›</button>':'')+'</div>';
+ let links='',points='';
+ const core=(n,x,y)=>'<button class="node core '+(isInvestor(n)?'investor':'company')+(compare?' compact':'')+'" data-core="'+esc(n)+'" style="left:'+x+'px;top:'+y+'px" title="'+esc(label(n))+'">'+esc(label(n))+'<span>'+ (isInvestor(n)?L('投资方','Investor'):L('企业','Company'))+'</span></button>';
+ let midX=w/2,midY=h/2-6;
+ const anchors=compare?(small?[[midX,64],[midX,h-64]]:[[95,midY],[w-95,midY]]):[[midX,midY]];
+ points+=core(center,...anchors[0]);if(compare)points+=core(compare,...anchors[1]);
+ for(let i=0;i<chunk.length;i++){
+  let [n,items]=chunk[i],x,y;
+  if(compare){
+   const cols=small?2:Math.min(4,Math.ceil(chunk.length/2)),numRows=Math.ceil(chunk.length/cols),col=i%cols,row=Math.floor(i/cols);
+   const perRow=Math.min(cols,chunk.length-row*cols),spacing=small?Math.min(140,w*.45):Math.min(145,(w-258)/cols);
+   x=midX+(col-(perRow-1)/2)*spacing;y=midY+(row-(numRows-1)/2)*(small?115:155);
+  }else{
+   let angle=2*Math.PI*i/chunk.length-Math.PI/2;
+   if(chunk.length<=2&&w>=420)angle+=Math.PI/2;
+   const rx=Math.max(90,Math.min(w/2-(small?53:72),h*.84)),ry=Math.max(130,h/2-(small?59:66));
+   x=midX+rx*Math.cos(angle);y=midY+ry*Math.sin(angle);
+  }
+  const peerItems=compare?other.get(n):[];
+  anchors.forEach(([a,b],k)=>{
+   const series=k?peerItems:items,lead=series.some(q=>q.role==='L');
+   links+='<line x1="'+a+'" y1="'+b+'" x2="'+x+'" y2="'+y+'" stroke="'+(lead?'#efc16d':'#6b95ad')+'" stroke-width="1.5" opacity=".86"/>';
+   for(let j=0;j<Math.min(6,series.length);j++){
+    const q=series[j],p=.42+.06*(j-(Math.min(6,series.length)-1)/2);
+    links+='<circle cx="'+(a+(x-a)*p)+'" cy="'+(b+(y-b)*p)+'" r="3.7" fill="'+colors[yr(E[q.at])]+'" stroke="#10243b" stroke-width="1"/>';
+   }
+  });
+  const count=items.length+peerItems.length;
+  points+='<button data-pick="'+esc(n)+'" class="node '+(isInvestor(n)?'investor':'company')+'" style="left:'+x+'px;top:'+y+'px" title="'+esc(label(n))+'"><span class="count">'+count+'</span><span class="unit">'+L('次','events')+'</span><span class="tag">'+esc(label(n))+'</span></button>';
+ }
+ const available=investmentData.find(d=>d.at>cutoff()&&(inv?d.investor===center:d.co===center));
+ if(!rows.length){
+  points='<div class="empty"><b>'+esc(label(center))+(compare?' × '+esc(label(compare)):'')+'</b><p>'+ (compare?L('当前样本中未找到共同投资方','No shared investors in this sample yet'):L('截至当前时间，样本中暂无该主体的投资记录','No sampled links for this entity yet'))+'</p>'+(available&&!compare?'<button data-jump="'+available.at+'">'+L('前往首条记录','Go to first record')+' · '+dt(available.date)+'</button>':'')+'</div>';
+  links='';
+ }
+ orbit.innerHTML='<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+links+'</svg>'+points;
+ const count=rows.length,total=rows.reduce((s,[n,a])=>s+a.length+(compare?other.get(n).length:0),0);
+ let head='<small>'+dt(E[cutoff()][0])+' · '+(compare?L('共同投资人','SHARED INVESTORS'):inv?L('投资组合','PORTFOLIO'):L('投资方','INVESTORS'))+'</small><h2>'+esc(label(center))+'</h2>';
+ if(compare)head+='<p>× '+esc(label(compare))+'</p>';
+ head+='<div class="relhead"><b>'+count+' '+(compare?L('家共同投资方','shared investors'):inv?L('家企业','companies'):L('家投资方','investors'))+' · '+total+' '+L('次参与','participations')+'</b></div>';
+ head+='<button class="mapBack" data-map>'+ (inv?L('在地图上高亮投资组合','Highlight portfolio on map'):L('返回融资地图','Back to funding map'))+'</button>';
+ if(compare)head+='<button data-clear>'+L('结束对比','End comparison')+'</button>';
+ head+='<p class="sub">'+L('点击名称切换中心，点击轮次查看来源。','Select a name to refocus. Select a round to open its source.')+'</p>';
+ if(!compare)head+='<div class="tags">'+['Galaxea Dynamics','X Square Robot','美团龙珠','IDG资本'].filter(n=>n!==center).map(n=>pickHTML(n,label(n))).join('')+'</div>';
+ if(compare)head+=rows.map(([peer,items])=>'<div class="relrow">'+pickHTML(peer,label(peer))+[items,other.get(peer)].map(seq=>'<p class="context">'+esc(label(seq[0].co))+'</p>'+seq.map(d=>link(d.url,dt(d.date)+' · '+roundName(d)+' · '+roleName(d.role))).join('<br>')).join('')+'</div>').join('');
+ else head+=networkRows(center,rows);
+ $('side').innerHTML=head;$('side').scrollTop=0;
+}
+function handleRel(e){
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-pick'))choose(b.dataset.pick);
+ else if(b.hasAttribute('data-core')){if(compare)choose(b.dataset.core);else switchView(false)}
+ else if(b.hasAttribute('data-map'))switchView(false);
+ else if(b.hasAttribute('data-jump')){seek(+b.dataset.jump)}
+ else if(b.hasAttribute('data-page')){page+=+b.dataset.page;networkScene()}
+ else if(b.hasAttribute('data-clear')){compare='';page=0;draw()}
+ else if(b.hasAttribute('data-open'))switchView(true,b.dataset.open);
+ else if(b.hasAttribute('data-unhighlight')){highlight='';shown='';draw()}
+}
+$('mapTab').onclick=()=>switchView(false);$('relTab').onclick=()=>switchView(true);
+$('backNode').onclick=()=>{if(trail.length){[center,compare,page]=trail.pop();searchKey='';draw()}};
+$('compare').onchange=e=>{pause();compare=e.target.value;page=0;draw()};
+$('nodeSearch').onfocus=$('nodeSearch').oninput=renderSearch;
+$('nodeSearch').onkeydown=e=>{if(e.key==='Escape')$('matches').hidden=true;if(e.key==='Enter')$('matches').querySelector('button')?.click()};
+$('relations').onclick=$('side').onclick=handleRel;
+if(document.addEventListener)document.addEventListener('click',e=>{if(!e.target.closest('#findNode'))$('matches').hidden=true});
+function mapInvestors(d){
+ const items=investmentData.filter(p=>p.at===E.indexOf(d));
+ return items.length?'<div class="investLine">'+[...new Set(items.map(p=>p.investor))].map(label).map(esc).join(' · ')+'</div>':'';
+}
+function portfolioPanel(){
+ const groups=groupsFor(highlight,visible());
+ $('side').innerHTML='<small>'+L('投资组合','PORTFOLIO')+' · '+dt(E[cutoff()][0])+'</small><h2>'+esc(label(highlight))+'</h2><p>'+groups.length+L(' 家企业已高亮',' highlighted companies')+'</p><button class="toRel" data-open="'+esc(highlight)+'">'+L('查看投资谱系','View network')+'</button><button data-unhighlight>'+L('清除高亮','Clear highlight')+'</button>'+groups.map(([n])=>'<div class="relrow"><button data-firm="'+esc(n)+'">'+esc(label(n))+' · '+esc(T(by(n)[0][6]))+'</button></div>').join('');
+ $('side').querySelectorAll('[data-firm]').forEach(b=>b.onclick=()=>{highlight='';selected=b.dataset.firm;shown='';draw()});
+}
+
 const E=D,last=E.length-1;
 let pos=last+1,running=false,stamp=0,selected='',hits=[],shown='',mapNames=[...new Set(D.map(d=>d[1]))],all=[...new Set([...mapNames,...Object.keys(reg)])].sort((a,b)=>a.localeCompare(b)),years=Array.from({length:11},(_,i)=>2016+i);
 const by=n=>D.filter(d=>d[1]==n),sum=ds=>ds.reduce((s,d)=>s+Number(d[8]),0),fmt=v=>zh?cnMoney(v):v>=1000?'$'+(v/1000).toFixed(2)+'B':'$'+Number(v.toFixed(1))+'M',dt=m=>zh?m.slice(0,4)+'年'+Number(m.slice(5))+'月':new Date(m+'-01T12:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}),link=(url,s)=>'<a href="'+url+'" target="_blank" rel="noopener">'+T(s)+' ↗</a>',yr=d=>Number(d[0].slice(0,4))-2016;
@@ -132,15 +356,23 @@ function layout(i){
 }
 function draw(){
 let i=Math.min(Math.floor(pos),last),event=E[i],active=selected||(pos>=last+1?'':event[1]),ds=E.slice(0,i+1),p=Math.min(1,(pos-i)/.56);p=p*p*(3-2*p);
+$('range').value=Math.min(last,i);
+$('date').textContent=dt(event[0]);Array.from($('years').children).forEach((b,j)=>b.classList.toggle('on',j===yr(event)));
+if(network){
+ const e=visible();
+ $('summary').innerHTML='<div><b>'+new Set(e.map(d=>d.co)).size+'</b>'+L('样本企业','Companies')+'</div><div><b>'+new Set(e.map(d=>d.investor)).size+'</b>'+L('投资方','Investors')+'</div>';
+ networkScene();return;
+}
+if($('map').hidden||!$('mapTab').textContent||!$('coverage').textContent)viewUI();
 setup();hits=[];
 const end=layout(i),start=i?frames[i-1]:null,fraction=clamp((pos-i)/.56,0,1),mix=fraction*fraction*(3-2*fraction);
 for(let o of slots){let b=end.get(o.n);if(!b||o.pin)continue;let a=start?.get(o.n);o.a=(a?.a??o.x)*(1-mix)+b.a*mix;o.b=(a?.b??o.y)*(1-mix)+b.b*mix}
 
 for(let o of slots){let h=ds.filter(d=>d[1]===o.n);if(!h.length)continue;let vs=years.map(()=>0);for(let d of h)vs[yr(d)]+=Number(d[8])*(d===event?p:1);let total=vs.reduce((a,b)=>a+b);hits.push({...o,listed:h.some(q=>q[3].startsWith('IPO ·')),vs,total,r:Math.sqrt(2*total)})}
-let focus=held?.n||hover||active;
+let focus=held?.n||hover||active;const portfolio=highlight?new Set(groupsFor(highlight,visible()).map(x=>x[0])):null;
 hits.sort((a,b)=>Number(a.n===focus)-Number(b.n===focus));
-for(let o of hits){let {a,b,x,y,n}=o;if(Math.hypot(a-x,b-y)<o.r+3)continue;leader(o,focus);circ(x,y,2.6,'#c6dde7');circ(x,y,1.3,'#0c2439')}
-for(let o of hits){let {a,b,n,r,total,vs}=o;
+for(let o of hits){c.globalAlpha=portfolio&&!portfolio.has(o.n)?.18:1;let {a,b,x,y,n}=o;if(Math.hypot(a-x,b-y)<o.r+3)continue;leader(o,focus);circ(x,y,2.6,'#c6dde7');circ(x,y,1.3,'#0c2439')}
+for(let o of hits){let {a,b,n,r,total,vs}=o;c.globalAlpha=portfolio&&!portfolio.has(n)?.18:1;if(portfolio?.has(n))circ(a,b,Math.max(6,r)+3,'#8bf5df',2);
 if(!r&&o.n===event[1]&&event[8])continue;
 if(!r){put('×',a,b,16,'#b4cbd5',18);continue}
 if(n===focus){c.save();c.shadowBlur=16;c.shadowColor='#91f2f5';circ(a,b,r,'#e4f9ff');c.restore()}
@@ -157,13 +389,15 @@ if(cost<score){best={x,y,w,h,n:o.n};score=cost}if(!cost)break}
 let {x,y}=best;if(isCity&&score>0)return;boxes.push(best);if(!isCity)o.label=best;
 c.fillStyle=isCity?'#bcdbf1':o.listed?'#f3ce77':hot?'#c4fff4':'#081622db';c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,4);c.fill();put(name,x,y+.3,15,hot||isCity||o.listed?'#0c2230':'#eff7fc',w-7)}
 c.font='bold 15px Arial, "PingFang SC", "Microsoft YaHei", sans-serif';
-for(let o of hits)if(labelsOn||o.n===focus)place(o,showName(o.n));
+c.globalAlpha=1;for(let o of hits)if((!portfolio||portfolio.has(o.n)||o.n===focus)&&(labelsOn||o.n===focus||portfolio))place(o,showName(o.n));
 let f=hits.find(o=>o.n===focus);if(f){if(Math.hypot(f.a-f.x,f.b-f.y)>f.r+6){circ(f.x,f.y,4,'#ffe299');circ(f.x,f.y,6,'#ffe299',1.3)}place({a:f.x,b:f.y,n:f.n,r:6},T(by(f.n)[0][6]),true)}
-$('range').value=Math.min(last,Math.floor(pos));if(selectedReg)return;let key=i+'|'+selected+'|'+(pos===last+1)+'|'+cv.width;if(key===shown)return;shown=key;
+$('range').value=Math.min(last,Math.floor(pos));if(selectedReg)return;let key=i+'|'+highlight+'|'+selected+'|'+(pos===last+1)+'|'+cv.width;if(key===shown)return;shown=key;
 $('summary').innerHTML='<div><b>≈ '+fmt(sum(ds))+'</b>'+L('样本累计融资','Sample funding')+'</div><div><b>'+new Set(ds.map(d=>d[1])).size+'</b>'+L('地图企业','Mapped companies')+'</div>';
 $('date').textContent=dt(event[0]);Array.from($('years').children).forEach((b,j)=>b.classList.toggle('on',j===yr(event)));
+if(highlight){portfolioPanel();return}
 if(!active){
 $('side').innerHTML='<small>2016 — 2026　/　'+L('研究样本','RESEARCH SAMPLE')+'</small><h2>'+L('如何读图','Reading the map')+'</h2><p>'+L('颜色代表年份，年轮面积代表当年新增融资。下方比例尺对应 100% 缩放。','Each color marks a year. Ring area shows funding added that year. Scale at 100% zoom.')+'</p><div class="scaleGuide">'+[100,500,1000].map(v=>'<div><i style="width:'+Math.sqrt(8*v)*scale/2/z+'px;height:'+Math.sqrt(8*v)*scale/2/z+'px"></i>'+fmt(v)+'</div>').join('')+'</div><div class="models"><small>'+L('查看企业','EXPLORE')+'</small><p>'+L('企业先在所在城市出现，拥挤时自动让位。点击企业查看融资记录。拖开相邻的圆圈，引线会留在原来的城市。','Companies start at their city and move apart as space fills. Select one for details. Drag nearby circles apart. Lines stay attached to the city.')+'</p></div><p class="sub">'+L('本样本共 '+D.length+' 条融资记录，'+D.filter(q=>q[8]).length+' 条有可用金额。未披露金额不计入面积。',D.filter(q=>q[8]).length+' of '+D.length+' records have usable amounts. Undisclosed amounts are excluded.')+'</p>';
+$('side').insertAdjacentHTML?.('afterbegin','<button data-open="Galaxea Dynamics" class="toRel">'+L('探索星海图的投资人','Explore Galaxea investors')+'</button>');
 $('side').scrollTop=0;return}
 let hh=ds.filter(d=>d[1]===active),d=hh.at(-1),priced=hh.filter(q=>q[8]),skip=hh.length-priced.length;
 let html='<button id=overview>'+L('全部企业','All companies')+'</button><small>'+(selected?L('企业融资记录','COMPANY HISTORY'):L('融资事件　/　','FUNDING EVENT　/　')+dt(d[0]).toUpperCase())+'</small><h2>'+esc(company(active))+'</h2><p>'+T(d[6])+' · '+T(d[7])+'</p>';
@@ -172,11 +406,12 @@ let indicative=hh.some(d=>d[11]||d[3].includes('approx.')),total=priced.length?(
 html+='<h3 style="color:#98eee3">'+total+'</h3><p>'+L('累计计入 '+priced.length+' 条，共 '+hh.length+' 条记录','Mapped USD · '+priced.length+' of '+hh.length+' records')+'</p>';
 if(skip)html+='<p class="sub">'+L(skip+' 条记录没有可核实的金额或明确下限，未计入面积。',skip+' record'+(skip>1?'s':'')+' excluded from area. No usable amount or explicit minimum available.')+'</p>';
 if(indicative)html+='<p class="sub">'+L('含约数或披露下限，实际融资额可能不同。','Includes estimates or disclosed minimums. Actual funding may differ.')+'</p>';
-html+='<div class="series">'+[...hh].reverse().map(q=>'<div class="evt"><div class="flex"><strong style="color:'+colors[yr(q)]+'">'+dt(q[0])+'</strong><b>'+native(q)+'</b></div><p>'+T(q[3])+'</p>'+link(q[5],'Source')+(q[10]!=='NA'?' · '+link(q[10],'FX'):'')+(q[8]&&q[4]!=='USD'?' · '+fmt(+q[8]):'')+'</div>').join('')+'</div>';
+if(coveredCompanies.has(active))html+='<button class="toRel" data-open="'+esc(active)+'">'+L('查看投资关系','View investors')+' · '+groupsFor(active,visible()).length+'</button>';
+html+='<div class="series">'+[...hh].reverse().map(q=>'<div class="evt"><div class="flex"><strong style="color:'+colors[yr(q)]+'">'+dt(q[0])+'</strong><b>'+native(q)+'</b></div><p>'+T(q[3])+'</p>'+mapInvestors(q)+link(q[5],'Source')+(q[10]!=='NA'?' · '+link(q[10],'FX'):'')+(q[8]&&q[4]!=='USD'?' · '+fmt(+q[8]):'')+'</div>').join('')+'</div>';
 $('side').innerHTML=html+models(active);$('side').scrollTop=0;$('overview').onclick=()=>{go(last+1);fit()}}
 function seek(index){const i=clamp(Math.floor(index),0,last);go(i===last?last+1:i+.95)}
 function pause(){token++;running=false;$('play').textContent=pos>=last+1?L('▶ 重播','▶ Replay'):L('▶ 播放','▶ Play')}
-function go(v,n=''){selectedReg='';pos=Math.max(0,Math.min(last+1,v));selected=n;hover='';pause();draw()}
+function go(v,n=''){if(n)highlight='';selectedReg='';pos=Math.max(0,Math.min(last+1,v));selected=n;hover='';pause();draw()}
 function loop(t,k){if(k!==token||!running)return;pos=Math.min(last+1,pos+Math.min(100,t-stamp)*Number($('speed').value)/2400);stamp=t;if(pos>=last+1)pause();draw();if(running)requestAnimationFrame(t2=>loop(t2,k))}
 $('play').onclick=()=>{if(running){pause();return}if(pos>=last+1){pos=0;z=1;panX=panY=0;hover=''}selectedReg='';shown='';selected='';let k=++token;running=true;stamp=performance.now();draw();$('play').textContent=L('Ⅱ 暂停','Ⅱ Pause');requestAnimationFrame(t2=>loop(t2,k))};
 $('prev').onclick=()=>seek(Math.min(last,Math.floor(pos))-1);$('next').onclick=()=>seek(Math.floor(pos)+1);
@@ -189,7 +424,7 @@ function saveStep(){undo.push(slots.map(o=>[o.a,o.b,!!o.pin]));if(undo.length>80
 function zoom(k,u=cv.width/2,v=cv.height/2){let nz=clamp(k,1,5);panX+=(u-cv.width/2)/scale*(z/nz-1);panY+=(v-cv.height/2)/scale*(z/nz-1);z=nz;hover='';draw()}
 function fit(){z=1;panX=panY=0;hover='';draw()}
 function focusOn(n){let o=slots.find(q=>q.n===n);if(!o)return;if(cv.clientWidth<720)z=Math.max(2.4,z);panX=600-o.a;panY=310-o.b;hover='';draw()}
-cv.onpointerdown=e=>{if(held||e.button!==0)return;let [u,v]=local(e),h=hit([u,v]);pause();cv.setPointerCapture(e.pointerId);held={id:e.pointerId,n:h?.n,u,v,a:h?h.a:panX,b:h?h.b:panY,drag:false};hover='';if(h){selectedReg='';selected=h.n;shown=''}cv.style.cursor='grabbing';draw()};
+cv.onpointerdown=e=>{if(held||e.button!==0)return;let [u,v]=local(e),h=hit([u,v]);pause();cv.setPointerCapture(e.pointerId);held={id:e.pointerId,n:h?.n,u,v,a:h?h.a:panX,b:h?h.b:panY,drag:false};hover='';if(h){highlight='';selectedReg='';selected=h.n;shown=''}cv.style.cursor='grabbing';draw()};
 cv.onpointermove=e=>{let pt=local(e);if(!held){let h=hit(pt);cv.style.cursor=h?'grab':z>1?'move':'default';cv.title=h?company(h.n)+' · '+T(by(h.n)[0][6]):'';if(hover!==(h?.n||'')){hover=h?.n||'';draw()}return}
 if(held.id!==e.pointerId)return;let du=pt[0]-held.u,dv=pt[1]-held.v;if(!held.drag&&Math.hypot(du,dv)<7)return;if(!held.drag&&held.n)saveStep();held.drag=true;
 if(held.n){let o=slots.find(s=>s.n===held.n);o.pin=true;o.a=clamp(held.a+du/scale,o.R,1200-o.R);o.b=clamp(held.b+dv/scale,o.R,620-o.R)}
@@ -210,7 +445,7 @@ function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').
 function models(n){let r=reg[n];return r.models.length?'<div class="models"><small>'+L('图谱收录型号','ATLAS MODELS')+'</small><br>'+r.models.map(esc).join(' · ')+'</div>':''}
 function list(){let q=$('search').value.trim().toLowerCase(),f=$('filter').value,count=0;$('list').innerHTML=all.map(n=>{let a=by(n),x=a[0],r=reg[n],s=r.groups.filter(g=>g!=='Funding sample').join(' / ')||x?.[7]||'—',city=x?x[6]:r.loc||'—',v=sum(a);
 if(![n,company(n),T(city),T(r.loc),s,city,r.loc,...r.alt,...r.models].join(' ').toLowerCase().includes(q)||f&&!({site:site.includes(n),base:base.includes(n),pending:!v,brain:r.groups.includes('Robot AI'),robots:r.groups.some(g=>!['Robot AI','Funding sample'].includes(g)),map:!!x})[f])return '';count++;
-return '<tr><td><button data-n="'+esc(n)+'">'+esc(company(n))+'</button></td><td>'+esc(s.split(' / ').map(T).join(' / '))+'</td><td>'+esc(T(city))+'</td><td>'+(v?(a.some(q=>q[11])?'≈ ':'')+fmt(v):'—')+'</td><td>'+(a.length?a.map(d=>link(d[5],d[0])).join(' · '):link(atlasURL,'Atlas only'))+'</td></tr>'}).join('');$('listCount').textContent=L('显示 '+count+' 家，共 '+all.length+' 家',count+' of '+all.length+' organizations');$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{let n=b.dataset.n;if(by(n).length){go(last+1,n);focusOn(n)}else{let r=reg[n];pause();selected='';shown='';draw();selectedReg=n;profile(n);shown=''}$('title').scrollIntoView({behavior:'smooth'})})}
+return '<tr><td><button data-n="'+esc(n)+'">'+esc(company(n))+'</button></td><td>'+esc(s.split(' / ').map(T).join(' / '))+'</td><td>'+esc(T(city))+'</td><td>'+(v?(a.some(q=>q[11])?'≈ ':'')+fmt(v):'—')+'</td><td>'+(a.length?a.map(d=>link(d[5],d[0])).join(' · '):link(atlasURL,'Atlas only'))+'</td></tr>'}).join('');$('listCount').textContent=L('显示 '+count+' 家，共 '+all.length+' 家',count+' of '+all.length+' organizations');$('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{let n=b.dataset.n;if(by(n).length){if(network){choose(n)}else{go(last+1,n);focusOn(n)}}else{let r=reg[n];if(network)switchView(false);highlight='';pause();selected='';shown='';draw();selectedReg=n;profile(n);shown=''}$('title').scrollIntoView({behavior:'smooth'})})}
 $('search').oninput=$('filter').onchange=list;
 function profile(n){
 let r=reg[n];$('side').innerHTML='<small>'+L('图谱资料','ATLAS PROFILE')+'</small><h2>'+esc(company(n))+'</h2><p>'+esc(T(r.loc))+' · '+esc(r.groups.map(T).join(' / '))+'</p>'+models(n)+'<p class="sub">'+L('本样本尚未收录该机构的融资事件，因此地图上没有融资圈。','No funding event in this sample. No circle is drawn.')+'</p>'+link(atlasURL,L('查看图谱来源','Open atlas source'));$('side').scrollTop=0}
@@ -249,8 +484,9 @@ putText('#filter option',['全部企业及机构','产业图谱收录','初始�
 putText('thead th',['企业或机构','领域','所在地','样本累计融资','资料来源'],['Company','Focus','Location','Sample total','Evidence']);
 for(let [id,cn,en] of [['speed','播放倍速','Speed'],['labels','名称显示','Map labels'],['prev','上一条','Previous event'],['next','下一条','Next event'],['in','放大','Zoom in'],['out','缩小','Zoom out'],['fit','重置缩放','Reset zoom'],['range','时间轴','Timeline'],['chart','全球机器人融资年轮地图','World map of robotics funding'],['search','检索企业','Search companies'],['filter','筛选名录','Filter companies']])$(id).setAttribute('aria-label',L(cn,en));
 $('methods').innerHTML=L('<summary>统计口径与数据来源</summary><p>企业名录来自 '+link(atlasURL,'WRCO 产业图谱 · 8e05112')+' 的 420 条人形机器人产品、81 条其他构型整机产品、具身模型与软件机构，以及融资研究样本。企业别名合并展示。收录于图谱并不代表已经获得融资。</p><p>每个圆代表一家企业。圆心对应最早收录的融资年份，之后每年的新增面积与该年计入的融资额成正比。引线指向城市或都市圈，拖动圆圈不会改变地理位置。Generalist 在'+link('https://generalistai.com/about','两地办公')+'，仅在旧金山湾区计一次。地图底图来自 Natural Earth，由 '+link('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json','World Atlas')+' 提供。</p><p>事件按月排序、等间隔播放。增资协议按签署日期计入，合并披露的多轮融资按一条记录统计。人民币金额采用美联储 G.5 当月平均汇率折算。约数按披露参考值、超额表述按披露下限计入。没有可用金额的记录仅在详情中列出。金色名称从已核实的上市事件起显示。首次发行、超额配售和上市后新股配售按完成月份及募资净额计入。首次发行金额按合计净额扣除单列的超额配售，极智嘉按约 2.69 亿港元拆分。港元按 7.80 港元兑 1 美元固定折算。回购、老股转让、收购金额和估值不计入。公开市场融资仅收录部分已核实记录。样本不能代表全行业规模或企业当前价值。</p>',englishNotes);
+$('methods').innerHTML+='<p>'+L('投资谱系按公开披露主体记录，机构与旗下基金分列，名称采用公开简称。只记录已核对的参与关系，未收录不代表没有投资。连线颜色标记领投，沿线圆点对应时间轴年份。自变量 2025 年 5 月和 2026 年 2 月两轮仅计投资关系，未计融资额。星海图 A4、A5 轮在谱系分别列出，地图合并计入一次。','The network uses disclosed entity names and treats funds separately from parent institutions. Missing links indicate incomplete coverage. Gold lines indicate lead roles and dots use timeline colors. X Square Robot’s May 2025 and February 2026 rounds are included without amounts. Galaxea’s A4 and A5 are shown separately in the network and counted once on the map.')+'</p>';
 putText('footer',['WRCO　/　全球机器人产业图谱　·　资本年轮 2026'],['WRCO　/　Global Robot Industry Atlas　·　Capital Rings 2026']);
-shown='';list();draw();if(selectedReg)profile(selectedReg)}
+shown='';searchKey='';viewUI();list();draw();if(selectedReg)profile(selectedReg)}
 function setLang(code){zh=code==='zh';try{for(let key of ['wrco-lang','wrco-home-lang'])localStorage.setItem(key,code)}catch{}updateUI()}
 $('zh').onclick=()=>setLang('zh');$('en').onclick=()=>setLang('en');
 $('labels').onchange=draw;updateUI();window.addEventListener('resize',draw);</script></html>
