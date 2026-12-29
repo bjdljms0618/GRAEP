@@ -10,27 +10,40 @@ html{scroll-padding-top:85px}main,.inside{width:min(1500px,96%);margin:auto;padd
 @media(max-width:1000px){.inside{flex-wrap:wrap;gap:4px;padding:10px 12px}.nav{order:3;flex-basis:100%;overflow:auto}.lang{margin-left:auto}.inside .nav a{font-size:13px}.mark span{font-size:10px}html{scroll-padding-top:112px}}
 @media(max-width:660px){main{width:100%;padding:0 9px}.inside{width:100%}.mark span{display:none}.mark b{font-size:13px}.mark{gap:6px}.mark svg{width:27px}.inside .nav a{font-size:12px;padding:6px 9px}.lang button{padding:5px 10px}.panel{padding:5px 10px 12px}.stage{margin:0 -10px}#title{margin:13px 4px}#title p{font-size:12px}#summary b{font-size:18px}#summary div+div{padding-left:12px}#summary{gap:12px}#ledger,details{padding:15px}#ledger input{max-width:100%}#side .scaleGuide{margin:auto}#bar .ctrl{gap:4px}#bar button,#bar select{padding:5px 6px}#date{font-size:16px}#labels{max-width:107px}#years button{font-size:10px}}#orbit.portfolio{min-height:clamp(605px,52vw,800px)}@media(max-width:680px){#orbit.portfolio{min-height:clamp(355px,90vw,530px)}}
 </style><style>
-nav#nav{display:flex;align-items:center;gap:3px}
-nav#nav>a,nav#nav .dm-dd>button,nav#nav summary{font-family:inherit;font-weight:500;font-size:14px;line-height:1.4;padding:8px 10px;border-radius:8px;color:#c9d6ea;white-space:nowrap;text-decoration:none;cursor:pointer}
-nav#nav>a.ringlink{color:#ffdc8f}
-nav#nav .dm-dd:last-of-type .dm-menu{left:auto;right:0}
-nav#nav>a.on{color:#0a1626;background:#fff;font-weight:600}
-nav#nav>a:hover:not(.on),nav#nav summary:hover{background:#ffffff16;color:white}
-@media(max-width:1210px){.topin .logo .lt,.site .mark .lt{display:none}.topin,.site .inside{gap:10px}}
-@media(max-width:1050px){.topin,.site .inside{height:auto;display:flex;flex-wrap:wrap;padding:6px 14px;gap:3px}.topin nav#nav,.inside nav#nav{order:3;width:100%;flex-basis:100%;justify-content:space-between;overflow:visible}.site .lang{margin-left:auto}html{scroll-padding-top:112px}}
-@media(max-width:720px){.topin nav#nav,.inside nav#nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;position:relative}
-nav#nav .dm-dd,nav#nav details{position:static;text-align:center}
-html[lang] nav#nav>a,nav#nav .dm-dd>button,nav#nav summary{box-sizing:border-box;width:100%;padding:8px 0;text-align:center;font-size:clamp(11px,3.35vw,13px)}
-nav#nav .dm-dd .dm-menu,nav#nav details .dm-menu{left:auto;right:0;top:100%;margin:0;max-height:55vh;overflow:auto}
-nav#nav .dm-dd:nth-child(3) .dm-menu,nav#nav details:nth-child(3) .dm-menu{right:0;left:auto}
-nav#nav .dm-dd:nth-child(4) .dm-menu,nav#nav details:nth-child(4) .dm-menu{left:0;right:auto}
-nav#nav .dm-dd:nth-child(5) .dm-menu,nav#nav details:nth-child(5) .dm-menu{left:50%;right:auto;transform:translateX(-50%)}
-html{scroll-padding-top:145px}#dmlist{scroll-margin-top:12px}.dm-cta{gap:7px}.dm-cta a{padding:0 11px;font-size:13px}}
-</style><style>
-.site{background:linear-gradient(90deg,#0a1626,#0f2340);border:0;z-index:30}.site .inside{max-width:1320px;width:100%;min-height:60px}.site .mark{color:white;letter-spacing:.06em;white-space:nowrap}.site .mark svg{width:26px;height:26px;color:#9fc0ff}.site .mark span{font-size:13.5px;color:#c9d6ea;letter-spacing:0;border-left:1px solid #ffffff30;padding-left:10px}.site .nav{margin:0}.site .lang{margin-left:auto;border-color:#ffffff40;padding:3px}.site .lang button{color:#c9d6ea;border-radius:20px}.site .lang button[aria-pressed=true]{color:#0b1a2e;background:white}
-.site details{position:relative;padding:0;margin:0;border:0;background:none;box-shadow:none;overflow:visible}.site summary{list-style:none}.site summary::-webkit-details-marker{display:none}.site summary:after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-.site .dm-menu{position:absolute;top:100%;left:0;min-width:180px;background:white;box-shadow:0 16px 36px #0a16263d;border-radius:12px;padding:6px;z-index:4}.site .dm-menu a{display:block;color:#10223c;padding:10px;text-align:left}.site .dm-menu a:hover{background:#edf3fb;color:#0f4c97}.site .nav details:last-of-type .dm-menu{left:auto;right:0}
-@media(max-width:720px){.site nav#nav details{position:static}.site nav#nav details:last-of-type .dm-menu{left:50%;right:auto}}
+/* Shared Atlas navigation */
+.site{background:linear-gradient(90deg,#0a1626,#0f2340);border:0;z-index:30}
+.site .inside{width:100%;max-width:1320px;min-height:60px;gap:18px;padding:0 24px}
+.site .mark{color:#fff;letter-spacing:.06em;white-space:nowrap;gap:9px;text-decoration:none}
+.site .mark svg{width:26px;height:26px;color:#9fc0ff}
+.site .mark .lt{font-size:13.5px;letter-spacing:0;color:#c9d6ea;border-left:1px solid #ffffff30;padding-left:10px}
+.site .lang{margin-left:auto;flex:none;border-color:#ffffff40;padding:3px;gap:2px;background:#ffffff0f}
+.site .lang button{color:#c9d6ea;border-radius:20px;padding:4px 11px;line-height:1.2;letter-spacing:0}
+.site .lang button[aria-pressed=true]{color:#0b1a2e;background:white}
+.site #nav{display:flex;align-items:center;gap:3px;margin:0;overflow:visible}
+.site #nav>a,.site #nav summary{display:block;font:500 14px/1.4 system-ui,sans-serif;color:#c9d6ea;letter-spacing:0;padding:8px 10px;border-radius:8px;white-space:nowrap;text-decoration:none;cursor:pointer}
+.site #nav>a.on{color:#0a1626;background:#fff;font-weight:600}
+.site #nav>a:hover:not(.on),.site #nav summary:hover,.site #nav details[open] summary{background:#ffffff16;color:white}
+.site :focus-visible{outline:2px solid #80dfcf;outline-offset:2px}
+.site #nav details{position:relative;padding:0;margin:0;border:0;background:none;box-shadow:none;overflow:visible}
+.site #nav summary{list-style:none}
+.site #nav summary::-webkit-details-marker{display:none}
+.site #nav summary:after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.site #nav details[open] summary:after{transform:rotate(225deg);margin-bottom:0}
+.site #nav .dm-menu{position:absolute;top:calc(100% + 5px);left:0;width:max-content;min-width:182px;max-width:calc(100vw - 28px);max-height:55vh;overflow:auto;background:#fff;border:1px solid #d9e2ee;box-shadow:0 16px 36px #0a16263d;border-radius:12px;padding:6px;z-index:4}
+.site #nav .dm-menu a{display:block;color:#10223c;font:500 14px/1.4 system-ui,sans-serif;letter-spacing:0;padding:10px;text-align:left;white-space:normal}
+.site #nav .dm-menu a:hover{background:#edf3fb;color:#0f4c97;text-decoration:none}
+.site #nav details:last-of-type .dm-menu{left:auto;right:0}
+@media(max-width:1210px){.site .mark .lt{display:none}.site .inside{gap:10px}}
+@media(max-width:1050px){.site .inside{height:auto;flex-wrap:wrap;padding:8px 14px;gap:5px}.site #nav{order:3;width:100%;flex-basis:100%;justify-content:space-between}html{scroll-padding-top:116px}}
+@media(max-width:720px){
+ .site #nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;position:relative}
+ .site #nav details{position:static}
+ .site #nav>a,.site #nav summary{padding:8px 1px;text-align:center;font-size:clamp(11px,3.3vw,13px)}
+ .site #nav summary:after{width:5px;height:5px;margin-left:4px}
+ .site #nav .dm-menu,.site #nav details:last-of-type .dm-menu{top:calc(100% + 4px);left:0;right:auto;width:100%;max-width:100%}
+ html{scroll-padding-top:150px}
+}
+@media(max-width:360px){.site #nav summary:after{display:none}}
 #quick{display:flex;gap:16px;font-size:13px;margin:8px 0 12px}#quick a{color:#0f4c97;font-weight:600}
 </style><style>
 [hidden]{display:none!important}
@@ -75,7 +88,7 @@ html{scroll-padding-top:145px}#dmlist{scroll-margin-top:12px}.dm-cta{gap:7px}.dm
 @media(max-width:760px){#switcher .tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}#switcher button{padding:7px 8px}#switcher #quick{margin-left:0}#switcher #coverage{font-size:11px}#relations{padding:10px 6px}#orbit{min-height:430px}#orbit .node{width:52px;height:52px}#orbit .node .tag{font-size:11px;max-width:91px;padding:3px 4px}#orbit .node.core{width:106px;height:106px;font-size:14px}#orbit .node.core.compact{width:86px;height:86px;font-size:12px}#orbit .node .count{font-size:16px}#orbit .node.core span{font-size:10px}#relkey{font-size:11px;gap:8px}#findNode input,#findNode select{max-width:100%;font-size:12px}#findNode input{flex-basis:128px}#findNode select{flex-basis:130px}#side .relrow a{font-size:12px}}
 #relations{background:#081928;padding:12px 14px 7px}#orbit{position:relative;min-height:clamp(445px,40vw,680px);margin:3px -14px 0;isolation:isolate}#orbit canvas{position:absolute;inset:0;display:block;height:100%;width:100%;touch-action:none;cursor:grab;outline-offset:-3px}#orbit canvas:focus-visible{outline:1px solid #7edcd1}#orbit .netControls{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;background:#0c2134db;gap:3px;border-radius:8px;padding:4px}#orbit button{font:600 13px system-ui;letter-spacing:0;padding:5px 9px;border:0;background:#153144}#orbit button:hover{background:#234a5e}#orbit .netControls button{min-width:29px}#orbit .netControls button:disabled{opacity:.4}#orbit .netControls #fitStar{font-variant-numeric:tabular-nums;min-width:58px}#relkey{padding:6px 0;gap:10px 16px}#relkey .legend i{background:none;border:2px solid var(--dot);width:12px;height:12px}#relkey .legend i.unknown{border:1px dashed #d1bb8a}#relkey span:not(.legend){font-variant-numeric:tabular-nums}#side .netAmt{font-size:24px;color:#e7f6ff;line-height:1.3;font-variant-numeric:tabular-nums}#side .amt{color:#e3d7a4;margin-top:3px;font-variant-numeric:tabular-nums;font-size:12px}#side .starHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}#side .starHead button{padding:3px 7px;font-size:12px;white-space:nowrap}#side .starHead small{letter-spacing:.4px}#side .starYears{display:flex;flex-wrap:wrap;gap:5px 10px;margin:13px 0;font-size:13px}#side .starYears span{display:flex;align-items:center;gap:5px}#side .starYears i{border-radius:2px;width:8px;height:8px;display:inline-block}#side .scaleGuide{padding:10px 0;gap:4px}#side .scaleGuide i{background:#7dbfeb25;border:1px solid #9ad0ed}#side .scaleGuide div{font-size:11px}#side .examples{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}#side .examples button{font-size:13px;padding:5px 9px}#side .star-note{font-size:13px;line-height:1.6;color:#b7cddd}#side .starSub{font-size:12px;color:#a6bed0;line-height:1.6}#side .stat{font-size:13px;color:#d8e8fa;margin-top:8px}#side .relrow .data{color:#d4e5f2;font-size:12px}#side .relrow button{font-size:14px}#side .relrow a{font-size:12px}#side .relrow{padding:9px 0}#side .tagline{padding-top:12px;border-top:1px solid #293f54;margin-top:15px}#side .unknownAmt{color:#b4c5d3;font-size:12px}#side .listedTag{background:#f3ce77;color:#172236;border-radius:4px;padding:2px 6px;font-size:12px;font-weight:650}#side .relrow .sub{margin:2px 0}#side .starHead button:hover{color:#77dfda}#findNode{z-index:4}#findNode button{font-family:inherit;letter-spacing:0}#side .starSub+.starSub{margin-top:4px}#side .relhead b{color:#e5f3ff}#side .relhead{border-top:1px solid #294055;padding-top:12px}
 @media(max-width:760px){#orbit{min-height:clamp(330px,78vw,465px);margin:4px -6px 0}#orbit .netControls{right:5px;bottom:6px}#relkey{gap:7px 10px}#findNode{gap:5px}#findNode input{max-width:none}#findNode select{max-width:100%}#side{max-height:450px}.stage{grid-template-columns:minmax(0,1fr)}}#findNode #multiInvestors{letter-spacing:0;font:600 13px/1.4 system-ui,sans-serif;padding:8px 12px;color:#f4cf82;border-color:#6b593d;background:#30291f}#findNode #multiInvestors.on{background:#edc774;color:#152539;border-color:#edc774}#findNode #multiInvestors:disabled{opacity:.5;cursor:default}#findNode #multiInvestors:hover:not(:disabled){border-color:#edc774}#relkey .legend i.unknown{background:#f3c56c;border:0;width:7px;height:7px}#side .relrow .context{line-height:1.5;font-size:12px;color:#e7c982}#side .relrow .sub{color:#bfd0de;font-size:12px;margin-top:4px}#side .relrow button{padding:0 0 4px}#side .relrow{padding:9px 0}#side .relrow .context,.starSub{font-variant-numeric:tabular-nums}#side .tagline{margin-top:12px;padding-top:10px}#side .starHead{margin-bottom:5px}#side h2{font-size:23px}#side .scaleGuide{padding:8px 0}#side .examples{gap:5px}#side .examples button{font-size:12px;padding:4px 7px}#side .starHead small{color:#8edcd9}#orbit .netControls{bottom:3px;right:8px}#side .relrow .sub{line-height:1.45}#side .relrow button:hover{color:#f4cd7e}#side .relrow .context{overflow-wrap:anywhere}
-@media(max-width:620px){#orbit{min-height:clamp(300px,87vw,420px)}#findNode #multiInvestors{padding:7px 9px;font-size:12px}#findNode input{min-width:120px}#relkey{font-size:11px}#side .relrow{padding:7px 0}}#side .multiRow{padding:8px 0}#side .multiRow button{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-weight:600;letter-spacing:.05px;padding:2px 0}#side .multiRow button span{overflow-wrap:anywhere;line-height:1.42}#side .multiRow button b{color:#f3d38a;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}#side .multiRow .sub{margin:3px 0;line-height:1.6;overflow-wrap:anywhere}#side .showMulti{font-size:13px;color:#f4d589;background:#172839;border:1px solid #6a573c;padding:7px 9px;width:100%;margin-top:9px}#side .showMulti:hover{background:#3d3524}#side .multiList{margin-top:6px}#side .multiRow button:focus-visible{outline:1px solid #b9eed7;outline-offset:3px}#findNode #multiInvestors{white-space:nowrap}#side .multiRow .context{font-size:12px;color:#eec478;margin-top:2px}</style><body><header class=site><div class=inside><a class=mark href="../wrco-atlas/"><svg  viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="16" cy="16" rx="6.5" ry="14.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/><path d="M2 16h28M5 9h22M5 23h22" stroke="currentColor" stroke-width="1.1" opacity=".55"/><circle cx="16" cy="16" r="3.2" fill="#f2b233"/></svg><b>WRCO</b><span class="lt" id=brand>全球机器人产业图谱</span></a><nav class=nav id=nav></nav><div class=lang role=group aria-label="Language"><button id=zh>中文</button><button id=en>EN</button></div></div></header><main>
+@media(max-width:620px){#orbit{min-height:clamp(300px,87vw,420px)}#findNode #multiInvestors{padding:7px 9px;font-size:12px}#findNode input{min-width:120px}#relkey{font-size:11px}#side .relrow{padding:7px 0}}#side .multiRow{padding:8px 0}#side .multiRow button{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-weight:600;letter-spacing:.05px;padding:2px 0}#side .multiRow button span{overflow-wrap:anywhere;line-height:1.42}#side .multiRow button b{color:#f3d38a;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}#side .multiRow .sub{margin:3px 0;line-height:1.6;overflow-wrap:anywhere}#side .showMulti{font-size:13px;color:#f4d589;background:#172839;border:1px solid #6a573c;padding:7px 9px;width:100%;margin-top:9px}#side .showMulti:hover{background:#3d3524}#side .multiList{margin-top:6px}#side .multiRow button:focus-visible{outline:1px solid #b9eed7;outline-offset:3px}#findNode #multiInvestors{white-space:nowrap}#side .multiRow .context{font-size:12px;color:#eec478;margin-top:2px}</style><body><header class=site><div class=inside><a class=mark href="https://bjdljms0618.github.io/GRAEP/wrco-atlas/"><svg  viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="16" cy="16" rx="6.5" ry="14.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/><path d="M2 16h28M5 9h22M5 23h22" stroke="currentColor" stroke-width="1.1" opacity=".55"/><circle cx="16" cy="16" r="3.2" fill="#f2b233"/></svg><b>WRCO</b><span class="lt" id=brand>全球机器人产业图谱</span></a><nav class=nav id=nav aria-label="主导航"></nav><div class=lang role=group aria-label="Language"><button id=zh lang=zh-CN>中文</button><button id=en lang=en>EN</button></div></div></header><main>
 <div id=title class=flex><div><small>WRCO CAPITAL RINGS　 /　2016 – 2026</small><h1>Global robotics investment</h1><p>Selected funding records · Circle area shows mapped funding in USD</p></div><div id=summary></div></div>
 <div id=switcher><div class=tabs><button id=mapTab>融资地图</button><button id=relTab>资本星图</button></div><span id=coverage></span><div id=quick><a href="#ledger">企业名录</a><a href="#methods" id=quickMethods>统计口径</a></div></div><section class=panel><div id=bar class=flex><span>Drag a ring to move it. Select it for funding details. Drag the map to pan.</span><div class=ctrl><select id=labels aria-label="Map labels"><option value=all>All names</option><option value=focus>Selected only</option></select><button id=out aria-label="Zoom out">−</button><button id=fit>100%</button><button id=in aria-label="Zoom in">+</button><button id=undo disabled>Undo</button><button id=reset>Reset layout</button><button id=wide>Expand</button></div></div><div class=stage><section id=map><canvas id=chart width=2400 height=1240 aria-label="Company funding rings on a world map"></canvas><div id=key><span>◉ &nbsp; Ring area = yearly funding</span><span>× &nbsp; No amount mapped yet</span><span>≈ &nbsp; Approximate</span><span>&gt; &nbsp; Lower bound</span><span>• &nbsp; City anchor</span><span style="background:#f3ce77;color:#291e09;padding:2px 7px;border-radius:4px;font-weight:700">Listed</span></div></section><section id=relations hidden><div id=findNode><input type=search id=nodeSearch autocomplete=off aria-label="Search"><select id=compare aria-label="Compare company"></select><button id=backNode>Back</button><button id=multiInvestors aria-pressed="false"></button><div id=matches hidden></div></div><div id=orbit><canvas id=stars tabindex=0></canvas><div class="netControls"><button id=lessStar>−</button><button id=fitStar>100%</button><button id=moreStar>+</button></div></div><div id=relkey></div></section><aside id=side></aside></div>
 <div id=years></div>
@@ -797,24 +810,41 @@ $('search').oninput=$('filter').onchange=list;
 function profile(n){
 let r=reg[n];$('side').innerHTML='<small>'+L('图谱资料','ATLAS PROFILE')+'</small><h2>'+esc(company(n))+'</h2><p>'+esc(T(r.loc))+' · '+esc(r.groups.map(T).join(' / '))+'</p>'+models(n)+'<p class="sub">'+L('本样本尚未收录该机构的融资事件，因此地图上没有融资圈。','No funding event in this sample. No circle is drawn.')+'</p>'+link(atlasURL,L('查看图谱来源','Open atlas source'));$('side').scrollTop=0}
 const englishNotes=$('methods').innerHTML;
-const standalone=location.protocol==='file:'||!location.pathname.includes('/capital-rings/');
-if(!standalone&&document.addEventListener){
- const closeMenus=e=>document.querySelectorAll('#nav details[open]').forEach(d=>{if(!d.contains(e.target)||e.key==='Escape'){d.open=false;if(e.key==='Escape')d.querySelector('summary').focus()}});
- document.addEventListener('click',closeMenus);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus(e)})
+// Keep the same site navigation in the hosted page and the downloadable edition.
+const siteRoot=location.protocol==='file:'||!location.pathname.includes('/capital-rings/')?'https://bjdljms0618.github.io/GRAEP/':'../';
+function renderNavigation(){
+ const siteLink=(path,hash='')=>siteRoot+path+'?lang='+(zh?'zh':'en')+hash;
+ const atlas=route=>siteLink('wrco-atlas/','#/'+route);
+ const forms=[['hum','人形机器人','Humanoids'],['f/arm','工业机械臂','Industrial arms'],['f/quad','四足机器人','Quadrupeds'],['f/mm','复合机器人','Mobile manipulators'],['f/amr','轮式服务机器人','Service robots']];
+ const anchor=(href,caption)=>'<a href="'+href+'">'+caption+'</a>';
+ const dropdown=(caption,items)=>'<details name="atlasNAV"><summary>'+caption+'</summary><div class="dm-menu">'+items+'</div></details>';
+ const links=parts=>forms.map(([id,cn,en])=>anchor(atlas(parts?(id==='hum'?'c/all':id+'/c/all'):id),L(cn,en))).join('');
+ document.querySelector('.mark').href=atlas('');
+ $('nav').setAttribute('aria-label',L('主导航','Main navigation'));
+ $('nav').innerHTML=anchor(atlas(''),L('首页','Home'))+anchor(atlas('demand'),L('全球需求','Global demand'))+
+  dropdown(L('机器人','Robots'),links(false))+
+  dropdown(L('零部件与供应商','Components'),links(true))+
+  dropdown(L('应用场景','Applications'),anchor(siteLink('scenarios.html'),L('场景库','Scenario library'))+
+   anchor(siteLink('applications.html'),L('全球机器人应用探索计划','Application initiative'))+
+   anchor(siteLink('atlas-china.html'),L('中国机器人产业图谱','China robotics atlas')))+
+  '<a class="on" aria-current="page" href="#title">'+L('资本年轮','Capital Rings')+'</a>';
+ $('quickMethods').onclick=()=>{$('methods').open=true};
+}
+if(document.addEventListener){
+ const closeMenus=e=>document.querySelectorAll('#nav details[open]').forEach(d=>{
+  if(!d.contains(e.target)||e.key==='Escape'||e.target.closest('a')){
+   d.open=false;if(e.key==='Escape')d.querySelector('summary').focus();
+  }
+ });
+ document.addEventListener('click',closeMenus);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus(e)});
+ document.addEventListener('focusin',closeMenus);
 }
 function updateUI(){
 const putText=(selector,cn,en)=>document.querySelectorAll(selector).forEach((el,i)=>el.textContent=L(cn[i],en[i]));
 document.documentElement.lang=zh?'zh-CN':'en';document.title=L('全球机器人资本年轮','Global Robotics Capital Rings')+' · WRCO';
 $('zh').setAttribute('aria-pressed',zh);$('en').setAttribute('aria-pressed',!zh);
 $('brand').textContent=L('全球机器人产业图谱','Global Robot Industry Atlas');
-if(standalone){document.querySelector('.mark').href='#title';$('nav').innerHTML='<a class="active" href="#title">'+L('资本年轮','Capital Rings')+'</a><a href="#ledger">'+L('企业名录','Companies')+'</a><a href="#methods" id="methodnav">'+L('统计口径','Methodology')+'</a>';$('methodnav').onclick=()=>{$('methods').open=true}}
-else {
- const forms=[['hum','人形机器人','Humanoids'],['f/arm','工业机械臂','Industrial arms'],['f/quad','四足机器人','Quadrupeds'],['f/mm','复合机器人','Mobile manipulators'],['f/amr','轮式服务机器人','Service robots']];
- const dropdown=(label,items)=>'<details name="atlasNAV"><summary>'+label+'</summary><div class="dm-menu">'+items+'</div></details>';
- const links=parts=>forms.map(([id,cn,en])=>'<a href="../wrco-atlas/#/'+(parts?(id==='hum'?'c/all':id+'/c/all'):id)+'">'+L(cn,en)+'</a>').join('');
- $('nav').innerHTML='<a href="../wrco-atlas/">'+L('首页','Home')+'</a><a href="../wrco-atlas/#/demand">'+L('全球需求','Global demand')+'</a>'+dropdown(L('机器人','Robots'),links(false))+dropdown(L('零部件与供应商','Components'),links(true))+dropdown(L('应用场景','Applications'),`<a data-noi18n href="../scenarios.html">${L('场景库','Scenario library')}</a><a data-noi18n href="../applications.html">${L('全球机器人应用探索计划','Application initiative')}</a><a data-noi18n href="../atlas-china.html">${L('中国机器人产业图谱','China robotics atlas')}</a>`)+'<a class="on" aria-current="page" href="#title">'+L('资本年轮','Capital Rings')+'</a>';
-}
-$('quick').hidden=standalone;$('quick').style.display=standalone?'none':'flex';$('quickMethods').onclick=()=>{$('methods').open=true};
+renderNavigation();
 putText('#quick a',['企业名录','统计口径'],['Companies','Methodology']);
 putText('#title h1',['全球机器人资本年轮'],['Global Robotics Capital Rings']);
 putText('#title p',['按年份观察机器人企业的融资变化。圆面积表示样本内累计融资额，统一折算为美元。'],['Explore funding by year. Circle area represents cumulative funding in this sample, in USD.']);
