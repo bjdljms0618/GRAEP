@@ -32,7 +32,7 @@ html{scroll-padding-top:85px}main,.inside{width:min(1500px,96%);margin:auto;padd
 .site #nav .dm-menu{position:absolute;top:calc(100% + 5px);left:0;width:max-content;min-width:182px;max-width:calc(100vw - 28px);max-height:55vh;overflow:auto;background:#fff;border:1px solid #d9e2ee;box-shadow:0 16px 36px #0a16263d;border-radius:12px;padding:6px;z-index:4}
 .site #nav .dm-menu a{display:block;color:#10223c;font:500 14px/1.4 system-ui,sans-serif;letter-spacing:0;padding:10px;text-align:left;white-space:normal}
 .site #nav .dm-menu a:hover{background:#edf3fb;color:#0f4c97;text-decoration:none}
-.site #nav details:last-of-type .dm-menu{left:auto;right:0}
+
 @media(max-width:1210px){.site .mark .lt{display:none}.site .inside{gap:10px}}
 @media(max-width:1050px){.site .inside{height:auto;flex-wrap:wrap;padding:8px 14px;gap:5px}.site #nav{order:3;width:100%;flex-basis:100%;justify-content:space-between}html{scroll-padding-top:116px}}
 @media(max-width:720px){
@@ -40,7 +40,7 @@ html{scroll-padding-top:85px}main,.inside{width:min(1500px,96%);margin:auto;padd
  .site #nav details{position:static}
  .site #nav>a,.site #nav summary{padding:8px 1px;text-align:center;font-size:clamp(11px,3.3vw,13px)}
  .site #nav summary:after{width:5px;height:5px;margin-left:4px}
- .site #nav .dm-menu,.site #nav details:last-of-type .dm-menu{top:calc(100% + 4px);left:0;right:auto;width:100%;max-width:100%}
+ .site #nav .dm-menu{top:calc(100% + 4px);left:0;right:auto;width:100%;max-width:100%}
  html{scroll-padding-top:150px}
 }
 @media(max-width:360px){.site #nav summary:after{display:none}}
@@ -837,9 +837,7 @@ function renderNavigation(){
  $('nav').innerHTML=anchor(atlas(''),L('首页','Home'))+anchor(atlas('demand'),L('全球需求','Global demand'))+
   dropdown(L('机器人','Robots'),links(false))+
   dropdown(L('零部件与供应商','Components'),links(true))+
-  dropdown(L('应用场景','Applications'),anchor(siteLink('scenarios.html'),L('场景库','Scenario library'))+
-   anchor(siteLink('applications.html'),L('全球机器人应用探索计划','Application initiative'))+
-   anchor(siteLink('atlas-china.html'),L('中国机器人产业图谱','China robotics atlas')))+
+  anchor(siteLink('scenarios.html'),L('应用场景','Applications'))+
   '<a class="on" aria-current="page" href="#title">'+L('资本年轮','Capital Rings')+'</a>';
  $('quickMethods').onclick=()=>{$('methods').open=true};
 }

@@ -333,7 +333,7 @@ body:has(#tray[style*=flex]) #app{padding-bottom:80px}
 nav#nav{display:flex;align-items:center;gap:3px}
 nav#nav>a,nav#nav .dm-dd>button,nav#nav summary{font-family:inherit;font-weight:500;font-size:14px;line-height:1.4;padding:8px 10px;border-radius:8px;color:#c9d6ea;white-space:nowrap;text-decoration:none;cursor:pointer}
 nav#nav>a.ringlink{color:#ffdc8f}
-nav#nav .dm-dd:last-of-type .dm-menu{left:auto;right:0}
+
 nav#nav>a.on{color:#0a1626;background:#fff;font-weight:600}
 nav#nav>a:hover:not(.on),nav#nav summary:hover{background:#ffffff16;color:white}
 @media(max-width:1210px){.topin .logo .lt,.site .mark .lt{display:none}.topin,.site .inside{gap:10px}}
@@ -344,7 +344,7 @@ html[lang] nav#nav>a,nav#nav .dm-dd>button,nav#nav summary{box-sizing:border-box
 nav#nav .dm-dd .dm-menu,nav#nav details .dm-menu{left:auto;right:0;top:100%;margin:0;max-height:55vh;overflow:auto}
 nav#nav .dm-dd:nth-child(3) .dm-menu,nav#nav details:nth-child(3) .dm-menu{right:0;left:auto}
 nav#nav .dm-dd:nth-child(4) .dm-menu,nav#nav details:nth-child(4) .dm-menu{left:0;right:auto}
-nav#nav .dm-dd:nth-child(5) .dm-menu,nav#nav details:nth-child(5) .dm-menu{left:50%;right:auto;transform:translateX(-50%)}
+
 html{scroll-padding-top:145px}#dmlist{scroll-margin-top:12px}.dm-cta{gap:7px}.dm-cta a{padding:0 11px;font-size:13px}}
 @media(max-width:1210px){.topin .logo .lt{display:inline;font-size:12px}.topin .logo{gap:6px}.topin .logo .lt{padding-left:6px}}
 @media(max-width:1050px){.topin .logo .lt{display:inline}.topin .logo .lt{font-size:clamp(11px,3.4vw,13.5px)}}
@@ -1010,7 +1010,7 @@ function nav(a){
  const ph=h=>h==='#/hum'?'#/c/all':h+'/c/all';
  const dd=(label,on,items)=>`<div class="dm-dd"><button type="button" data-noi18n class="${on?'on':''}" aria-expanded="false">${label}</button><div class="dm-menu">${items}</div></div>`;
  el.innerHTML=rest.map(n=>`<a href="${n[0]}" class="${n[0]===cur&&!inF?'on':''}">${n[1]}</a>`).join('')+dd(L('机器人','Robots'),inF&&!parts,forms.map(n=>`<a href="${n[0]}" class="${n[0]===cur&&!parts?'on':''}">${n[1]}</a>`).join(''))+dd(L('零部件与供应商','Components'),inF&&parts,forms.map(n=>`<a href="${ph(n[0])}" class="${n[0]===cur&&parts?'on':''}">${n[1]}</a>`).join(''));
- el.insertAdjacentHTML('beforeend',dd(L('应用场景','Applications'),false,`<a data-noi18n href="../scenarios.html?lang=${LANG}">${L('场景库','Scenario library')}</a><a data-noi18n href="../applications.html?lang=${LANG}">${L('全球机器人应用探索计划','Application initiative')}</a><a data-noi18n href="../atlas-china.html">${L('中国机器人产业图谱','China robotics atlas')}</a>`)+`<a class="ringlink" data-noi18n href="../capital-rings/?lang=${LANG}">${L('资本年轮','Capital Rings')}</a>`);
+ el.insertAdjacentHTML('beforeend',`<a data-noi18n href="../scenarios.html?lang=${LANG}">${L('应用场景','Applications')}</a><a class="ringlink" data-noi18n href="../capital-rings/?lang=${LANG}">${L('资本年轮','Capital Rings')}</a>`);
  el.querySelectorAll('.dm-dd>button').forEach(b=>b.addEventListener('click',()=>{const o=!b.parentElement.classList.contains('open');shut();b.parentElement.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}))}
 function shut(){document.querySelectorAll('.dm-dd.open').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')})}
 document.addEventListener('click',e=>{if(!e.target.closest('.dm-dd'))shut()});

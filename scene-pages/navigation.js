@@ -46,8 +46,8 @@ window.WRCOSceneNav=(()=>{
   const L=(zh,en)=>lang==='zh'?zh:en;
   const link=(path,hash='')=>new URL(path,root).href+'?lang='+lang+hash;
   const atlas=route=>link('wrco-atlas/','#/'+route);
-  const a=(url,label,current=false)=>'<a href="'+url+'"'+(current?' aria-current="page"':'')+'>'+label+'</a>';
-  const group=(name,items,active=false)=>'<details><summary'+(active?' class="current"':'')+'>'+name+'</summary><div>'+items+'</div></details>';
+  const a=(url,label)=>'<a href="'+url+'">'+label+'</a>';
+  const group=(name,items)=>'<details><summary>'+name+'</summary><div>'+items+'</div></details>';
   const rows=parts=>forms.map(([route,zh,en])=>a(atlas(parts?(route==='hum'?'c/all':route+'/c/all'):route),L(zh,en))).join('');
   const logo=head.querySelector('.wrco-logo'),nav=head.querySelector('nav');
   logo.href=atlas('');
@@ -55,10 +55,7 @@ window.WRCOSceneNav=(()=>{
   nav.setAttribute('aria-label',L('主导航','Main navigation'));
   nav.innerHTML=a(atlas(''),L('首页','Home'))+a(atlas('demand'),L('全球需求','Global demand'))+
    group(L('机器人','Robots'),rows(false))+group(L('零部件与供应商','Components'),rows(true))+
-   group(L('应用场景','Applications'),
-    a(link('scenarios.html'),L('场景库','Scenario library'),location.pathname.endsWith('/scenarios.html'))+
-    a(link('applications.html'),L('全球机器人应用探索计划','Application initiative'),location.pathname.endsWith('/applications.html'))+
-    a(link('atlas-china.html'),L('中国机器人产业图谱','China robotics atlas')),true)+
+   '<a class="current" href="'+link('scenarios.html')+'"'+(location.pathname.endsWith('/scenarios.html')?' aria-current="page"':'')+'>'+L('应用场景','Applications')+'</a>'+
    a(link('capital-rings/'),L('资本年轮','Capital Rings'));
   const back=document.querySelector('#back, #backLink, .top .brand > a');
   if(back)back.href=link('scenarios.html','#explore');
