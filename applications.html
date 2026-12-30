@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>全球机器人应用探索计划 · WRCO</title>
+<title>WRCO-全球机器人产业图谱 · 全球机器人应用探索计划</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -591,7 +591,7 @@ const UI = {
         en:'Whether you run a hotel, a factory, a hospital, a campus or a county farm — if the site is real and the task is checkable, you can submit. Submission is free; validation costs are covered once selected.'},
   ctaBtn:{zh:'提交场景需求',en:'Submit a site'},
   ctaHotel:{zh:'看酒店场景技术拆解 →',en:'Hotel breakdown →'},
-  ftB:{zh:'全球机器人应用探索计划',en:'Global Robot Application Exploration Program'},
+  ftB:{zh:'全球机器人产业图谱',en:'Global Robot Industry Atlas'},
   ftS:{zh:'世界机器人合作组织 · 中国电子学会 共同发起',en:'Co-initiated by WRCO and the Chinese Institute of Electronics'},
   ftC:{zh:'联系',en:'Contact'},
   ftAddr:{zh:'北京市海淀区玉渊潭南路普惠南里 13 号楼',en:'Building 13, Puhuinanli, Yuyuantan South Rd, Haidian, Beijing'},
@@ -638,7 +638,7 @@ const S = {industry:null, task:null, form:null, gap:null, card:null};
 function label(id, key){ const el=document.getElementById(id); if(el) el.textContent = typeof key==='string'? key : T(key); }
 function setLang(){
   document.documentElement.lang = L==='zh'?'zh-CN':'en';
-  document.title = L==='zh'?'全球机器人应用探索计划 · WRCO':'Global Robot Application Exploration Program · WRCO';
+  document.title = L==='zh'?'WRCO-全球机器人产业图谱 · 全球机器人应用探索计划':'WRCO-Global Robot Industry Atlas · Application initiative';
   WRCOSceneNav.render(L);
   document.querySelector('.atlas-link.rings').href='capital-rings/?lang='+L;
   document.querySelector('.nav').setAttribute('aria-label',L==='zh'?'页内导航':'On this page');

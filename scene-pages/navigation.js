@@ -51,7 +51,7 @@ window.WRCOSceneNav=(()=>{
   const rows=parts=>forms.map(([route,zh,en])=>a(atlas(parts?(route==='hum'?'c/all':route+'/c/all'):route),L(zh,en))).join('');
   const logo=head.querySelector('.wrco-logo'),nav=head.querySelector('nav');
   logo.href=atlas('');
-  logo.querySelector('span').textContent=L('全球机器人应用探索计划','Global Robotics Application Exploration Plan');
+  logo.querySelector('span').textContent=L('全球机器人产业图谱','Global Robot Industry Atlas');
   nav.setAttribute('aria-label',L('主导航','Main navigation'));
   nav.innerHTML=a(atlas(''),L('首页','Home'))+a(atlas('demand'),L('全球需求','Global demand'))+
    group(L('机器人','Robots'),rows(false))+group(L('零部件与供应商','Components'),rows(true))+
