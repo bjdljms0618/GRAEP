@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light;--paper:#EEF3F9;--panel:#fff;--ink:#23304A;--muted:#66738C;--line:#DCE3EE;--soft:#F5F8FC;--teal:#0E8F83;--teal-soft:#E0F3F1;--amber:#D9811E;--amber-soft:#FDF0DF;--focus:#3D8BFF;--font:Nunito,"Noto Sans SC","PingFang SC",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}html,body{min-height:100%}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 var(--font)}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.app{min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.app{min-height:calc(100vh - 60px)}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;position:sticky;top:0;z-index:5;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.backlink{font-size:12px;font-weight:800;text-decoration:none;color:#5C6B80;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}.backlink:hover{border-color:var(--teal);color:var(--teal)}h1{font-size:24px;line-height:1.25;margin:0;font-weight:900}
 .top-r{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.legend{display:flex;gap:12px;color:var(--muted);font-size:12px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}.lang button{border:0;background:transparent;padding:4px 13px;font-size:12px;font-weight:800}.lang button[aria-pressed="true"]{color:#fff;background:var(--ink)}
 .main{display:grid;grid-template-columns:252px minmax(0,1fr) 380px;gap:16px;padding:16px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;min-width:0}
@@ -27,11 +27,13 @@
 .maturity-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;margin-right:5px}.badge{display:inline-flex;align-items:center}.factory-maturity{display:inline-flex;align-self:center;align-items:center;white-space:nowrap;color:var(--muted);font-size:10px;font-weight:800}.factory-hero{border:1px solid var(--line);border-radius:13px;background:linear-gradient(#E8F4FA,#F8FAFC)}.factory-hero svg{width:100%;height:265px;display:block}.factory-pin{cursor:pointer}.factory-pin circle{fill:var(--amber);stroke:#fff;stroke-width:2}.factory-pin.current circle{fill:var(--teal)}.factory-pin.on circle,.factory-pin:hover circle,.factory-pin:focus-visible circle{fill:var(--ink);stroke:#FFE09A;stroke-width:3}.factory-pin text{fill:#fff;font:900 9px var(--mono);text-anchor:middle;pointer-events:none}.factory-list{display:grid;gap:7px}.factory-item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;width:100%;padding:9px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px}.factory-item.on{border-color:var(--teal);background:var(--teal-soft)}.factory-item .no{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--amber);color:#fff;font:800 11px var(--mono)}.factory-item.sw .no{background:var(--teal)}.factory-item b{display:flex;gap:5px;align-items:center;flex-wrap:wrap;font-size:13px}.factory-item small{display:block;color:var(--muted);font-size:11.5px}.factory-item em{font-size:10px;font-style:normal;color:var(--teal);background:#fff;border-radius:99px;padding:1px 6px}.factory-hint{color:var(--muted);font-size:11px}
 </style>
 <link rel="stylesheet" href="../scene-pages/supplier.css">
+<link rel="stylesheet" href="../scene-pages/navigation.css">
+<script src="../scene-pages/navigation.js"></script>
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><a class="backlink" href="../scenarios.html" id="backLink">← 应用场景 / Scenes</a><h1 id="pageTitle">工厂场景 · 机器人应用全景</h1></div>
+    <div class="brand"><a class="backlink" href="../scenarios.html" id="backLink">← 场景库</a><h1 id="pageTitle">工厂场景 · 机器人应用全景</h1></div>
     <div class="top-r"><div class="legend"><span><i style="background:#0E8F83"></i><span id="legendActive">当前工位</span></span><span><i style="background:#F5A623"></i><span id="legendRobot">机器人</span></span></div><div class="lang" role="group" aria-label="Language"><button data-lang="zh" aria-pressed="true">中文</button><button data-lang="en" aria-pressed="false">EN</button></div></div>
   </header>
   <main class="main">
@@ -51,11 +53,11 @@
 <script src="../scene-pages/visuals.js"></script>
 <script>
 const D=window.WRCO_FACTORY, SUP=window.WRCO_SUPPLIERS, $=id=>document.getElementById(id), esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-let L='zh';try{const s=localStorage.getItem('wrco-home-lang');if(s==='en'||s==='zh')L=s}catch(e){}
+let L=WRCOSceneNav.language();
 const T=x=>x?.[L]??x?.zh??'';
 const UI={
-  zh:{title:'工厂场景 · 机器人应用全景',back:'← 应用场景 / Scenes',active:'当前工位',robot:'机器人',badge:'典型流程示意',play:'暂停',resume:'播放',prev:'上一步',next:'下一步',restart:'重播本流程',hint:'点击工位、机器人或技术标签查看拆解',step:'步骤',sw:'软件 / 系统',hw:'硬件 / 模组',objective:'任务目标',acceptance:'建议验收指标',barriers:'落地障碍',zones:'涉及的工位',technology:'技术与设备',robotTitle:'参与的机器人',robotHint:'点击查看形态、系统与硬件。',note:'示意流程用于场景探索，不代表某家工厂已部署或完成验收。',backOverview:'← 返回场景概览',systems:'软件与系统',modules:'硬件模组',usage:'本流程相关步骤',detail:'工位设施',zoneHint:'点击其他工位可继续查看其系统与设备。'},
-  en:{title:'Factory · Robot Applications',back:'← Application scenes',active:'Active station',robot:'Robot',badge:'Illustrative workflow',play:'Pause',resume:'Play',prev:'Previous',next:'Next',restart:'Replay workflow',hint:'Click a station, robot or tech tag to inspect it',step:'Step',sw:'Software / systems',hw:'Hardware / modules',objective:'Goal',acceptance:'Suggested acceptance measures',barriers:'Deployment blockers',zones:'Stations involved',technology:'Technology and equipment',robotTitle:'Robot in this flow',robotHint:'Click to inspect its systems and hardware.',note:'This workflow illustrates application exploration. It does not claim a verified deployment.',backOverview:'← Scene overview',systems:'Software and systems',modules:'Hardware modules',usage:'Used in steps',detail:'Station',zoneHint:'Click another station to inspect its systems and equipment.'}
+  zh:{title:'工厂场景 · 机器人应用全景',back:'← 场景库',active:'当前工位',robot:'机器人',badge:'典型流程示意',play:'暂停',resume:'播放',prev:'上一步',next:'下一步',restart:'重播本流程',hint:'点击工位、机器人或技术标签查看拆解',step:'步骤',sw:'软件 / 系统',hw:'硬件 / 模组',objective:'任务目标',acceptance:'建议验收指标',barriers:'落地障碍',zones:'涉及的工位',technology:'技术与设备',robotTitle:'参与的机器人',robotHint:'点击查看形态、系统与硬件。',note:'示意流程用于场景探索，不代表某家工厂已部署或完成验收。',backOverview:'← 返回场景概览',systems:'软件与系统',modules:'硬件模组',usage:'本流程相关步骤',detail:'工位设施',zoneHint:'点击其他工位可继续查看其系统与设备。'},
+  en:{title:'Factory · Robot Applications',back:'← Scenario library',active:'Active station',robot:'Robot',badge:'Illustrative workflow',play:'Pause',resume:'Play',prev:'Previous',next:'Next',restart:'Replay workflow',hint:'Click a station, robot or tech tag to inspect it',step:'Step',sw:'Software / systems',hw:'Hardware / modules',objective:'Goal',acceptance:'Suggested acceptance measures',barriers:'Deployment blockers',zones:'Stations involved',technology:'Technology and equipment',robotTitle:'Robot in this flow',robotHint:'Click to inspect its systems and hardware.',note:'This workflow illustrates application exploration. It does not claim a verified deployment.',backOverview:'← Scene overview',systems:'Software and systems',modules:'Hardware modules',usage:'Used in steps',detail:'Station',zoneHint:'Click another station to inspect its systems and equipment.'}
 };
 let focus=D.SCENES[0].id,step=0,playing=true,speed=1,timer=null,inspection={kind:'overview'},lastActor=null,elapsed=0,frameAt=0,raf=0;
 const scene=()=>D.SCENES.find(s=>s.id===focus);
@@ -70,7 +72,7 @@ function movementLine(s){return s.steps.flatMap((_,i)=>i?actorPathFor(s,i).slice
 function actorAt(path,t){if(path.length===1)return path[0];const lens=path.slice(1).map((p,i)=>Math.hypot(p[0]-path[i][0],p[1]-path[i][1])),sum=lens.reduce((a,b)=>a+b,0);let distance=clamp(t)*sum;for(let i=0;i<lens.length;i++){if(distance<=lens[i]||i===lens.length-1){const k=lens[i]?distance/lens[i]:0;return [path[i][0]+(path[i+1][0]-path[i][0])*k,path[i][1]+(path[i+1][1]-path[i][1])*k]}distance-=lens[i]}return path.at(-1)}
 const stepDuration=()=>actorPath().length>1?5900:4200;
 function setLanguage(){
-  const u=UI[L];document.documentElement.lang=L==='zh'?'zh-CN':'en';document.title=u.title+' · WRCO';
+  const u=UI[L];WRCOSceneNav.render(L);document.documentElement.lang=L==='zh'?'zh-CN':'en';document.title=u.title+' · WRCO';
   $('pageTitle').textContent=u.title;$('backLink').textContent=u.back;$('legendActive').textContent=u.active;$('legendRobot').textContent=u.robot;
   $('badge').innerHTML=`<i class="maturity-dot" style="background:${maturity(scene()).color}"></i>${esc(T(maturity(scene()).name))}`;$('prev').textContent=u.prev;$('next').textContent=u.next;$('restart').textContent=u.restart;$('hint').textContent=u.hint;
   $('plant').setAttribute('aria-label',L==='zh'?'工厂平面图及机器人任务位置':'Factory floor plan and robot task position');
@@ -196,7 +198,7 @@ $('prev').onclick=()=>{step=Math.max(0,step-1);elapsed=0;renderStep();schedule()
 $('next').onclick=()=>{step=Math.min(scene().steps.length-1,step+1);elapsed=0;renderStep();schedule()};
 $('restart').onclick=()=>{step=0;elapsed=0;playing=true;renderAll();schedule()};
 $('speed').onclick=e=>{const b=e.target.closest('[data-speed]');if(b){speed=Number(b.dataset.speed);renderAll();schedule()}};
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{L=b.dataset.lang;try{localStorage.setItem('wrco-home-lang',L)}catch(e){}setLanguage()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{L=b.dataset.lang;setLanguage()});
 addEventListener('hashchange',()=>chooseScene(location.hash.slice(1)));
 setLanguage();chooseScene(location.hash.slice(1));if(matchMedia('(prefers-reduced-motion:reduce)').matches){playing=false;renderAll()}schedule();
 </script>

@@ -1,0 +1,45 @@
+/* Application pages use the atlas masthead; the scene's own toolbar remains separate. */
+.wrco-head{position:relative;z-index:40;background:linear-gradient(90deg,#0a1626,#0f2340);color:#fff;font:14px/1.5 -apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+.wrco-head *{box-sizing:border-box}
+.wrco-head .wrco-row{max-width:1320px;margin:auto;min-height:60px;display:flex;align-items:center;gap:14px;padding:6px 24px}
+.wrco-head .wrco-logo{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;min-width:0}
+.wrco-logo svg{width:26px;height:26px;flex:none;color:#9fc0ff}
+.wrco-logo b{font-weight:800;font-size:16px;letter-spacing:.06em}
+.wrco-logo span{font-size:13.5px;color:#c9d6ea;padding-left:10px;border-left:1px solid #ffffff30;line-height:1.25}
+.wrco-head nav{display:flex;gap:3px;align-items:center;white-space:nowrap}
+.wrco-head nav>a,.wrco-head summary{display:block;cursor:pointer;padding:7px 11px;color:#c9d6ea;text-decoration:none;border-radius:8px;list-style:none}
+.wrco-head summary::-webkit-details-marker{display:none}
+.wrco-head summary::after{content:"";display:inline-block;width:5px;height:5px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-3px) rotate(45deg);margin-left:7px}
+.wrco-head nav>a:hover,.wrco-head summary:hover,.wrco-head details[open] summary{color:#fff;background:#ffffff16}
+.wrco-head summary.current{background:white;color:#10233b;font-weight:600}
+.wrco-head details{position:relative}
+.wrco-head details>div{position:absolute;top:calc(100% + 5px);left:0;min-width:182px;padding:6px;background:#fff;border:1px solid #dce4ee;box-shadow:0 12px 25px #06182c24;border-radius:12px;max-height:55vh;overflow:auto}
+.wrco-head details:last-of-type>div{left:auto;right:0}
+.wrco-head details a{display:block;padding:9px 12px;color:#152a42;text-decoration:none;border-radius:7px}
+.wrco-head details a:hover,.wrco-head details a[aria-current]{background:#eef4fc;color:#164d9a}
+.wrco-head .wrco-lang{display:flex;flex:none;margin-left:auto;padding:2px;border:1px solid #ffffff38;background:#ffffff0e;border-radius:100px;overflow:hidden}
+.wrco-head .wrco-lang button{background:transparent;color:#c9d6ea;padding:4px 10px;font:inherit;font-size:12px;font-weight:600;border:0;cursor:pointer;border-radius:999px}
+.wrco-head .wrco-lang button[aria-pressed=true]{color:#0f2340;background:#fff}
+.wrco-head :focus-visible{outline:2px solid #f2b233;outline-offset:1px}
+.wrco-head + .top .top-r:empty{display:none}
+@media(min-width:1221px){html:lang(en) .wrco-logo span{max-width:195px}}
+@media(max-width:1220px){
+ .wrco-head .wrco-row{flex-wrap:wrap;gap:4px;padding:8px 14px}
+ .wrco-head nav{order:3;flex-basis:100%;justify-content:space-between}
+}
+@media(max-width:720px){
+ .wrco-head .wrco-row{padding:8px 10px}
+ .wrco-head nav{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;text-align:center}
+ .wrco-head nav>a,.wrco-head summary{font-size:clamp(11px,3.35vw,13px);padding:9px 0}
+ .wrco-head summary::after{margin-left:4px}
+ .wrco-head details{position:static}
+ .wrco-head details>div{top:100%;left:0;right:auto;text-align:left;max-width:100%;white-space:normal}
+ .wrco-head details:nth-child(3)>div{left:auto;right:0}
+ .wrco-head details:last-of-type>div{left:50%;transform:translateX(-50%);right:auto;width:max-content}
+ .wrco-head .wrco-logo{gap:5px}
+ .wrco-logo svg{width:21px;height:21px}
+ .wrco-logo b{font-size:13px}
+ .wrco-logo span{font-size:11.5px;padding-left:6px}
+ .wrco-head .wrco-lang button{padding:4px 8px}
+}
+@media(max-width:375px){.wrco-logo span{font-size:10.5px}.wrco-head .wrco-logo{gap:5px}}

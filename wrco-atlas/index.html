@@ -995,7 +995,7 @@ function home(app){
  const eyebrow=h.querySelector('.eyebrow');if(eyebrow){eyebrow.setAttribute('data-noi18n','');eyebrow.textContent=L('WRCO 世界机器人合作组织','WRCO · World Robot Cooperation Organization')}
  if(h1){h1.setAttribute('data-noi18n','');h1.textContent=L('全球机器人应用探索计划','Global Robotics Application Exploration Plan')}
  if(p){p.setAttribute('data-noi18n','');p.textContent=L('从各国公开需求找到对应的机器人、核心部件和供应商，查看应用场景，追踪 2016 年以来机器人企业的融资变化。','Match public demand with robots and suppliers, explore real-world applications, and track robotics funding since 2016.');
-  p.insertAdjacentHTML('afterend',`<div class="dm-cta" data-noi18n><a class="p" href="#/demand">${L('找需求','Find demand')}</a><a href="#/" id="dmfind">${L('找机器人','Find robots')}</a><a href="../capital-rings/">${L('资本年轮','Capital Rings')}</a></div>`);
+  p.insertAdjacentHTML('afterend',`<div class="dm-cta" data-noi18n><a class="p" href="#/demand">${L('找需求','Find demand')}</a><a href="#/" id="dmfind">${L('找机器人','Find robots')}</a><a href="../capital-rings/?lang=${LANG}">${L('资本年轮','Capital Rings')}</a></div>`);
   document.getElementById('dmfind').addEventListener('click',e=>{e.preventDefault();app.querySelector('.fgrid').scrollIntoView({behavior:'smooth',block:'center'})})}
  if(!ready)return;
  if(st)st.insertAdjacentHTML('afterbegin',`<div data-noi18n><b>${pub().length}</b><span>${L('条公开需求条目','published demand entries')}</span></div>`);
@@ -1010,7 +1010,7 @@ function nav(a){
  const ph=h=>h==='#/hum'?'#/c/all':h+'/c/all';
  const dd=(label,on,items)=>`<div class="dm-dd"><button type="button" data-noi18n class="${on?'on':''}" aria-expanded="false">${label}</button><div class="dm-menu">${items}</div></div>`;
  el.innerHTML=rest.map(n=>`<a href="${n[0]}" class="${n[0]===cur&&!inF?'on':''}">${n[1]}</a>`).join('')+dd(L('机器人','Robots'),inF&&!parts,forms.map(n=>`<a href="${n[0]}" class="${n[0]===cur&&!parts?'on':''}">${n[1]}</a>`).join(''))+dd(L('零部件与供应商','Components'),inF&&parts,forms.map(n=>`<a href="${ph(n[0])}" class="${n[0]===cur&&parts?'on':''}">${n[1]}</a>`).join(''));
- el.insertAdjacentHTML('beforeend',dd(L('应用场景','Applications'),false,`<a data-noi18n href="../scenarios.html">${L('场景库','Scenario library')}</a><a data-noi18n href="../applications.html">${L('全球机器人应用探索计划','Application initiative')}</a><a data-noi18n href="../atlas-china.html">${L('中国机器人产业图谱','China robotics atlas')}</a>`)+`<a class="ringlink" data-noi18n href="../capital-rings/">${L('资本年轮','Capital Rings')}</a>`);
+ el.insertAdjacentHTML('beforeend',dd(L('应用场景','Applications'),false,`<a data-noi18n href="../scenarios.html?lang=${LANG}">${L('场景库','Scenario library')}</a><a data-noi18n href="../applications.html?lang=${LANG}">${L('全球机器人应用探索计划','Application initiative')}</a><a data-noi18n href="../atlas-china.html">${L('中国机器人产业图谱','China robotics atlas')}</a>`)+`<a class="ringlink" data-noi18n href="../capital-rings/?lang=${LANG}">${L('资本年轮','Capital Rings')}</a>`);
  el.querySelectorAll('.dm-dd>button').forEach(b=>b.addEventListener('click',()=>{const o=!b.parentElement.classList.contains('open');shut();b.parentElement.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}))}
 function shut(){document.querySelectorAll('.dm-dd.open').forEach(d=>{d.classList.remove('open');d.firstElementChild.setAttribute('aria-expanded','false')})}
 document.addEventListener('click',e=>{if(!e.target.closest('.dm-dd'))shut()});

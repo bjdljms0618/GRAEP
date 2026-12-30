@@ -17,13 +17,13 @@
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{min-height:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.55;margin:0}
 button{font:inherit;color:inherit}
 button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
 
-.app{display:grid;grid-template-rows:auto 1fr;min-height:100%}
+.app{display:grid;grid-template-rows:auto 1fr;min-height:calc(100vh - 60px)}
 .top{display:flex;align-items:center;gap:24px;justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-wrap:wrap}
 .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;min-width:0}
 .brand .eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:700}
@@ -170,13 +170,15 @@ a.sup:hover{border-color:var(--ink);background:var(--teal-soft)}
 }
 </style>
 <link rel="stylesheet" href="../scene-pages/supplier.css">
+<link rel="stylesheet" href="../scene-pages/navigation.css">
+<script src="../scene-pages/navigation.js"></script>
 </head>
 <body>
 
 <div class="app">
   <header class="top">
     <div class="brand">
-      <a href="../scenarios.html" style="font-size:12px;font-weight:700;color:#5C6B80;text-decoration:none;border:1px solid #D9E2EE;border-radius:999px;padding:3px 10px;white-space:nowrap">← 应用场景 / Scenes</a>
+      <a href="../scenarios.html" id="backLink" style="font-size:12px;font-weight:700;color:#5C6B80;text-decoration:none;border:1px solid #D9E2EE;border-radius:999px;padding:3px 10px;white-space:nowrap">← 场景库</a>
       <h1 id="h1"></h1>
     </div>
     <div class="top-r">
@@ -224,8 +226,7 @@ a.sup:hover{border-color:var(--ink);background:var(--teal-soft)}
 <script>
 const SUP=window.WRCO_SUPPLIERS;
 const D = window.WRCO_DATA;
-let L = 'zh';
-try{ const s=localStorage.getItem('wrco-lang'); if(s==='en'||s==='zh') L=s; }catch(e){}
+let L=WRCOSceneNav.language();
 const T = o => o ? (o[L] ?? o.zh ?? '') : '';
 const UI = {
   eyebrow:{zh:'全球机器人应用探索计划',en:'Global Robot Application Exploration'},
@@ -633,6 +634,7 @@ function renderStatic(){
   $('prev').textContent=T(UI.prev); $('next').textContent=T(UI.next); $('restart').textContent=T(UI.restart);
   $('followL').textContent=T(UI.follow); $('othersL').textContent=T(UI.others); $('hint').textContent=T(UI.hint);
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  WRCOSceneNav.render(L);document.getElementById('backLink').textContent=L==='zh'?'← 场景库':'← Scenario library';
   document.documentElement.lang=L==='zh'?'zh-CN':'en';
   G.bg.innerHTML=drawBuilding();
   SCENES.forEach(sc=>Object.entries(sc.actors).forEach(([id,a])=>{const t=sc.rt.actors[id].el.querySelector('title'); if(t) t.textContent=T(a.name);}));
@@ -798,7 +800,7 @@ $('restart').onclick=()=>{resetScene(focusScene(),0); S.playing=true; renderPlay
 $('speed').addEventListener('click',e=>{const b=e.target.closest('[data-v]'); if(!b) return; S.speed=+b.dataset.v; $('speed').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 $('follow').onchange=e=>{S.follow=e.target.checked;};
 $('others').onchange=e=>{S.others=e.target.checked;};
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l; try{localStorage.setItem('wrco-lang',L)}catch(e){}; G.bub._w=null; G.bub.querySelector('text').textContent=''; renderStatic(); renderSceneHead(); renderCaption(); renderTimeline(); renderInspector();});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;  G.bub._w=null; G.bub.querySelector('text').textContent=''; renderStatic(); renderSceneHead(); renderCaption(); renderTimeline(); renderInspector();});
 document.addEventListener('keydown',e=>{ if(e.code==='Space'&&!e.target.closest('input,button,textarea')){e.preventDefault();S.playing=!S.playing;renderPlay();} });
 addEventListener('hashchange',()=>setScene(location.hash.slice(1)));
 
